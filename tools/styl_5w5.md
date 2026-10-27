@@ -1,0 +1,114 @@
+# Standard opracowania 5w5
+
+To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde granice i trasę pracy, a ten plik definiuje jakość treści oraz styl. Nie twórz równoległych checklist; powtarzający się problem zastępuje mniej użyteczną pozycję w sekcji 5 zamiast wydłużać listę.
+
+## 1. Zasady pracy z tekstem
+
+1. **Najpierw źródła, potem teza.** `Bible.json` rozstrzyga brzmienie tekstu EIB, a główny `Commentary.md` rozstrzyga egzegezę, kontekst i strukturę. Braku źródła nie zastępuj prawdopodobnym domysłem.
+2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
+3. **GMF wynika z całego fragmentu.** Jedno pełne zdanie odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
+4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.
+5. **Zastosowanie zachowuje kierunek ORPS.** Prowadź jawnie od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji; uwzględnij różnice między nimi.
+6. **Teologia biblijna potrzebuje związku, nie listy.** Każdy odnośnik kanoniczny objaśnij. Związek z Chrystusem pokaż wtedy, gdy prowadzi do niego tekst i komentarz; nie dodawaj go jako obowiązkowej formuły.
+7. **Stopień pewności ma pozostać widoczny.** Możliwości przedstawione w komentarzu jako niejednoznaczne zachowaj jako możliwości. Nie zmieniaj „może” w „na pewno”.
+8. **Cytat i własna proza są rozdzielone.** Cytat EIB przepisuj dokładnie i oznaczaj. Cytat spoza badanego fragmentu połącz bezpośrednio z odnośnikiem; zwrot wyróżniony, który nie jest cytatem, zapisz bez cudzysłowu albo kursywą. Poza cytatem pisz naturalną polszczyzną, nie składnią przekładu ani angielskiego komentarza.
+
+## 2. Bramka przed prozą
+
+Przed rozwinięciem akapitów przygotuj w szkielecie `5w5.md`:
+
+- potrzebny kontekst przed fragmentem i po nim;
+- podział na części z zakresami wersetów oraz funkcją każdej części;
+- jednozdaniowe GMF i ORPS;
+- 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami;
+- powiązania kanoniczne wraz z rodzajem związku;
+- planowane cytaty skopiowane znakowo z `Bible.json` i połączone z odnośnikami;
+- most zastosowania: pierwotni odbiorcy → trwały kierunek → współczesny odbiorca;
+- niejasności, których źródła nie pozwalają rozstrzygnąć.
+
+Obserwację tekstową można zakotwiczyć w konkretnym wersecie. Wniosek o znaczeniu, kontekście albo stopniu pewności musi mieć również kotwicę w stabilnej sekcji lokalnego `Commentary.md`, która rzeczywiście uzasadnia całe twierdzenie. Każdy kandydacki tekst kanoniczny przeczytaj wraz z kontekstem w `Bible.json`; nie dobieraj go wyłącznie z pamięci. Podobne słowo lub luźne skojarzenie nie jest kotwicą. Oznaczenia robocze usuń podczas redakcji finalnej.
+
+Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `TOK` i `SYTUACJA`; w Strukturze podaj zakres, funkcję i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
+
+Orientacyjna waga tekstu to: Kontekst 15%, Struktura 10%, GMF + ORPS 10%, Teologia biblijna 35% i Zastosowanie 30%. To narzędzie planowania, nie kwoty do sztucznego wypełnienia; proporcje zmień, gdy charakter fragmentu tego wymaga.
+
+## 3. Pięć części
+
+### Kontekst
+
+Podaj tylko dane potrzebne do zrozumienia fragmentu: miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst i do czego on prowadzi. Tło bez wpływu na odczytanie fragmentu pomiń.
+
+### Struktura
+
+Przedstaw syntetyczny podział z zakresami wersetów. Każdy punkt nazwij przez jego funkcję w całości, np. ustanawia kontrast, uzasadnia polecenie, rozwija obraz albo podaje cel. Nie twórz komentarza werset po wersecie.
+
+### GMF + ORPS
+
+GMF ma być kompletne, konkretne i na tyle charakterystyczne, by nie pasowało równie dobrze do wielu innych fragmentów. ORPS opisuje zamysł autora wobec pierwszych adresatów i nie powtarza GMF innymi słowami.
+
+### Teologia biblijna
+
+Pokaż miejsce fragmentu w rozwoju przesłania Biblii. Wyjaśnij kierunek związku z innymi tekstami: wcześniejsza obietnica, rozwinięcie tematu, kontrast, wypełnienie albo skutek dzieła Chrystusa. Nie buduj argumentu sprzecznego z lokalnym komentarzem.
+
+### Zastosowanie
+
+Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zastosowanie ma wynikać z GMF i zachowywać kierunek ORPS, ale nie może ignorować różnicy między pierwotną a współczesną sytuacją.
+
+## 4. Styl i miara
+
+- Pisz zwartą, naturalną i precyzyjną polszczyzną analityczną, nie kaznodziejską.
+- Wyjaśniaj termin przy pierwszym użyciu; nie eksponuj żargonu ani języków oryginalnych bez potrzeby.
+- Oddzielaj obserwację tekstu od wniosku interpretacyjnego słowami odpowiadającymi poziomowi pewności.
+- Nie przywołuj komentatora jako autorytetu w finalnym `5w5.md`; wtapiaj udokumentowany wniosek w wywód.
+- Nie powtarzaj obszernie `Bible.md` ani lokalnego `Commentary.md`.
+- Nie dodawaj anegdot, modlitwy, apelu, serii pytań retorycznych, osobnego wstępu ani zakończenia.
+- Cel to 650–850 słów bez nagłówków. Przekroczenie 900 wymaga wyraźnego polecenia użytkownika.
+- W treści używaj odnośników `2Tm 2:20–26`; przecinek i zwykły łącznik pozostają wyłącznie w nazwie katalogu `2Tm 2,20-26`.
+
+## 5. Dziesięć błędów, które blokują jakość
+
+1. **TEMATY:** struktura jest listą tematów, a nie ruchem tekstu.
+2. **GMF-OGÓLNE:** GMF mogłoby opisywać dowolny fragment albo pomija część badanego tekstu.
+3. **GMF-LISTA:** GMF skleja szczegóły bez nadrzędnego twierdzenia.
+4. **ORPS-APLIKACJA:** ORPS mówi już o współczesnym czytelniku.
+5. **BRAK-KOTWICY:** teza egzegetyczna nie ma oparcia w wersecie ani komentarzu.
+6. **NADINTERPRETACJA:** niepewną możliwość przedstawiono jako fakt albo szczegół obrazu został nadmiernie rozwinięty.
+7. **KANON-LISTA:** odnośniki kanoniczne nie mają objaśnionego związku z fragmentem.
+8. **DOCZEPKA:** Chrystus lub zastosowanie pojawiają się bez związku z GMF i ruchem tekstu.
+9. **KALKA:** proza brzmi jak przekład Biblii albo angielskiego komentarza.
+10. **KAZANIE:** tekst przechodzi w apel, homilię, retoryczne pytania lub dewocyjne zakończenie.
+
+Cztery wzorce korekty:
+
+- `KALKA` — źle: „Paweł mówi Tymoteuszowi oczyszczać siebie”; dobrze: „Paweł nakazuje Tymoteuszowi dbać o czystość życia”.
+- `NADINTERPRETACJA` — źle: „drewniane naczynia to fałszywi nauczyciele”; dobrze: „tekst nie rozstrzyga tożsamości naczyń niezaszczytnych”.
+- `KANON-LISTA` — źle: „por. Rz 9:21; 2 Kor 4:7”; dobrze: „Rz 9:21 używa podobnego obrazu dla innego celu, dlatego nie narzuca znaczenia temu fragmentowi”.
+- `DOCZEPKA` — źle: końcowe zdanie o Chrystusie bez związku z argumentem; dobrze: pokaż konkretnie, jak panowanie lub dzieło Chrystusa uzasadnia wskazaną reakcję, albo pomiń ten wątek.
+
+## 6. Samokontrola po każdej części
+
+1. Które zdanie tej części jest konieczne do wykazania GMF, a które można usunąć bez straty?
+2. Czy każde twierdzenie o znaczeniu tekstu ma kotwicę i zachowuje stopień pewności źródła?
+3. Czy ta część wykonuje własne zadanie, zamiast przejmować rolę innej części albo powtarzać jej treść?
+
+## 7. Protokół niezależnej recenzji
+
+Recenzent nie edytuje plików. Najpierw odpowiada na pięć pytań:
+
+1. Czy podział obejmuje każdy werset i opisuje funkcję części w ruchu tekstu?
+2. Czy GMF wyraża nadrzędne twierdzenie całego fragmentu, a nie listę szczegółów?
+3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
+4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
+5. Czy powiązania kanoniczne oraz most zastosowania wynikają z GMF?
+
+Zgłasza najwyżej ustalony dla fazy limit problemów, po jednym w wierszu:
+
+```text
+[miejsce] KOD | problem | kotwica albo BRAK | konieczna korekta
+```
+
+Używa wyłącznie kodów z sekcji 5 oraz kodów fazowych jawnie podanych w skillu. Kończy dokładnie jedną linią: `WERDYKT: PRZESZEDŁ`, gdy nie pozostał problem wymagający zmiany, albo `WERDYKT: WYMAGA POPRAWEK`. Pusty raport nie zastępuje werdyktu.
+
+## 8. Utrzymanie standardu
+
+Lista w sekcji 5 ma zawsze dziesięć pozycji. Nowy błąd trafia do niej dopiero po wystąpieniu w co najmniej dwóch opracowaniach i zastępuje pozycję najmniej użyteczną. Jednorazową korektę napraw w tekście, nie rozbudowuj przez nią workflow.

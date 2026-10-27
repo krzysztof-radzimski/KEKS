@@ -2,81 +2,78 @@
 
 ## Cel projektu
 
-Twórz w języku polskim krótkie opracowania fragmentów Biblii o wysokiej jakości egzegetycznej i teologicznej. Opracowanie ma dać się przeczytać w około pięć minut i ma informować, objaśniać oraz prowadzić do odpowiedzi na tekst. Nie może przyjmować formy kazania, homilii ani rozbudowanego rozważania dewocyjnego.
+Twórz po polsku krótkie opracowania fragmentów Biblii o wysokiej jakości egzegetycznej i teologicznej. Tekst ma informować, objaśniać i prowadzić do odpowiedzi na fragment, a nie przyjmować formy kazania, homilii ani rozbudowanego rozważania dewocyjnego. Docelowa lektura trwa około pięciu minut.
 
-## Źródła prawdy
+## Twarde reguły
 
-1. `Bible.json` jest źródłem tekstu biblijnego. Zawiera przekład dosłowny EIB. Cytowany tekst musi być skopiowany wiernie, bez poprawiania, uwspółcześniania ani parafrazowania.
-2. `Commentary.md` jest źródłem prawdy dla egzegezy, kontekstu historyczno-literackiego, struktury i głównych wniosków teologicznych.
-3. Cały tekst Biblii z `Bible.json` może służyć do sprawdzania kontekstu księgi i odwołań kanonicznych w części „Teologia biblijna”. Nie wolno jednak budować wniosków sprzecznych z analizą zawartą w `Commentary.md`.
-4. Nie korzystaj z internetu ani z dodatkowych komentarzy, chyba że użytkownik wyraźnie o to poprosi. Dodatkowe źródło nigdy nie zastępuje ani nie koryguje po cichu źródeł projektu.
-5. Jeżeli `Commentary.md` nie obejmuje wskazanego fragmentu albo nie zawiera danych koniecznych do rzetelnego opracowania, nie uzupełniaj luk domysłami. Wskaż użytkownikowi dokładnie, jakiego materiału brakuje.
+1. `Bible.json` jest jedynym źródłem brzmienia tekstu biblijnego EIB. Cytaty kopiuj znakowo, bez poprawiania, uwspółcześniania ani parafrazy.
+2. Główny `Commentary.md` jest źródłem prawdy dla egzegezy, kontekstu historyczno-literackiego, struktury i głównych wniosków teologicznych.
+3. Cały `Bible.json` może służyć do kontekstu księgi i powiązań kanonicznych, ale wniosek nie może przeczyć analizie głównego komentarza.
+4. Nie korzystaj z internetu ani dodatkowych komentarzy bez wyraźnego polecenia użytkownika. Dodatkowe źródło nie zastępuje źródeł projektu ani nie koryguje ich po cichu.
+5. Jeśli komentarz nie obejmuje fragmentu albo nie wystarcza do rzetelnego wniosku, nie uzupełniaj luki domysłem. Wskaż dokładnie brakujący materiał.
+6. Nie nadpisuj istniejącego opracowania ani ręcznych zmian. Najpierw przeczytaj pliki i bieżący diff, potem zmieniaj wyłącznie zakres polecenia.
+7. Finalny `5w5.md` celuje w 650–850 słów bez nagłówków. Nie przekraczaj 900 słów bez wyraźnego polecenia użytkownika.
 
-## Schemat `Bible.json`
+Wspólną normą treści i stylu dla autora oraz recenzenta jest [`tools/styl_5w5.md`](tools/styl_5w5.md). Nie twórz równoległej checklisty.
 
-Tekst wersetu znajduje się pod ścieżką:
+## Katalog fragmentu
+
+Skrót księgi zawsze ustal na podstawie klucza `.books` albo pola `bsname` w `Bible.json`. Tekst wersetu znajduje się pod ścieżką:
 
 ```text
 .books[SKRÓT].chapters[ROZDZIAŁ][WERSET]
 ```
 
-Przykład dla 2 Tm 2,20:
+Każde opracowanie ma dokładnie trzy pliki:
 
 ```text
-.books["2Tm"].chapters["2"]["20"]
-```
-
-Skrót księgi zawsze ustalaj na podstawie klucza w `.books` lub pola `bsname`. Przed rozpoczęciem pracy sprawdź, czy księga, rozdział oraz wszystkie wersety wskazanego zakresu istnieją.
-
-## Struktura katalogów i plików
-
-Dla każdego opracowania utwórz katalog księgi, a w nim katalog fragmentu:
-
-```text
-<SKRÓT KSIĘGI>/
-└── <SKRÓT KSIĘGI> <ROZDZIAŁ>,<ZAKRES>/
+<SKRÓT>/
+└── <SKRÓT> <ROZDZIAŁ>,<ZAKRES>/
     ├── Bible.md
     ├── Commentary.md
     └── 5w5.md
 ```
 
-Przykład:
+W nazwie katalogu używaj przecinka i zwykłego łącznika, np. `2Tm 2,20-26` albo `2Tm 1,15-2,7`. Nigdy nie używaj w nazwie dwukropka. Wewnątrz `5w5.md` używaj natomiast dwukropka i półpauzy: `2Tm 2:20–26`, `2Tm 1:15–2:7`.
+
+## Dobór skilli
+
+- Pełne opracowanie albo merytoryczna korekta istniejącego tekstu: użyj `$write-5w5` z `.agents/skills/write-5w5/`.
+- Samo wydobycie, odtworzenie lub sprawdzenie źródeł: użyj `$extract-5w5-sources` z `.agents/skills/extract-5w5-sources/`.
+
+## Workflow: trzy fazy
+
+### 1. Źródła
+
+Uruchom ekstraktor najpierw z `--dry-run`. Sprawdź znormalizowany odnośnik i komplet wersetów, po czym przeczytaj fragment z bezpośrednim kontekstem oraz cały wskazany zakres linii głównego komentarza. Oceń granice perykopy i wystarczalność materiału; dopiero potem pozwól ekstraktorowi utworzyć `Bible.md` i roboczy `Commentary.md`.
+
+Dla nowego opracowania albo polecenia obejmującego źródła skróć lokalny komentarz do materiału potrzebnego dla fragmentu. Zachowaj oryginalne brzmienie, język, nagłówki, kolejność i oznaczenia wersetów; każde cięcie oznacz `[…]`. Przy punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że wykryty błąd źródła jest niezbędny do wykonania tej korekty. Następnie uruchom:
 
 ```text
-2Tm/
-└── 2Tm 2,20-26/
-    ├── Bible.md
-    ├── Commentary.md
-    └── 5w5.md
+python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
 ```
 
-W nazwach katalogów używaj skrótu z `Bible.json`, przecinka między rozdziałem a wersetem oraz zwykłego łącznika `-` w zakresie wersetów. Dla zakresu między rozdziałami stosuj zapis np. `2Tm 1,15-2,7`. W nazwach plików i katalogów nigdy nie używaj dwukropka.
+### 2. Szkielet przed prozą
 
-Nie nadpisuj bez sprawdzenia istniejącego opracowania ani ręcznych zmian użytkownika. Jeśli katalog już istnieje, najpierw przeczytaj jego zawartość i zmieniaj wyłącznie to, czego dotyczy polecenie.
+W docelowej strukturze `5w5.md` ustal najpierw funkcjonalny podział tekstu, jednozdaniowe GMF i ORPS, kotwice kluczowych tez, powiązania kanoniczne, most zastosowania oraz granice pewności. Uruchom bramkę `--phase outline` i niezależny przegląd semantyczny opisany w skillu. Nie rozwijaj prozy, dopóki struktura, GMF i ORPS nie obejmują całego fragmentu. Po akceptacji zachowaj migawkę szkieletu w katalogu tymczasowym poza repozytorium, aby końcowy przegląd mógł wykryć dryf bez dodawania czwartego pliku do fragmentu.
 
-## Zawartość plików źródłowych fragmentu
+### 3. Redakcja i QA
 
-### `Bible.md`
+Rozwiń szkielet sekcja po sekcji według wspólnego standardu. Uruchom bramkę `--phase final`, wykonaj przegląd dryfu wobec zapisanej migawki i źródeł, wprowadź uzasadnione poprawki i ponownie uruchom bramkę. Na końcu przeczytaj cały dokument jednym ciągiem. Najwyżej dwie rundy tego samego przeglądu; powracający problem strukturalny oznacza powrót do fazy 2.
 
-- Dodaj nagłówek z pełnym odnośnikiem do fragmentu i informacją: „EIB, przekład dosłowny”.
-- Umieść wszystkie wskazane wersety we właściwej kolejności.
-- Wyraźnie oznacz numery wersetów.
-- Zachowaj dokładne brzmienie i interpunkcję z `Bible.json`.
-- Nie dodawaj komentarzy, poprawek ani objaśnień.
+## Pliki źródłowe fragmentu
 
-### `Commentary.md`
+`Bible.md` zawiera nagłówek z pełnym odnośnikiem, informację „EIB, przekład dosłowny” oraz wszystkie wersety z wyraźnymi numerami, w dokładnym brzmieniu i kolejności z `Bible.json`. Nie zawiera komentarzy ani objaśnień.
 
-- Skopiuj z głównego `Commentary.md` materiał bezpośrednio dotyczący wskazanego fragmentu.
-- Zachowaj oryginalne brzmienie, język, nagłówki i oznaczenia wersetów; jest to wyciąg źródłowy, nie streszczenie ani tłumaczenie.
-- Uwzględnij potrzebny kontekst z sekcji takich jak `Form/Structure/Setting`, `Comment` i `Explanation`, ale pomiń materiał niezwiązany z fragmentem.
-- Na początku podaj zakres fragmentu i zaznacz, że jest to wyciąg z głównego `Commentary.md`.
-- Nie przedstawiaj pominięć jako pełnej treści komentarza. W miejscach cięć możesz użyć wyraźnego oznaczenia `[…]`.
+`Commentary.md` zaczyna się od zakresu fragmentu i ustandaryzowanej informacji:
 
-## Obowiązkowa struktura `5w5.md`
+```markdown
+> Wyciąg z głównego `Commentary.md` dotyczący <ZAKRES>. Pominięcia oznaczono `[…]`.
+```
 
-Plik ma mieć dokładnie pięć głównych części:
+Automatyczna preambuła ekstraktora pozostaje dozwolona przed ręcznym ograniczeniem materiału. Plik zawiera adekwatny materiał z sekcji takich jak `Form/Structure/Setting`, `Comment` i `Explanation`, lecz nie przedstawia pominięć jako pełnej treści źródła.
 
-Wewnątrz `5w5.md` — w tytule, strukturze i wszystkich odwołaniach biblijnych — oddzielaj rozdział od wersetu dwukropkiem, np. `2Tm 2:20`, `2Tm 2:20–26` oraz `2Tm 1:15–2:7`. Ta zasada dotyczy treści pliku, nie nazw plików ani katalogów.
+## Obowiązkowa postać `5w5.md`
 
 ```markdown
 # <ODNOŚNIK> — 5w5
@@ -87,76 +84,19 @@ Wewnątrz `5w5.md` — w tytule, strukturze i wszystkich odwołaniach biblijnych
 
 ## 3. GMF + ORPS
 
-**GMF:** ...
+**GMF:** Jedno pełne zdanie.
 
-**ORPS:** ...
+**ORPS:** Jedno pełne zdanie o reakcji pierwotnych odbiorców.
 
 ## 4. Teologia biblijna
 
 ## 5. Zastosowanie
 ```
 
-### 1. Kontekst
+Nie dodawaj szóstej części, osobnego wstępu ani zakończenia.
 
-Umieść fragment w toku argumentacji księgi oraz w jego sytuacji historycznej i literackiej. Podaj tylko informacje potrzebne do zrozumienia badanego tekstu. Wyjaśnij, co poprzedza fragment, do czego on prowadzi i jaki problem lub potrzebę pierwotnych odbiorców podejmuje.
+## Granica automatyzacji
 
-### 2. Struktura
+`tools/qa_5w5.py` potwierdza format, nazwy, dokładność `Bible.md`, dosłowność zachowanych fragmentów komentarza, obecność pięciu części, zapis odnośników i objętość. Kod 0 nie potwierdza poprawności teologicznej.
 
-Przedstaw syntetyczny podział fragmentu. Każdy element powinien zawierać zakres wersetów oraz krótkie określenie funkcji danej części w argumentacji. Nie powtarzaj całego tekstu biblijnego i nie rozbudowuj tej sekcji w komentarz werset po wersecie.
-
-### 3. GMF + ORPS
-
-- **GMF (główna myśl fragmentu):** jedno pełne, możliwie precyzyjne zdanie streszczające nadrzędne twierdzenie autora i funkcję fragmentu. Ma wynikać ze struktury oraz uwzględniać najważniejsze relacje logiczne tekstu.
-- **ORPS (oczekiwana reakcja pierwotnego słuchacza):** jedno pełne zdanie określające, jak pierwotni adresaci mieli odpowiedzieć na przesłanie fragmentu — w przekonaniach, postawie lub działaniu.
-
-Nie mieszaj ORPS ze współczesnym zastosowaniem. Najpierw ustal zamysł autora wobec pierwotnych odbiorców, dopiero potem przejdź do dzisiejszych czytelników.
-
-### 4. Teologia biblijna
-
-Pokaż, jak przesłanie fragmentu wpisuje się w rozwój i całość przesłania Biblii. Wskaż najważniejsze powiązania kanoniczne, miejsce tekstu w historii zbawienia oraz — jeśli wynika to z fragmentu i komentarza — jego związek z osobą i dziełem Chrystusa. Unikaj luźnych skojarzeń, listy odnośników bez objaśnienia oraz narzucania tekstowi obcej kategorii teologicznej.
-
-### 5. Zastosowanie
-
-Wyprowadź z GMF i ORPS konkretną, współczesną reakcję. Zachowaj ten sam kierunek przesłania, który tekst miał wobec pierwotnych odbiorców, uwzględniając różnice między ich sytuacją a naszą. Zastosowanie może dotyczyć przekonań, postaw i działań, ale nie może zmieniać się w apel kaznodziejski, osobiste świadectwo ani serię retorycznych pytań.
-
-## Styl i objętość
-
-- Pisz poprawną, naturalną i precyzyjną polszczyzną.
-- Utrzymuj wysoki poziom egzegetyczny i teologiczny, lecz wyjaśniaj terminy, które nie są powszechnie zrozumiałe.
-- Preferuj zwarte akapity, jasne związki logiczne i konkretne sformułowania.
-- Unikaj tonu kaznodziejskiego, ozdobników, anegdot, ilustracji, modlitw, rozbudowanego wstępu i osobnego zakończenia.
-- Odróżniaj to, co tekst mówi, od wniosków interpretacyjnych. Nie przedstawiaj przypuszczeń jako pewników.
-- Nie powielaj obszernych cytatów z `Bible.md` ani `Commentary.md` w `5w5.md`.
-- Celuj w około 650–850 słów w `5w5.md` (bez nagłówków), tak aby gęsty tekst teologiczny można było przeczytać w około pięć minut. Nie przekraczaj 900 słów bez wyraźnego polecenia użytkownika.
-
-## Kolejność pracy
-
-1. Znormalizuj odnośnik i potwierdź zakres w `Bible.json`.
-2. Przeczytaj tekst fragmentu wraz z bezpośrednim kontekstem przed nim i po nim.
-3. Znajdź w głównym `Commentary.md` sekcję obejmującą fragment i przeczytaj ją w całości, także jej omówienie struktury i podsumowanie.
-4. Utwórz katalog fragmentu oraz `Bible.md`.
-5. Przygotuj wierny wyciąg w lokalnym `Commentary.md`.
-6. Ustal strukturę, GMF i ORPS, a następnie napisz pozostałe części `5w5.md`.
-7. Przeprowadź kontrolę jakości przed zakończeniem.
-
-## Automatyczne wydobywanie źródeł
-
-Przy tworzeniu katalogu fragmentu użyj lokalnego skillu `extract-5w5-sources` z `.agents/skills/extract-5w5-sources/`. Najpierw uruchom skrypt w trybie `--dry-run`, a dopiero po sprawdzeniu odnośnika i dopasowanej sekcji komentarza pozwól mu zapisać `Bible.md` oraz roboczy `Commentary.md`.
-
-Automatycznie wydobyty komentarz jest najmniejszą pełną sekcją lub zestawem sekcji oznaczonych nagłówkami, które obejmują wskazany fragment. Nie jest jeszcze gotowym wyciągiem końcowym: przeczytaj go i usuń materiał niezwiązany bezpośrednio z opracowywanymi wersetami, zgodnie z zasadami dla `Commentary.md`.
-
-## Kontrola jakości
-
-Przed oddaniem opracowania sprawdź:
-
-- czy odnośnik, nazwy katalogów i zakres wersetów są zgodne;
-- czy wszystkie odnośniki biblijne wewnątrz `5w5.md` używają dwukropka między rozdziałem a wersetem, a nazwy katalogów używają przecinka;
-- czy w `Bible.md` nie brakuje żadnego wersetu i czy tekst jest identyczny z `Bible.json`;
-- czy lokalny `Commentary.md` zawiera wyłącznie adekwatny materiał i jasno oznacza skróty;
-- czy `5w5.md` ma dokładnie pięć wymaganych części;
-- czy struktura opisuje tok fragmentu, a nie tylko jego tematy;
-- czy GMF jest jednym zdaniem i obejmuje główny punkt całego fragmentu;
-- czy ORPS dotyczy pierwotnych odbiorców, a zastosowanie odbiorców współczesnych;
-- czy teologia biblijna wynika z tekstu i uwzględnia szerszy kontekst kanoniczny;
-- czy żadna istotna teza egzegetyczna nie przeczy `Commentary.md` ani nie została zmyślona;
-- czy tekst mieści się w zakładanym czasie lektury i nie ma charakteru kaznodziejskiego.
+Przed oddaniem przeprowadź samokontrolę i niezależną recenzję dokładnie według sekcji 6–7 `tools/styl_5w5.md`; nie twórz drugiej listy kryteriów.

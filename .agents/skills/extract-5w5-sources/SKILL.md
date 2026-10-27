@@ -5,6 +5,10 @@ description: Wydobywa i waliduje tekst wskazanego fragmentu z projektowego Bible
 
 # Wydobywanie źródeł 5w5
 
+To jest faza źródłowa workflow. Przy tworzeniu kompletnego opracowania dalsze
+fazy prowadzi `$write-5w5`, a wspólną normą autora i recenzenta jest
+`tools/styl_5w5.md`.
+
 ## Procedura
 
 1. Pracuj z katalogu głównego repozytorium zawierającego `Bible.json` i `Commentary.md`.
@@ -14,16 +18,31 @@ description: Wydobywa i waliduje tekst wskazanego fragmentu z projektowego Bible
    python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26" --dry-run
    ```
 
-3. Sprawdź znormalizowany odnośnik, liczbę wersetów i wskazaną sekcję komentarza.
-4. Jeśli dopasowanie jest poprawne, wygeneruj pliki:
+3. Sprawdź znormalizowany odnośnik, liczbę wersetów i wskazaną sekcję komentarza. Przed zapisem przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem oraz cały zakres linii głównego `Commentary.md` wskazany przez podgląd. Oceń, czy granice perykopy i materiał komentarza rzeczywiście obejmują żądany zakres.
+4. Jeśli dopasowanie jest poprawne, materiał wystarcza, a docelowe pliki jeszcze nie istnieją, wygeneruj je:
 
    ```bash
    python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26"
    ```
 
-5. Przeczytaj wygenerowane pliki i porównaj `Bible.md` z zakresem w `Bible.json`.
-6. Potraktuj lokalny `Commentary.md` jako wyciąg roboczy. Skróć go do materiału bezpośrednio dotyczącego fragmentu, zachowując oryginalne brzmienie, nagłówki i oznaczenia `[…]` w miejscach cięć.
-7. Dopiero po kontroli źródeł przygotuj `5w5.md` zgodnie z głównym `AGENTS.md`.
+5. Jeśli katalog lub którykolwiek plik już istnieje, nie uruchamiaj zapisu i nie używaj `--force`: przeczytaj bieżącą zawartość oraz diff, zwaliduj źródła i zmień tylko zakres objęty poleceniem. `--force` jest dopuszczalne wyłącznie po wyraźnym poleceniu zastąpienia istniejących źródeł. Brakujący plik przy obecnych ręcznych plikach zgłoś zamiast regenerować cały komplet.
+6. Przeczytaj nowe albo istniejące pliki i porównaj `Bible.md` z zakresem w `Bible.json`.
+7. Dla nowego wyciągu albo polecenia obejmującego redakcję źródeł potraktuj lokalny `Commentary.md` jako materiał roboczy. Skróć go do treści bezpośrednio dotyczącej fragmentu, zachowując oryginalne brzmienie, nagłówki i oznaczenia `[…]` w miejscach cięć. Przy samym sprawdzeniu lub punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że bramka wykazała błąd źródła niezbędny do zakresu polecenia. Po ręcznym skróceniu zastąp automatyczną preambułę dokładnym zdaniem:
+
+   ```markdown
+   > Wyciąg z głównego `Commentary.md` dotyczący <ZAKRES>. Pominięcia oznaczono `[…]`.
+   ```
+8. Uruchom bramkę źródłową:
+
+   ```bash
+   python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
+   ```
+
+   Jeśli ekstraktor wymagał `--commentary-alias`, przekaż tę samą opcję bramce.
+
+9. Jeśli użytkownik zamówił kompletne opracowanie, kontynuuj przez fazę
+   szkieletu i redakcji opisaną w `$write-5w5`. Przy prośbie wyłącznie o źródła
+   zakończ po ich kontroli.
 
 ## Zachowanie skryptu
 

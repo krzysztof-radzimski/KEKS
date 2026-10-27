@@ -6,31 +6,24 @@
 
 **Pięć najważniejszych punktów o fragmencie Biblii — do przeczytania w pięć minut.**
 
-## Cel projektu
+## Cel
 
-5w5 służy do tworzenia zwięzłych, polskojęzycznych opracowań fragmentów Biblii na wysokim poziomie egzegetycznym i teologicznym. Każde opracowanie pomaga uchwycić sens tekstu w jego pierwotnym kontekście, umieścić go w szerszym przesłaniu Biblii i wyprowadzić uzasadnione zastosowanie dla współczesnego czytelnika.
+Projekt służy do tworzenia zwartych, polskojęzycznych opracowań fragmentów Biblii na wysokim poziomie egzegetycznym i teologicznym. Każdy tekst pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz uzasadnione zastosowanie współczesne.
 
-Opracowania nie są kazaniami ani rozważaniami dewocyjnymi. Mają realizować pięć ściśle określonych zadań:
+Opracowanie nie jest kazaniem ani rozważaniem dewocyjnym. Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków.
 
-1. **Kontekst** — umiejscowić fragment w sytuacji historycznej, literackiej i w toku argumentacji księgi.
-2. **Struktura** — syntetycznie pokazać budowę i rozwój myśli fragmentu.
-3. **GMF + ORPS** — sformułować główną myśl fragmentu oraz oczekiwaną reakcję pierwotnego słuchacza.
-4. **Teologia biblijna** — wyjaśnić, jak fragment wpisuje się w szerszy kontekst i przesłanie Biblii.
-5. **Zastosowanie** — wskazać, jak na przesłanie fragmentu powinni odpowiedzieć ludzie żyjący współcześnie.
+## Źródła prawdy
 
-Wynikowy tekst `5w5.md` ma być na tyle zwięzły, by można go było przeczytać w około pięć minut.
+- [`Bible.json`](Bible.json) — dokładne brzmienie Biblii w przekładzie dosłownym EIB;
+- [`Commentary.md`](Commentary.md) — egzegeza, kontekst historyczno-literacki, struktura i główne wnioski teologiczne;
+- [`tools/styl_5w5.md`](tools/styl_5w5.md) — wspólny standard autora i recenzenta;
+- [`AGENTS.md`](AGENTS.md) — twarde granice oraz routing workflow.
 
-## Źródła
+Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragmentu, workflow zatrzymuje się i wskazuje brak. Nie zastępuje go domysłem ani internetowym komentarzem.
 
-- [`Bible.json`](Bible.json) zawiera cały tekst Biblii w przekładzie dosłownym EIB. Jest źródłem dokładnego brzmienia fragmentu.
-- [`Commentary.md`](Commentary.md) zawiera komentarz egzegetyczny i jest źródłem prawdy dla interpretacji. Plik będzie uzupełniany w miarę opracowywania kolejnych fragmentów.
-- [`AGENTS.md`](AGENTS.md) opisuje szczegółowy sposób przygotowywania opracowań, wymagany format oraz kryteria jakości.
+## Struktura fragmentu
 
-Jeżeli komentarz nie obejmuje wybranego tekstu w stopniu wystarczającym do rzetelnej pracy, materiał źródłowy powinien zostać najpierw uzupełniony. Braków nie należy zastępować domysłami.
-
-## Struktura opracowania
-
-Każdy fragment otrzymuje osobny katalog wewnątrz katalogu księgi. Skróty ksiąg pochodzą z `Bible.json`.
+Każdy fragment ma katalog wewnątrz katalogu księgi:
 
 ```text
 2Tm/
@@ -40,69 +33,79 @@ Każdy fragment otrzymuje osobny katalog wewnątrz katalogu księgi. Skróty ksi
     └── 5w5.md
 ```
 
-- `Bible.md` — dokładny tekst wskazanego fragmentu z numerami wersetów;
-- `Commentary.md` — adekwatny wyciąg ze źródłowego komentarza;
-- `5w5.md` — właściwe opracowanie w pięciu częściach.
+- `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu;
+- `Commentary.md` jest adekwatnym, dosłownym wyciągiem z komentarza głównego;
+- `5w5.md` zawiera dokładnie pięć części: Kontekst, Struktura, GMF + ORPS, Teologia biblijna i Zastosowanie.
 
-Nazwy katalogów zapisuje się z przecinkiem i zwykłym łącznikiem, np. `2Tm 2,20-26`, ponieważ nie mogą zawierać dwukropka. Wewnątrz `5w5.md` odnośniki biblijne używają natomiast dwukropka między rozdziałem a wersetem, np. `2Tm 2:20–26`.
+Nazwy katalogów używają przecinka i zwykłego łącznika (`2Tm 2,20-26`). Odnośniki wewnątrz `5w5.md` używają dwukropka i półpauzy (`2Tm 2:20–26`).
 
-## Format pliku `5w5.md`
+## Workflow
 
-```markdown
-# 2Tm 2:20–26 — 5w5
+Całość ma trzy fazy i bramkę po każdej z nich.
 
-## 1. Kontekst
+1. **Źródła** — skill [`extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) waliduje odnośnik, wydobywa `Bible.md` i roboczy `Commentary.md`; autor ogranicza wyciąg i uruchamia QA źródeł.
+2. **Szkielet przed prozą** — skill [`write-5w5`](.agents/skills/write-5w5/SKILL.md) ustala w strukturze docelowego pliku funkcje części, GMF, ORPS, kotwice tez, powiązania kanoniczne i kierunek zastosowania. Bramka semantyczna działa, zanim powstaną pełne akapity, a zatwierdzony szkielet otrzymuje tymczasową migawkę poza repozytorium.
+3. **Redakcja i QA** — tekst powstaje sekcja po sekcji ze wspólną samokontrolą, przechodzi walidator mechaniczny, ograniczony przegląd dryfu wobec migawki i źródeł oraz końcową lekturę całego dokumentu.
 
-## 2. Struktura
+Przy nowym fragmencie szkielet powstaje w docelowym `5w5.md`. Przy korekcie istniejącego opracowania bieżąca proza pozostaje na miejscu, a plan i migawka bazowa trafiają do zweryfikowanego katalogu tymczasowego poza repozytorium; do pliku wracają wyłącznie zmiany objęte poleceniem. Przed edycją workflow zapisuje także wynik walidacji bazowej. Twardy błąd spoza zamówionego zakresu wymaga decyzji o jego rozszerzeniu — workflow nie poprawia go po cichu ani nie ogłasza pełnego przejścia QA z pozostawionym błędem.
 
-## 3. GMF + ORPS
-
-**GMF:** Główna myśl fragmentu w jednym zdaniu.
-
-**ORPS:** Oczekiwana reakcja pierwotnego słuchacza w jednym zdaniu.
-
-## 4. Teologia biblijna
-
-## 5. Zastosowanie
-```
-
-**GMF** opisuje nadrzędne twierdzenie autora i funkcję badanego tekstu. **ORPS** określa odpowiedź, której autor oczekiwał od pierwszych adresatów. Dopiero część „Zastosowanie” przenosi ten kierunek odpowiedzi do sytuacji współczesnego czytelnika.
-
-## Sposób użycia
-
-Wskaż fragment, dla którego ma powstać opracowanie, na przykład:
+Dla pełnego opracowania wystarczy polecenie:
 
 ```text
 Przygotuj 5w5 dla 2Tm 2,20-26.
 ```
 
-Przed napisaniem opracowania należy sprawdzić zakres wersetów w `Bible.json` i upewnić się, że `Commentary.md` zawiera odpowiadający mu materiał. Szczegółowy przebieg pracy i lista kontroli końcowej znajdują się w [`AGENTS.md`](AGENTS.md).
+Skill `$write-5w5` prowadzi cały przebieg i wywołuje pomocniczy skill źródłowy. Sam `$extract-5w5-sources` służy wtedy, gdy potrzebne są wyłącznie `Bible.md` i `Commentary.md`.
 
-## Automatyczne wydobywanie źródeł
+## Narzędzia
 
-Repozytorium zawiera lokalny skill [`extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md). Waliduje on odnośnik, pobiera wersety w prawidłowej kolejności i odnajduje najmniejszą sekcję lub zestaw sekcji komentarza obejmujących cały fragment.
-
-Podgląd bez zapisywania plików:
+Podgląd dopasowania bez zapisu:
 
 ```text
-python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26" --dry-run
+python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
+  "2Tm 2,20-26" --dry-run
 ```
 
-Utworzenie `Bible.md` i roboczego `Commentary.md`:
+Wydobycie źródeł dla nowego katalogu:
 
 ```text
-python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26"
+python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
+  "2Tm 2,20-26"
 ```
 
-Roboczy wyciąg komentarza należy następnie ograniczyć do materiału bezpośrednio dotyczącego wskazanych wersetów. Skrypt celowo nie nadpisuje istniejących plików bez jawnej opcji `--force`.
+Skrypt celowo odmawia nadpisania istniejących plików bez `--force`. Tej opcji wolno użyć dopiero po przeczytaniu istniejącej zawartości i na polecenie wymagające jej zastąpienia.
 
-## Standard jakości
+Trzy zakresy kontroli:
 
-Gotowe opracowanie powinno być:
+```text
+python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase sources
+python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase outline
+python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase final
+```
 
-- wierne tekstowi EIB i źródłowemu komentarzowi;
-- zakorzenione w kontekście historycznym, literackim i kanonicznym;
-- precyzyjne w oddzieleniu pierwotnego znaczenia od współczesnego zastosowania;
-- zwarte, zrozumiałe i wolne od niepotrzebnego żargonu;
-- analityczne i duszpastersko odpowiedzialne, ale nie kaznodziejskie;
-- możliwe do przeczytania w około pięć minut.
+Przy korekcie istniejącego opracowania kompletny plan pozostaje poza repozytorium i jest sprawdzany bez nadpisywania tekstu docelowego:
+
+```text
+python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase outline \
+  --document "/bezpieczny/katalog/outline.md"
+```
+
+Walidator rozróżnia:
+
+- `BŁĄD` — naruszenie twarde, kod wyjścia 1;
+- `OSTRZEŻENIE` — heurystyka wymagająca oceny, bez blokowania kodem wyjścia;
+- `RECENZJA` — kwestia semantyczna, której skrypt uczciwie nie potrafi zatwierdzić.
+
+Bramka przechodzi po kodzie 0, świadomym rozstrzygnięciu każdego ostrzeżenia oraz — dla szkieletu i tekstu finalnego — werdykcie semantycznym `PRZESZEDŁ`. Po poprawkach wymagana jest ponowna kontrola mechaniczna i semantyczna.
+
+Automat sprawdza m.in. nazwy i zakres, dokładność `Bible.md`, dosłowność zachowanych fragmentów komentarza, strukturę `5w5.md`, GMF i ORPS, pełne oraz skrócone listy odnośników, cytaty powiązane z odnośnikiem oraz objętość. Nie potwierdza poprawności egzegezy, zasadności kotwic, teologii biblijnej ani zastosowania — temu służy bramka semantyczna skillu.
+
+## Testy
+
+Skrypty korzystają wyłącznie ze standardowej biblioteki Pythona. Pełny zestaw testów:
+
+```text
+python3 -m unittest discover -s tests -v
+```
+
+Testy obejmują parser zakresów, wybór sekcji komentarza, pusty lub nieciągły rozdział, dokładność źródeł oraz mutacje najważniejszych reguł finalnego dokumentu. Istniejący fragment `2Tm 2,20-26` jest próbką regresyjną i nie jest modyfikowany przez testy.

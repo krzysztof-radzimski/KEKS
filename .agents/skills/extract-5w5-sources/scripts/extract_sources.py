@@ -197,6 +197,10 @@ def validate_and_collect(
             chapters[str(passage.start_chapter)],
             f"Wersety {passage.book} {passage.start_chapter}",
         )
+        if not verse_numbers:
+            raise ExtractionError(
+                f"Rozdział {passage.book} {passage.start_chapter} nie zawiera wersetów."
+            )
         normalized = Passage(
             passage.book,
             passage.start_chapter,
