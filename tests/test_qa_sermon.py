@@ -149,7 +149,7 @@ class SermonQaTests(unittest.TestCase):
         self.assertIn("SER003", changed.stdout)
 
     def test_rejects_directory_outside_sermons(self) -> None:
-        study = self.root / "Jo" / REFERENCE
+        study = self.root / "5w5" / "Jo" / REFERENCE
         study.mkdir(parents=True)
         result = self.run_phase("sources", study)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)

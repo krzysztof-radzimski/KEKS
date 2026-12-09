@@ -6,7 +6,7 @@ W projekcie KEKS twórz po polsku opracowania fragmentów Biblii i kazania ekspo
 
 - **Pięciominutówka 5w5.** Zwięzłe opracowanie objaśnia fragment i prowadzi do odpowiedzi. Ma formę studium do przeczytania w około pięć minut. Użyj [`$write-5w5`](.agents/skills/write-5w5/SKILL.md).
 - **Kazanie ekspozycyjne KEKS.** Tekst do wygłoszenia prowadzi słuchacza tokiem perykopy od czytania przez wykład do odpowiedzi. Do szkieletu, pełnego kazania lub jego recenzji użyj [`$write-sermon`](.agents/skills/write-sermon/SKILL.md).
-- **Same źródła.** Do wydobycia lub sprawdzenia tekstu i wyciągu użyj [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md). Dla kazania wybierz katalog wyjściowy `kazania`.
+- **Same źródła.** Do wydobycia lub sprawdzenia tekstu i wyciągu użyj [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md). Ekstraktor zapisuje domyślnie w katalogu `5w5`. Dla kazania wybierz katalog wyjściowy `kazania`.
 
 ## Reguły wspólne
 
@@ -46,15 +46,16 @@ Przy kwerendzie możesz też zadać pytania wprost w Study Assistant w aplikacji
 
 Wspólną normą treści i stylu dla autora oraz recenzenta jest [`tools/styl_5w5.md`](tools/styl_5w5.md). Finalny `5w5.md` celuje w 650–850 słów bez nagłówków. Przekroczenie 900 słów wymaga wyraźnego polecenia użytkownika.
 
-Gotowe opracowanie ma cztery pliki.
+Opracowania 5w5 leżą w katalogu `5w5`, w podkatalogu księgi. Gotowe opracowanie ma cztery pliki.
 
 ```text
-<SKRÓT>/
-└── <SKRÓT> <ROZDZIAŁ>,<ZAKRES>/
-    ├── Bible.md
-    ├── Commentary.md
-    ├── 5w5.md
-    └── 5w5.pdf
+5w5/
+└── <SKRÓT>/
+    └── <SKRÓT> <ROZDZIAŁ>,<ZAKRES>/
+        ├── Bible.md
+        ├── Commentary.md
+        ├── 5w5.md
+        └── 5w5.pdf
 ```
 
 ### 1. Źródła
@@ -64,7 +65,7 @@ Uruchom ekstraktor najpierw z `--dry-run`. Sprawdź znormalizowany odnośnik i k
 Dla nowego opracowania albo polecenia obejmującego źródła skróć lokalny komentarz do materiału potrzebnego dla fragmentu. Zachowaj oryginalne brzmienie, język, nagłówki, kolejność i oznaczenia wersetów; każde cięcie oznacz `[…]`. Przy punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że wykryty błąd źródła jest niezbędny do wykonania tej korekty. Następnie uruchom:
 
 ```text
-python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
+python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase sources
 ```
 
 ### 2. Szkielet przed prozą
@@ -111,6 +112,6 @@ Przed oddaniem przeprowadź samokontrolę i niezależną recenzję dokładnie we
 
 Stosuj [standard KEKS](tools/keks_zasady.md) oraz [procedurę kazania](.agents/skills/write-sermon/SKILL.md). Pełny przebieg prowadzi od źródeł przez szkielet i recenzję R0 do rękopisu oraz przeglądu zgodności ze szkieletem.
 
-W `kazania/<SKRÓT>/<SKRÓT rozdział,zakres>/` zapisz `Bible.md`, `Commentary.md`, `szkielet.md` i `Kazanie.md` zgodnie z zamówionym etapem. Ten sam fragment może mieć również własny katalog 5w5.
+W `kazania/<SKRÓT>/<SKRÓT rozdział,zakres>/` zapisz `Bible.md`, `Commentary.md`, `szkielet.md` i `Kazanie.md` zgodnie z zamówionym etapem. Ten sam fragment może mieć również własny katalog opracowania w `5w5/<SKRÓT>/`.
 
 `tools/qa_sermon.py` prowadzi kontrolę mechaniczną faz `sources`, `outline` i `final`. Teologię, wierność wykładu i dopasowanie zastosowania ocenia recenzja według standardu KEKS.

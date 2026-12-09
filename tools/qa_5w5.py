@@ -95,6 +95,8 @@ def load_extractor(path: Path = EXTRACTOR_PATH) -> ModuleType:
 
 
 EXTRACTOR = load_extractor()
+# Opracowania 5w5 leżą w <korzeń>/5w5/<SKRÓT>/<SKRÓT rozdział,zakres>/.
+STUDY_ROOT = EXTRACTOR.DEFAULT_OUTPUT_ROOT
 
 
 def add(issues: list[Issue], level: str, code: str, message: str) -> None:
@@ -813,6 +815,13 @@ def validate_fragment(
             "REF001",
             "katalog fragmentu zawiera dodatkowe elementy: " + ", ".join(unexpected),
         )
+    if fragment_dir.resolve().parent.parent != root.resolve() / STUDY_ROOT:
+        add(
+            issues,
+            "BŁĄD",
+            "REF001",
+            f"katalog opracowania 5w5 powinien leżeć w {STUDY_ROOT}/<SKRÓT>/",
+        )
     passage, verses, ordinals = canonical_passage(root, fragment_dir, issues)
     if passage is None:
         return issues
@@ -860,7 +869,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Sprawdź mechaniczne kryteria katalogu opracowania 5w5."
     )
-    parser.add_argument("fragment", type=Path, help="Np. '2Tm/2Tm 2,20-26'.")
+    parser.add_argument("fragment", type=Path, help="Np. '5w5/2Tm/2Tm 2,20-26'.")
     parser.add_argument(
         "--phase",
         choices=("sources", "outline", "final"),

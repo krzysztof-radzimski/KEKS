@@ -5,7 +5,7 @@ description: Wydobywa tekst fragmentu z projektowego Bible.json oraz prowadzi pr
 
 # Wydobywanie źródeł 5w5
 
-To jest faza źródłowa. Dalsze fazy prowadzi `$write-5w5` dla opracowania pięciominutowego lub `$write-sermon` dla kazania. Dla kazania dodaj `--output-root kazania` do komend ekstraktora, także przy podglądzie, a w kroku 6 użyj `python3 tools/qa_sermon.py "kazania/<KSIĘGA>/<FRAGMENT>" --phase sources`.
+To jest faza źródłowa. Dalsze fazy prowadzi `$write-5w5` dla opracowania pięciominutowego lub `$write-sermon` dla kazania. Ekstraktor zapisuje domyślnie w `5w5/<KSIĘGA>/<FRAGMENT>/`. Dla kazania dodaj `--output-root kazania` do komend ekstraktora, także przy podglądzie, a w kroku 6 użyj `python3 tools/qa_sermon.py "kazania/<KSIĘGA>/<FRAGMENT>" --phase sources`.
 
 ## Procedura
 
@@ -35,14 +35,14 @@ To jest faza źródłowa. Dalsze fazy prowadzi `$write-5w5` dla opracowania pię
 6. Gdy polecenie obejmuje komplet źródeł, uruchom bramkę źródłową właściwą dla wybranego trybu. Wyciąg nowy lub uzupełniony porównaj z materiałem w Logos. Przy ponownym użyciu sprawdzonego wyciągu porównaj kopię z zachowanym wyciągiem, w tym z jego metryką.
 
    ```bash
-   python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
+   python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase sources
    ```
 
    Jeśli masz źródłowy eksport w Markdown poza repozytorium, przekaż do bramki `--commentary "<ścieżka do eksportu>"` na potrzeby znakowego porównania. Jeżeli nazwa księgi w eksporcie jest niestandardowa, dodaj także `--commentary-alias`.
 
 ## Zachowanie skryptu
 
-Skrypt przyjmuje pojedynczy werset, zakres między rozdziałami lub cały rozdział. Odczytuje zakres niezależnie od kolejności kluczy w `Bible.json`, sprawdza jego kompletność i zapisuje `Bible.md` w katalogu fragmentu. Użyj `--output-root`, aby zapisać wynik w innym miejscu.
+Skrypt przyjmuje pojedynczy werset, zakres między rozdziałami lub cały rozdział. Odczytuje zakres niezależnie od kolejności kluczy w `Bible.json`, sprawdza jego kompletność i zapisuje `Bible.md` w katalogu fragmentu. Domyślnym katalogiem nadrzędnym jest `5w5`. Opcja `--output-root` wskazuje inny, np. `kazania`.
 
 Jeżeli masz eksport komentarza w Markdown z zakresami w nagłówkach, możesz wydobyć też roboczy `Commentary.md`. Skrypt wybierze najmniejszą sekcję lub zestaw sekcji obejmujących cały fragment. Dopisz `--commentary-alias` tylko wtedy, gdy skrypt nie rozpoznaje nazwy księgi.
 

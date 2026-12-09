@@ -12,6 +12,10 @@ from pathlib import Path
 from typing import Any
 
 
+# Domyślny katalog nadrzędny opracowań 5w5 (względem katalogu roboczego).
+# Kazania zapisuje się z opcją --output-root kazania.
+DEFAULT_OUTPUT_ROOT = Path("5w5")
+
 BOOK_ALIASES: dict[str, tuple[str, ...]] = {
     "Rdz": ("Genesis", "Gen"),
     "Wj": ("Exodus", "Exod", "Ex"),
@@ -436,7 +440,12 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Eksport komentarza w Markdown z zakresami wersetów w nagłówkach.",
     )
-    parser.add_argument("--output-root", type=Path, default=Path("."))
+    parser.add_argument(
+        "--output-root",
+        type=Path,
+        default=DEFAULT_OUTPUT_ROOT,
+        help="Katalog nadrzędny katalogów ksiąg: domyślnie 5w5, dla kazań kazania.",
+    )
     parser.add_argument(
         "--commentary-alias",
         help="Dodatkowa nazwa księgi używana w nagłówkach komentarza.",

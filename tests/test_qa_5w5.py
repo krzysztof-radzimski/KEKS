@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -27,7 +28,7 @@ qa = load_module()
 class QaFixture:
     def __init__(self, base: Path):
         self.root = base
-        self.fragment = base / "2Tm" / "2Tm 2,1-2"
+        self.fragment = base / "5w5" / "2Tm" / "2Tm 2,1-2"
         self.fragment.mkdir(parents=True)
         bible = {
             "books": {
@@ -439,9 +440,23 @@ class QaTests(unittest.TestCase):
         self.fixture.write_document(" ".join(["słowo"] * 901))
         self.assertIn("DOC005", [issue.code for issue in errors(self.validate())])
 
-    def test_repository_example_passes_hard_gate(self):
-        real = ROOT / "2Tm" / "2Tm 2,20-26"
-        self.assertEqual(errors(qa.validate_fragment(ROOT, real)), [])
+    def test_study_outside_study_root_is_rejected(self):
+        legacy = self.fixture.root / "2Tm" / self.fixture.fragment.name
+        shutil.copytree(self.fixture.fragment, legacy)
+        issues = errors(qa.validate_fragment(self.fixture.root, legacy))
+        self.assertIn("REF001", [issue.code for issue in issues])
+        self.assertNotIn("REF001", [issue.code for issue in errors(self.validate())])
+
+    def test_repository_example_sources_pass_hard_gate(self):
+        # Próbka przechowuje opracowanie jako DOCX i PDF, więc test obejmuje jej źródła.
+        real = ROOT / "5w5" / "2Tm" / "2Tm 2,20-26"
+        self.assertEqual(real.parent.parent, ROOT / qa.STUDY_ROOT)
+        issues = []
+        passage, verses, ordinals = qa.canonical_passage(ROOT, real, issues)
+        self.assertIsNotNone(passage)
+        qa.check_bible(real, passage, verses, issues)
+        qa.check_commentary(real, passage, ordinals, issues, None, None)
+        self.assertEqual(errors(issues), [])
 
 
 if __name__ == "__main__":

@@ -64,11 +64,11 @@ class PassageTests(unittest.TestCase):
 
             result = subprocess.run(command, cwd=root, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            fragment = root / "2Tm" / "2Tm 2,20-26"
+            fragment = root / "5w5" / "2Tm" / "2Tm 2,20-26"
             self.assertEqual([path.name for path in fragment.iterdir()], ["Bible.md"])
             self.assertEqual(
                 (fragment / "Bible.md").read_bytes(),
-                (ROOT / "2Tm" / fragment.name / "Bible.md").read_bytes(),
+                (ROOT / "5w5" / "2Tm" / fragment.name / "Bible.md").read_bytes(),
             )
 
     def test_parses_same_and_cross_chapter_ranges(self):

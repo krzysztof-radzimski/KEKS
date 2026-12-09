@@ -5,7 +5,7 @@ description: "Tworzy lub dopracowuje polskie opracowanie fragmentu Biblii w Mark
 
 # Tworzenie opracowania 5w5
 
-Pracuj z katalogu głównego projektu. Przeczytaj w całości `AGENTS.md` i `tools/styl_5w5.md`. Zapisz komplet w czterech plikach `Bible.md`, `Commentary.md`, `5w5.md` i `5w5.pdf`. Gdy zamówiono tylko konspekt PDF z gotowego Markdown, zastosuj etap „Konspekt PDF” i porównaj oba dokumenty.
+Pracuj z katalogu głównego projektu. Przeczytaj w całości `AGENTS.md` i `tools/styl_5w5.md`. Zapisz komplet w katalogu `5w5/<SKRÓT>/<SKRÓT rozdział,zakres>/` w czterech plikach `Bible.md`, `Commentary.md`, `5w5.md` i `5w5.pdf`. Gdy zamówiono tylko konspekt PDF z gotowego Markdown, zastosuj etap „Konspekt PDF” i porównaj oba dokumenty.
 
 Jeśli katalog lub `5w5.md` już istnieje, najpierw przeczytaj jego zawartość oraz bieżący diff. Nie zastępuj ręcznych zmian użytkownika szkieletem ani wygenerowaną wersją; zmień tylko zakres objęty poleceniem.
 
@@ -19,7 +19,7 @@ Ustal tryb przed pracą: **nowe opracowanie** nie ma jeszcze `5w5.md`; **korekta
 4. Uruchom bramkę źródłową.
 
    ```bash
-   python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
+   python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase sources
    ```
 
    Jeśli porównujesz wyciąg z przygotowanym eksportem lokalnym, przekaż do każdej bramki `--commentary "<ścieżka do eksportu>"` i w razie potrzeby ten sam `--commentary-alias`.
@@ -38,10 +38,10 @@ Uruchom bramkę mechaniczną:
 
 ```bash
 # nowe opracowanie
-python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase outline
+python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase outline
 
 # korekta istniejącego opracowania
-python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase outline \
+python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase outline \
   --document "<TEMP>/outline.md"
 ```
 
@@ -58,7 +58,7 @@ Po werdykcie `PRZESZEDŁ` zachowaj zatwierdzony szkielet w przygotowanym katalog
 3. Na podstawie treści Markdown przygotuj `5w5.pdf` według instrukcji poniżej. Uruchom bramkę finalną.
 
    ```bash
-   python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase final
+   python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase final
    ```
 
    Opcji `--allow-long` użyj tylko wtedy, gdy użytkownik wyraźnie pozwolił przekroczyć 900 słów.

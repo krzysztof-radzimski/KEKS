@@ -25,23 +25,22 @@ Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragment
 
 ## Struktura fragmentu 5w5
 
-Każdy fragment ma katalog wewnątrz katalogu księgi:
+Opracowania 5w5 leżą w katalogu `5w5`, a kazania w katalogu `kazania`. Każdy fragment ma katalog wewnątrz katalogu księgi:
 
 ```text
 5w5/
-└── 
-  2Tm/
-  └── 2Tm 2,20-26/
-      ├── Bible.md
-      ├── Commentary.md
-      ├── 5w5.md
-      └── 5w5.pdf
+└── 2Tm/
+    └── 2Tm 2,20-26/
+        ├── Bible.md
+        ├── Commentary.md
+        ├── 5w5.md
+        └── 5w5.pdf
 ```
 
 - `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu.
 - `Commentary.md` zawiera dosłowny wyciąg z wykorzystanego komentarza i jego metrykę.
 - `5w5.md` zawiera pięć części. Są to Kontekst, Struktura, GMF + ORPS, Teologia biblijna i Zastosowanie.
-- `5w5.pdf` zawiera dwukolumnową tabelę z sześcioma wierszami, w tym osobne wiersze głównego przesłania i oczekiwanej reakcji pierwszych odbiorców. [Przykładowy konspekt 2Tm 2:20–26](2Tm/2Tm%202,20-26/5w5.pdf).
+- `5w5.pdf` zawiera dwukolumnową tabelę z sześcioma wierszami, w tym osobne wiersze głównego przesłania i oczekiwanej reakcji pierwszych odbiorców. [Przykładowy konspekt 2Tm 2:20–26](5w5/2Tm/2Tm%202,20-26/2Tm%202,20-26%20-%205w5.pdf).
 
 Nazwy katalogów używają przecinka i zwykłego łącznika (`2Tm 2,20-26`). Odnośniki wewnątrz `5w5.md` używają dwukropka i półpauzy (`2Tm 2:20–26`).
 
@@ -72,7 +71,7 @@ python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
   "2Tm 2,20-26" --dry-run
 ```
 
-Wydobądź tekst biblijny do nowego katalogu.
+Wydobądź tekst biblijny do nowego katalogu. Domyślnie powstaje on w `5w5/<KSIĘGA>/<FRAGMENT>/`, tutaj w `5w5/2Tm/2Tm 2,20-26/`.
 
 ```text
 python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
@@ -84,15 +83,15 @@ Autor przygotowuje `Commentary.md` z sekcji przeczytanej w Logos. Gdy ma eksport
 Trzy zakresy kontroli:
 
 ```text
-python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase sources
-python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase outline
-python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase final
+python3 tools/qa_5w5.py "5w5/2Tm/2Tm 2,20-26" --phase sources
+python3 tools/qa_5w5.py "5w5/2Tm/2Tm 2,20-26" --phase outline
+python3 tools/qa_5w5.py "5w5/2Tm/2Tm 2,20-26" --phase final
 ```
 
 Przy korekcie istniejącego opracowania kompletny plan pozostaje poza repozytorium i jest sprawdzany bez nadpisywania tekstu docelowego:
 
 ```text
-python3 tools/qa_5w5.py "2Tm/2Tm 2,20-26" --phase outline \
+python3 tools/qa_5w5.py "5w5/2Tm/2Tm 2,20-26" --phase outline \
   --document "/bezpieczny/katalog/outline.md"
 ```
 
@@ -139,4 +138,4 @@ Skrypty korzystają wyłącznie ze standardowej biblioteki Pythona. Pełny zesta
 python3 -m unittest discover -s tests -v
 ```
 
-Testy obejmują parser zakresów, wybór sekcji komentarza, pusty lub nieciągły rozdział, dokładność źródeł oraz mutacje najważniejszych reguł finalnego dokumentu. Istniejący fragment `2Tm 2,20-26` jest próbką regresyjną i nie jest modyfikowany przez testy.
+Testy obejmują parser zakresów, wybór sekcji komentarza, pusty lub nieciągły rozdział, dokładność źródeł oraz mutacje najważniejszych reguł finalnego dokumentu. Źródła istniejącego fragmentu `5w5/2Tm/2Tm 2,20-26` (`Bible.md` i `Commentary.md`) są próbką regresyjną i nie są modyfikowane przez testy.
