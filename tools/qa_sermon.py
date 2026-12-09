@@ -30,6 +30,18 @@ WORDS_PER_MINUTE = 145
 SOURCE_PREFIX = "> Źródło — "
 # Kazanie objaśnia tekst; te słowa zwykle zdradzają odwołanie do literatury albo ton wykładu.
 LITERATURE_WORD_RE = re.compile(r"(?<!\w)(?:komentator|komentarz|egzeget|wykład)\w*", re.IGNORECASE)
+# Zapowiedzi, etykiety nad własnymi zdaniami i pytania z gotową odpowiedzią osłabiają tok kazania.
+META_COMMENTARY_RE = re.compile(
+    r"(?<!\w)(?:zauważcie|spójrzmy|zobaczmy|pomyślcie|zapytajmy siebie|teraz dochodzimy"
+    r"|mój wniosek|moim wnioskiem|wyciągam z tego wniosek|moje zastosowanie|moim zastosowaniem"
+    r"|krok dalej|żeby nie przesadzić)(?!\w)"
+    r"|\?[ \t]+(?:nie|tak)[.!]",
+    re.IGNORECASE,
+)
+# Formułka na otwarcie odkłada moment, w którym słuchacz wchodzi w sprawę tekstu.
+OPENING_FORMULA_RE = re.compile(r"(?:bracia i siostry|drodzy|kochani|umiłowani)(?!\w)", re.IGNORECASE)
+# Wyrażenie nagłówka z qa_5w5 pochłania puste wiersze; tu nagłówek znika bez zmiany numeracji.
+HEADING_LINE_RE = re.compile(r"^#{1,6}[ \t][^\n]*$", re.MULTILINE)
 # Metryka podaje autorów przed tytułem w kursywie: „Autor, *Tytuł*, …”.
 SOURCE_AUTHORS_RE = re.compile(r"(?P<authors>[^*„”]+?),\s*\*")
 AUTHOR_SPLIT_RE = re.compile(r"\s+(?:i|oraz|and)\s+|\s*[;&]\s*")
@@ -133,6 +145,29 @@ def check_sources_in_prose(
         )
 
 
+def check_spoken_style(label: str, prose: str, issues: list[Issue]) -> None:
+    spoken = HEADING_LINE_RE.sub("", prose)
+    first = re.search(r"\S", spoken)
+    if first and OPENING_FORMULA_RE.match(spoken, first.start()):
+        line = spoken.count("\n", 0, first.start()) + 1
+        add(
+            issues,
+            "OSTRZEŻENIE",
+            "SER006",
+            f"{label}:{line} — kazanie zaczyna się formułką; pierwsze zdanie ma od razu "
+            "wprowadzić w sprawę tekstu",
+        )
+    for match in META_COMMENTARY_RE.finditer(spoken):
+        line = spoken.count("\n", 0, match.start()) + 1
+        add(
+            issues,
+            "OSTRZEŻENIE",
+            "SER006",
+            f"{label}:{line} — „{match.group().strip()}”: zapowiedź, etykieta albo pytanie "
+            "z gotową odpowiedzią; tok ma wynikać z tekstu",
+        )
+
+
 def check_reading(
     markdown: str,
     passage: object,
@@ -197,6 +232,7 @@ def validate_fragment(
     prose, word_count = check_reading(sermon, passage, verses, issues)
     check_tagged_quotes("Kazanie.md", prose, bible, issues)
     check_sources_in_prose("Kazanie.md", prose, source_authors(fragment), issues)
+    check_spoken_style("Kazanie.md", prose, issues)
     return issues, word_count
 
 

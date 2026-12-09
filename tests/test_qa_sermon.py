@@ -187,6 +187,20 @@ class SermonQaTests(unittest.TestCase):
         self.assertEqual(result.stdout.count("[OSTRZEŻENIE SER005]"), 2)
         self.assertIn("Kazanie.md:", result.stdout)
 
+    def test_warns_about_opening_formula_announcements_and_self_answers(self) -> None:
+        self.write_sermon_body(
+            "Bracia i siostry, zauważcie, co mówi tekst. Czy to sprzeczność? Nie. "
+            "A teraz mój wniosek."
+        )
+        result = self.run_phase("final")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.count("[OSTRZEŻENIE SER006]"), 4)
+
+        self.write_sermon_body("Paweł nie podaje tu metody. Daje miarę. Krew? Tak mówi stróż.")
+        clean = self.run_phase("final")
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        self.assertNotIn("SER006", clean.stdout)
+
     def test_rejects_directory_outside_sermons(self) -> None:
         study = self.root / "5w5" / "Jo" / REFERENCE
         study.mkdir(parents=True)

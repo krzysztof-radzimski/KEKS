@@ -128,7 +128,7 @@ python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase outline
 python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase final
 ```
 
-Faza finalna porównuje także pełne czytanie i oznaczone cytaty z `Bible.json` oraz podaje orientacyjny czas z czytaniem. Kazanie nie przytacza komentatorów, dlatego bramka zgłasza błąd, gdy proza wymienia autora z metryki `Commentary.md`. Ostrzega też przed słowami „komentator”, „komentarz”, „egzegeta” i „wykład”. Sens i wierność ekspozycji ocenia recenzja planu i prozy.
+Faza finalna porównuje także pełne czytanie i oznaczone cytaty z `Bible.json` oraz podaje orientacyjny czas z czytaniem. Kazanie nie przytacza komentatorów, dlatego bramka zgłasza błąd, gdy proza wymienia autora z metryki `Commentary.md`. Ostrzega też przed słowami „komentator”, „komentarz”, „egzegeta” i „wykład” oraz przed formułką na otwarcie, zapowiedziami w rodzaju „zauważcie”, etykietami w rodzaju „mój wniosek” i pytaniami z gotową odpowiedzią. Sens, wierność ekspozycji oraz siłę i rejestr prozy ocenia recenzja planu i prozy.
 
 ## Testy
 
