@@ -5,16 +5,16 @@
 W projekcie KEKS twórz po polsku opracowania fragmentów Biblii i kazania ekspozycyjne o wysokiej jakości egzegetycznej i teologicznej. Dobierz tryb do zlecenia.
 
 - **Pięciominutówka 5w5.** Zwięzłe opracowanie objaśnia fragment i prowadzi do odpowiedzi. Ma formę studium do przeczytania w około pięć minut. Użyj [`$write-5w5`](.agents/skills/write-5w5/SKILL.md).
-- **Kazanie ekspozycyjne KEKS.** Tekst do wygłoszenia prowadzi słuchacza tokiem perykopy od czytania przez wykład do odpowiedzi. Do szkieletu, pełnego kazania lub jego recenzji użyj [`$write-sermon`](.agents/skills/write-sermon/SKILL.md).
+- **Kazanie ekspozycyjne KEKS.** Tekst do wygłoszenia prowadzi słuchacza tokiem perykopy od czytania przez objaśnienie tekstu do odpowiedzi. Do szkieletu, pełnego kazania lub jego recenzji użyj [`$write-sermon`](.agents/skills/write-sermon/SKILL.md).
 - **Same źródła.** Do wydobycia lub sprawdzenia tekstu i wyciągu użyj [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md). Ekstraktor zapisuje domyślnie w katalogu `5w5`. Dla kazania wybierz katalog wyjściowy `kazania`.
 
 ## Reguły wspólne
 
 1. `Bible.json` jest jedynym źródłem brzmienia tekstu biblijnego EIB. Cytaty kopiuj znakowo, bez poprawiania, uwspółcześniania ani parafrazy.
-2. Egzegezę, kontekst historyczno-literacki, strukturę i główne wnioski teologiczne oprzyj na zweryfikowanym komentarzu z biblioteki Logos. Zapisz potrzebny wyciąg i jego pochodzenie w `Commentary.md` danego fragmentu.
-3. Cały `Bible.json` może służyć do kontekstu księgi i powiązań kanonicznych. Wnioski egzegetyczne muszą mieć oparcie w tekście i wykorzystanym komentarzu.
-4. Do kwerendy w Logos używaj aplikacji desktopowej zgodnie ze skillem `logos-research`. Użycie źródeł internetowych lub spoza biblioteki Logos wymaga wyraźnego polecenia użytkownika.
-5. Jeśli komentarz nie obejmuje fragmentu albo nie wystarcza do rzetelnego wniosku, nie uzupełniaj luki domysłem. Wskaż dokładnie brakujący materiał.
+2. Egzegezę, kontekst historyczno-literacki, strukturę i główne wnioski teologiczne oprzyj na kilku zweryfikowanych komentarzach z biblioteki Logos, a nie na jednym opracowaniu. Pierwszeństwo mają serie, którym użytkownik nadał priorytet w Logos (Library → Prioritize Books). W Passage Guide, w sekcji Commentaries na karcie Priority, weź od góry co najmniej trzy komentarze obejmujące fragment, jeśli biblioteka je zawiera. Komentarz spoza tych serii może je uzupełnić, ale ich nie zastępuje. Zapisz potrzebne wyciągi i ich pochodzenie w `Commentary.md` danego fragmentu.
+3. Cały `Bible.json` może służyć do kontekstu księgi i powiązań kanonicznych. Wnioski egzegetyczne muszą mieć oparcie w tekście i wykorzystanych komentarzach. Gdy komentarze się różnią, zapisz ich stanowiska i rację wybranego odczytania.
+4. Do kwerendy w Logos używaj aplikacji desktopowej zgodnie ze skillem `logos-research`. Pytania trudne lub sporne kieruj do Study Assistant w trybie Research, opisanego niżej. Użycie źródeł internetowych lub spoza biblioteki Logos wymaga wyraźnego polecenia użytkownika.
+5. Jeśli komentarze nie obejmują fragmentu albo nie wystarczają do rzetelnego wniosku, nie uzupełniaj luki domysłem. Wskaż dokładnie brakujący materiał.
 6. Nie nadpisuj istniejącego opracowania ani ręcznych zmian. Najpierw przeczytaj pliki i bieżący diff, potem zmieniaj wyłącznie zakres polecenia.
 
 Skrót księgi zawsze ustal na podstawie klucza `.books` albo pola `bsname` w `Bible.json`. Tekst wersetu znajduje się pod ścieżką
@@ -29,18 +29,19 @@ Nazwy katalogów używają przecinka i zwykłego łącznika, np. `2Tm 2,20-26` a
 
 `Bible.md` zawiera wyłącznie nagłówek z odnośnikiem, informację „EIB, przekład dosłowny” oraz wszystkie wersety z wyraźnymi numerami, w dokładnym brzmieniu i kolejności z `Bible.json`. Przy zakresie obejmującym kilka rozdziałów zachowaj ich nagłówki.
 
-`Commentary.md` zaczyna się od zakresu fragmentu i danych źródłowych w osobnym bloku.
+`Commentary.md` zaczyna się od zakresu fragmentu i danych źródłowych w osobnym bloku. Każdy wykorzystany komentarz ma w nim własny wiersz `Źródło`, w kolejności priorytetów.
 
 ```markdown
 # Wyciąg z komentarza — <ZAKRES>
 
-> Źródło — <autor, tytuł, wydanie, strony lub sekcja, adres zasobu w Logos>.
+> Źródło — <autor, tytuł, seria i tom, wydawca i rok, strony lub sekcja, adres zasobu w Logos>.
+> Źródło — <kolejny komentarz w tym samym układzie>.
 > Pominięcia oznaczono `[…]`.
 ```
 
-Zachowaj tekst części potrzebnych do opracowania, np. z sekcji `Form/Structure/Setting`, `Comment` i `Explanation`. Wstaw znacznik pominięcia w osobnym wierszu. Archiwalny wyciąg może wskazywać wersję repozytorium i sekcję zachowanego eksportu.
+Wyciąg z każdego komentarza poprzedź nagłówkiem `## <autor>, <tytuł> (<seria>)`. Zachowaj tekst części potrzebnych do opracowania, np. z sekcji `Form/Structure/Setting`, `Comment` i `Explanation`. Wstaw znacznik pominięcia w osobnym wierszu. Archiwalny wyciąg może wskazywać wersję repozytorium i sekcję zachowanego eksportu.
 
-Przy kwerendzie możesz też zadać pytania wprost w Study Assistant w aplikacji Logos, zgodnie ze skillem `logos-research`. Podaj dokładny zakres perykopy, ogranicz kwerendę do biblioteki użytkownika i zapytaj np. o tok argumentacji, główne przesłanie lub oczekiwaną reakcję pierwszych odbiorców. Poproś o wskazanie komentarza oraz strony lub sekcji. Wykorzystane wnioski sprawdź w `Bible.json` i w otwartych komentarzach.
+Trudne pytania zadawaj w Study Assistant w trybie Research (`logos4:StudyAssistant;Mode=research`), zgodnie ze skillem `logos-research`. Ten tryb sam planuje kwerendę, czyta Biblię, słowniki i komentarze z biblioteki użytkownika i zestawia stanowiska. Nadaje się do sporów interpretacyjnych, wariantów tekstu oraz pytań o tok argumentacji, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców. Podaj dokładny zakres perykopy, wymień komentarze z priorytetowych serii i poproś przy każdym stanowisku o komentarz oraz stronę lub sekcję. Zadaj kilka przemyślanych pytań, bo tryb zużywa miesięczny limit AI. Odpowiedź asystenta jest tropem, a nie źródłem. Wykorzystane wnioski sprawdź w `Bible.json` i w otwartych komentarzach, a do `Commentary.md` przenieś tekst komentarza. Pytania, tryb i link do rozmowy zapisz w szkielecie albo w notatkach roboczych.
 
 ## Opracowania 5w5
 
@@ -60,9 +61,9 @@ Opracowania 5w5 leżą w katalogu `5w5`, w podkatalogu księgi. Gotowe opracowan
 
 ### 1. Źródła
 
-Uruchom ekstraktor najpierw z `--dry-run`. Sprawdź znormalizowany odnośnik i komplet wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem oraz w Logos pełną sekcję komentarza obejmującą fragment. Oceń granice perykopy i wystarczalność materiału, a następnie wydobądź `Bible.md` i zapisz lokalny `Commentary.md`.
+Uruchom ekstraktor najpierw z `--dry-run`. Sprawdź znormalizowany odnośnik i komplet wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem oraz w Logos pełne sekcje komentarzy obejmujące fragment, wybranych według reguły 2. Oceń granice perykopy i wystarczalność materiału, a następnie wydobądź `Bible.md` i zapisz lokalny `Commentary.md`.
 
-Dla nowego opracowania albo polecenia obejmującego źródła skróć lokalny komentarz do materiału potrzebnego dla fragmentu. Zachowaj oryginalne brzmienie, język, nagłówki, kolejność i oznaczenia wersetów; każde cięcie oznacz `[…]`. Przy punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że wykryty błąd źródła jest niezbędny do wykonania tej korekty. Następnie uruchom:
+Dla nowego opracowania albo polecenia obejmującego źródła skróć lokalne wyciągi do materiału potrzebnego dla fragmentu. Zachowaj oryginalne brzmienie, język, nagłówki, kolejność i oznaczenia wersetów; każde cięcie oznacz `[…]`. Przy punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego wyciągu, chyba że wykryty błąd źródła jest niezbędny do wykonania tej korekty. Następnie uruchom:
 
 ```text
 python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase sources
@@ -112,6 +113,8 @@ Przed oddaniem przeprowadź samokontrolę i niezależną recenzję dokładnie we
 
 Stosuj [standard KEKS](tools/keks_zasady.md) oraz [procedurę kazania](.agents/skills/write-sermon/SKILL.md). Pełny przebieg prowadzi od źródeł przez szkielet i recenzję R0 do rękopisu oraz przeglądu zgodności ze szkieletem.
 
+Kazanie objaśnia słuchaczom tekst Pisma, a nie referuje literatury. Nie jest wykładem ani midraszem. W `Kazanie.md` nie wymieniaj komentatorów ani tytułów komentarzy, nie powołuj się na „komentatorów” i nie nazywaj kazania wykładem. Wniosek z komentarzy podaj jako objaśnienie tekstu, a jego źródło zostaw w `szkielet.md` i `Commentary.md`. Szczegóły opisuje sekcja 3 standardu KEKS.
+
 W `kazania/<SKRÓT>/<SKRÓT rozdział,zakres>/` zapisz `Bible.md`, `Commentary.md`, `szkielet.md` i `Kazanie.md` zgodnie z zamówionym etapem. Ten sam fragment może mieć również własny katalog opracowania w `5w5/<SKRÓT>/`.
 
-`tools/qa_sermon.py` prowadzi kontrolę mechaniczną faz `sources`, `outline` i `final`. Teologię, wierność wykładu i dopasowanie zastosowania ocenia recenzja według standardu KEKS.
+`tools/qa_sermon.py` prowadzi kontrolę mechaniczną faz `sources`, `outline` i `final`. W fazie `final` zgłasza błąd, gdy proza kazania wymienia autora z preambuły `Commentary.md`, i ostrzega przed słowami „komentator”, „komentarz”, „egzegeta” i „wykład”. Teologię, wierność objaśnienia i dopasowanie zastosowania ocenia recenzja według standardu KEKS.

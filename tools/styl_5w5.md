@@ -4,7 +4,7 @@ To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde gra
 
 ## 1. Zasady pracy z tekstem
 
-1. **Najpierw źródła, potem teza.** Brzmienie tekstu EIB ustal w `Bible.json`. Egzegezę, kontekst i strukturę oprzyj na zweryfikowanym komentarzu z Logos i udokumentuj w lokalnym `Commentary.md`. Braku źródła nie zastępuj domysłem.
+1. **Najpierw źródła, potem teza.** Brzmienie tekstu EIB ustal w `Bible.json`. Egzegezę, kontekst i strukturę oprzyj na kilku zweryfikowanych komentarzach z Logos, zaczynając od serii, którym użytkownik nadał priorytet, i udokumentuj w lokalnym `Commentary.md`. Gdy komentarze się różnią, zapisz stanowiska i rację wyboru. Braku źródła nie zastępuj domysłem.
 2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
 3. **GMF wynika z całego fragmentu.** Jedno pełne zdanie odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
 4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.

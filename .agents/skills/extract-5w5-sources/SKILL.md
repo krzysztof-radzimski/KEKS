@@ -15,7 +15,7 @@ To jest faza źródłowa. Dalsze fazy prowadzi `$write-5w5` dla opracowania pię
    python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26" --dry-run
    ```
 
-2. Sprawdź znormalizowany odnośnik i liczbę wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem. Oceń, czy istniejący sprawdzony wyciąg dla tego zakresu wystarcza do zlecenia. Przy przygotowaniu lub uzupełnieniu komentarza użyj wbudowanego skillu `logos-research` w aplikacji desktopowej Logos. Przeczytaj całą sekcję obejmującą perykopę. Oceń granice fragmentu i wystarczalność materiału.
+2. Sprawdź znormalizowany odnośnik i liczbę wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem. Oceń, czy istniejący sprawdzony wyciąg dla tego zakresu wystarcza do zlecenia. Przy przygotowaniu lub uzupełnieniu wyciągu użyj wbudowanego skillu `logos-research` w aplikacji desktopowej Logos. Komentarze wybierz według reguły 2 w `AGENTS.md`: w Passage Guide, na karcie Priority, weź od góry co najmniej trzy komentarze obejmujące fragment, jeśli biblioteka je zawiera. W każdym przeczytaj całą sekcję obejmującą perykopę. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research i sprawdź jego tropy w tych komentarzach. Oceń granice fragmentu i wystarczalność materiału.
 3. Wydobądź brakujący `Bible.md` poniższą komendą.
 
    ```bash
@@ -23,12 +23,13 @@ To jest faza źródłowa. Dalsze fazy prowadzi `$write-5w5` dla opracowania pię
    ```
 
 4. Jeśli pliki już istnieją, przeczytaj ich zawartość oraz diff i ogranicz zmiany do zakresu polecenia. `--force` jest dopuszczalne po wyraźnym poleceniu zastąpienia istniejących źródeł. Porównaj `Bible.md` z zakresem w `Bible.json`.
-5. Kiedy przygotowujesz komentarz, zapisz w `Commentary.md` potrzebny materiał. Przenieś tekst z Logos przez schowek lub Print/Export zgodnie ze skillem. Zachowaj oryginalne brzmienie, język, nagłówki i kolejność. Umieszczaj `[…]` w osobnym wierszu w każdym miejscu cięcia. Dodaj metrykę źródła z adresem w Logos oraz stronami z wydania lub nazwą sekcji.
+5. Kiedy przygotowujesz wyciąg, zapisz w `Commentary.md` potrzebny materiał z każdego wykorzystanego komentarza. Przenieś tekst z Logos przez schowek lub Print/Export zgodnie ze skillem. Zachowaj oryginalne brzmienie, język, nagłówki i kolejność. Umieszczaj `[…]` w osobnym wierszu w każdym miejscu cięcia. Dla każdego komentarza dodaj w preambule osobny wiersz `Źródło` z adresem w Logos oraz stronami z wydania lub nazwą sekcji, a jego wyciąg poprzedź nagłówkiem `## <autor>, <tytuł> (<seria>)`. Odpowiedzi Study Assistant nie są wyciągiem i nie trafiają do `Commentary.md`.
 
    ```markdown
    # Wyciąg z komentarza — 2Tm 2,20–26
 
-   > Źródło — <autor, tytuł, wydanie, strony lub sekcja, adres zasobu w Logos>.
+   > Źródło — <autor, tytuł, seria i tom, wydawca i rok, strony lub sekcja, adres zasobu w Logos>.
+   > Źródło — <kolejny komentarz w tym samym układzie>.
    > Pominięcia oznaczono `[…]`.
    ```
 
@@ -52,5 +53,7 @@ python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
 ```
 
 Po podglądzie możesz uruchomić tę samą komendę bez `--dry-run` dla nowego kompletu źródeł. Następnie skróć roboczy wyciąg i uzupełnij jego metrykę. Gdy nagłówki eksportu nie opisują zakresów, przygotuj wyciąg z sekcji odczytanej w Logos.
+
+Ekstraktor wybiera sekcje z jednego eksportu. Przy kilku komentarzach przygotuj wyciąg z każdego eksportu osobno i połącz je w jednym `Commentary.md` w kolejności preambuły.
 
 Jeżeli w bibliotece brakuje materiału wystarczającego dla badanego fragmentu, wskaż dokładnie, którego zakresu lub zagadnienia brakuje.

@@ -10,18 +10,18 @@
 
 KEKS pomaga przygotować [kazanie ekspozycyjne](#kazania-ekspozycyjne-keks) i [krótkie studium biblijne 5w5](#workflow-5w5). Obie formy korzystają z tekstu EIB i komentarzy z biblioteki Logos.
 
-Kazanie prowadzi słuchacza tokiem perykopy od czytania przez wykład do odpowiedzi. Opracowanie 5w5 pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz współczesne zastosowanie.
+Kazanie prowadzi słuchacza tokiem perykopy od czytania przez objaśnienie tekstu do odpowiedzi. Opracowanie 5w5 pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz współczesne zastosowanie.
 
 Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków. `5w5.pdf` przedstawia tę samą treść w formie jednostronicowego konspektu A4 do prezentacji trwającej 3–5 minut.
 
 ## Źródła prawdy
 
 - [`Bible.json`](Bible.json) — dokładne brzmienie Biblii w przekładzie dosłownym EIB.
-- Biblioteka Logos — komentarze do egzegezy, kontekstu historyczno-literackiego, struktury i wniosków teologicznych. Każdy fragment ma własny wyciąg z informacją o źródle.
+- Biblioteka Logos — kilka komentarzy z serii, którym użytkownik nadał priorytet (Passage Guide → Priority), do egzegezy, kontekstu historyczno-literackiego, struktury i wniosków teologicznych. Trudne pytania wspiera Study Assistant w trybie Research, a jego tropy sprawdza się w komentarzach. Każdy fragment ma własny wyciąg z informacją o źródłach.
 - [`tools/styl_5w5.md`](tools/styl_5w5.md) — wspólny standard autora i recenzenta.
 - [`AGENTS.md`](AGENTS.md) — twarde granice oraz routing workflow.
 
-Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragmentu, wskaż brakujący materiał.
+Jeżeli komentarze nie dają podstaw do rzetelnego opracowania wskazanego fragmentu, wskaż brakujący materiał.
 
 ## Struktura fragmentu 5w5
 
@@ -38,7 +38,7 @@ Opracowania 5w5 leżą w katalogu `5w5`, a kazania w katalogu `kazania`. Każdy 
 ```
 
 - `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu.
-- `Commentary.md` zawiera dosłowny wyciąg z wykorzystanego komentarza i jego metrykę.
+- `Commentary.md` zawiera dosłowne wyciągi z wykorzystanych komentarzy i ich metrykę.
 - `5w5.md` zawiera pięć części. Są to Kontekst, Struktura, GMF + ORPS, Teologia biblijna i Zastosowanie.
 - `5w5.pdf` zawiera dwukolumnową tabelę z sześcioma wierszami, w tym osobne wiersze głównego przesłania i oczekiwanej reakcji pierwszych odbiorców. [Przykładowy konspekt 2Tm 2:20–26](5w5/2Tm/2Tm%202,20-26/2Tm%202,20-26%20-%205w5.pdf).
 
@@ -128,7 +128,7 @@ python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase outline
 python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase final
 ```
 
-Faza finalna porównuje także pełne czytanie i oznaczone cytaty z `Bible.json` oraz podaje orientacyjny czas z czytaniem. Sens i wierność ekspozycji ocenia recenzja planu i prozy.
+Faza finalna porównuje także pełne czytanie i oznaczone cytaty z `Bible.json` oraz podaje orientacyjny czas z czytaniem. Kazanie nie przytacza komentatorów, dlatego bramka zgłasza błąd, gdy proza wymienia autora z metryki `Commentary.md`. Ostrzega też przed słowami „komentator”, „komentarz”, „egzegeta” i „wykład”. Sens i wierność ekspozycji ocenia recenzja planu i prozy.
 
 ## Testy
 

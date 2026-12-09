@@ -27,6 +27,13 @@ QUOTE_REFERENCE_RE = re.compile(
     rf"[ \t]*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\)"
 )
 WORDS_PER_MINUTE = 145
+SOURCE_PREFIX = "> Źródło — "
+# Kazanie objaśnia tekst; te słowa zwykle zdradzają odwołanie do literatury albo ton wykładu.
+LITERATURE_WORD_RE = re.compile(r"(?<!\w)(?:komentator|komentarz|egzeget|wykład)\w*", re.IGNORECASE)
+# Metryka podaje autorów przed tytułem w kursywie: „Autor, *Tytuł*, …”.
+SOURCE_AUTHORS_RE = re.compile(r"(?P<authors>[^*„”]+?),\s*\*")
+AUTHOR_SPLIT_RE = re.compile(r"\s+(?:i|oraz|and)\s+|\s*[;&]\s*")
+NAME_TOKEN_RE = re.compile(r"[^\W\d_][\w’'-]*")
 
 
 def read_document(path: Path, issues: list[Issue]) -> str:
@@ -71,6 +78,59 @@ def check_tagged_quotes(
                 "SER003",
                 f"{location} — cytat nie jest znakowo zgodny z {reference} w Bible.json",
             )
+
+
+def source_authors(fragment: Path) -> list[str]:
+    """Zwraca nazwiska autorów z wierszy „Źródło” w preambule Commentary.md."""
+    path = fragment / "Commentary.md"
+    if not path.is_file():
+        return []
+    _, _, remainder = path.read_text(encoding="utf-8").partition("\n\n")
+    preamble, _, _ = remainder.partition("\n\n")
+    surnames: list[str] = []
+    for line in preamble.splitlines():
+        entry = SOURCE_AUTHORS_RE.match(line, len(SOURCE_PREFIX))
+        if not line.startswith(SOURCE_PREFIX) or entry is None:
+            continue
+        for person in AUTHOR_SPLIT_RE.split(entry.group("authors")):
+            names = [
+                token
+                for token in NAME_TOKEN_RE.findall(person)
+                if token[0].isupper() and len(token) >= 3
+            ]
+            if names and names[-1] not in surnames:
+                surnames.append(names[-1])
+    return surnames
+
+
+def name_pattern(surname: str) -> re.Pattern[str]:
+    # Rdzeń bez końcowej samogłoski obejmuje też odmianę, np. Fernando → Fernanda.
+    stem = surname[:-1] if len(surname) > 4 and surname[-1].lower() in "aeiouy" else surname
+    return re.compile(rf"(?<!\w){re.escape(stem)}\w*")
+
+
+def check_sources_in_prose(
+    label: str, prose: str, authors: list[str], issues: list[Issue]
+) -> None:
+    for surname in authors:
+        for match in name_pattern(surname).finditer(prose):
+            line = prose.count("\n", 0, match.start()) + 1
+            add(
+                issues,
+                "BŁĄD",
+                "SER004",
+                f"{label}:{line} — proza wymienia autora wyciągu ({match.group()}); "
+                "kazanie objaśnia tekst bez powoływania się na komentatorów",
+            )
+    for match in LITERATURE_WORD_RE.finditer(prose):
+        line = prose.count("\n", 0, match.start()) + 1
+        add(
+            issues,
+            "OSTRZEŻENIE",
+            "SER005",
+            f"{label}:{line} — słowo „{match.group()}”: kazanie nie referuje komentarzy "
+            "i nie nazywa siebie wykładem",
+        )
 
 
 def check_reading(
@@ -136,6 +196,7 @@ def validate_fragment(
         return issues, None
     prose, word_count = check_reading(sermon, passage, verses, issues)
     check_tagged_quotes("Kazanie.md", prose, bible, issues)
+    check_sources_in_prose("Kazanie.md", prose, source_authors(fragment), issues)
     return issues, word_count
 
 

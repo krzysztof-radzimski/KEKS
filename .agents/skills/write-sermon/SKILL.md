@@ -9,17 +9,17 @@ Przeczytaj [reguły projektu](../../../AGENTS.md) i [standard KEKS](../../../too
 
 ## 1. Źródła
 
-Użyj [procedury źródłowej](../extract-5w5-sources/SKILL.md) z `--output-root kazania`. Pracuj w `kazania/<SKRÓT>/<SKRÓT rozdział,zakres>/`, korzystając z odnośnika znormalizowanego przez ekstraktor. Możesz wykorzystać istniejący wyciąg z Logos dla tego samego zakresu po sprawdzeniu jego metryki, treści i wystarczalności do nowego zadania. Zachowaj jego pochodzenie w lokalnym `Commentary.md`. Przy potrzebie uzupełnienia sprawdź właściwą sekcję w Logos.
+Użyj [procedury źródłowej](../extract-5w5-sources/SKILL.md) z `--output-root kazania`. Pracuj w `kazania/<SKRÓT>/<SKRÓT rozdział,zakres>/`, korzystając z odnośnika znormalizowanego przez ekstraktor. Oprzyj się na kilku komentarzach z serii, którym użytkownik nadał priorytet w Logos, według reguły 2 w `AGENTS.md`. Otwórz Passage Guide i na karcie Priority weź od góry co najmniej trzy komentarze obejmujące perykopę, jeśli biblioteka je zawiera. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research i sprawdź jego tropy w otwartych komentarzach. Możesz wykorzystać istniejący wyciąg z Logos dla tego samego zakresu po sprawdzeniu jego metryki, treści i wystarczalności do nowego zadania. Zachowaj jego pochodzenie w lokalnym `Commentary.md`. Przy potrzebie uzupełnienia sprawdź właściwe sekcje w Logos.
 
 ```bash
 python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase sources
 ```
 
-Wynik mechaniczny uzupełnij sprawdzeniem, czy komentarz rzeczywiście pokrywa fragment i uzasadnia ważne rozstrzygnięcia. Wyjaśnij dokładnie ewentualny brak źródła.
+Wynik mechaniczny uzupełnij sprawdzeniem, czy komentarze rzeczywiście pokrywają fragment i uzasadniają ważne rozstrzygnięcia. Wyjaśnij dokładnie ewentualny brak źródła.
 
 ## 2. Szkielet i recenzja R0
 
-Zapisz `szkielet.md` według sekcji 1–2 standardu KEKS. Pokaż, jak z ruchu tekstu wynikają jego główne przesłanie i oczekiwana reakcja pierwszych odbiorców. Zapisz osobno główną myśl kazania i planowaną odpowiedź dzisiejszych słuchaczy. Powiąż części wykładu, drogę do Chrystusa i zastosowanie z tą samą myślą.
+Zapisz `szkielet.md` według sekcji 1–2 standardu KEKS. Pokaż, jak z ruchu tekstu wynikają jego główne przesłanie i oczekiwana reakcja pierwszych odbiorców. Zapisz osobno główną myśl kazania i planowaną odpowiedź dzisiejszych słuchaczy. Powiąż części kazania, drogę do Chrystusa i zastosowanie z tą samą myślą. Przy ważnych tezach podaj komentarze z sekcją, a przy rozbieżnościach — stanowiska i rację wyboru. Zapisz też pytania zadane w Study Assistant, tryb, zakres i link do rozmowy.
 
 ```bash
 python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase outline
@@ -31,10 +31,12 @@ Przy pełnym zleceniu przejdź do prozy po pomyślnej recenzji R0. Gdy użytkown
 
 ## 3. Proza i kontrola końcowa
 
-Napisz `Kazanie.md` według sekcji 3 standardu. Sprawdź każdy cytat. Każde nowe istotne twierdzenie umocuj w źródłach i dopisz jego podstawę do rejestru tez. Zmiana głównej myśli lub przebiegu wykładu wymaga powrotu do szkieletu i recenzji R0.
+Napisz `Kazanie.md` według sekcji 3 standardu. To kazanie, nie wykład: nie wymieniaj w nim komentatorów ani tytułów komentarzy i nie powołuj się na „komentatorów”. Wnioski z komentarzy podaj jako objaśnienie tekstu, a źródła zostaw w szkielecie i wyciągu. Sprawdź każdy cytat. Każde nowe istotne twierdzenie umocuj w źródłach i dopisz jego podstawę do rejestru tez. Zmiana głównej myśli lub przebiegu kazania wymaga powrotu do szkieletu i recenzji R0.
 
 ```bash
 python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase final
 ```
+
+Bramka zgłasza błąd `SER004`, gdy proza wymienia autora z preambuły `Commentary.md`, oraz ostrzeżenie `SER005` przy słowach „komentator”, „komentarz”, „egzegeta” i „wykład”. Usuń przyczynę albo uzasadnij ostrzeżenie, np. gdy słowo odnosi się do sceny biblijnej.
 
 Zleć odczytową recenzję gotowej prozy wobec planu i źródeł według sekcji 4. Przy braku drugiego agenta wykonaj oddzielny przegląd i opisz to w raporcie. Przeczytaj gotowe kazanie od początku do końca w tempie mówienia. Wprowadź uzasadnione poprawki i ponów odpowiednie kontrole. Raportuj stan źródeł, wynik recenzji, wynik mechaniczny i orientacyjny czas. Jeśli starszy tekst nie ma szkieletu, przy samej recenzji sprawdź źródła i kotwice bez odtwarzania rzekomo wcześniejszego planu.

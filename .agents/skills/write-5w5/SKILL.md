@@ -14,8 +14,8 @@ Ustal tryb przed pracą: **nowe opracowanie** nie ma jeszcze `5w5.md`; **korekta
 ## Faza 1: źródła
 
 1. Użyj `$extract-5w5-sources` najpierw z `--dry-run`, aby ustalić znormalizowany zakres bez zapisu.
-2. Przeczytaj fragment z bezpośrednim kontekstem w `Bible.json` oraz całą sekcję komentarza w Logos, w tym jej strukturę i podsumowanie. Oceń granice perykopy i wystarczalność materiału.
-3. Dla nowego opracowania wydobądź `Bible.md`, a w `Commentary.md` zapisz wyciąg z Logos z metryką źródła według `AGENTS.md`. Gdy źródła już istnieją, przeczytaj je i zweryfikuj. Przy korekcie punktowej zmień wyciąg tylko wtedy, gdy jest to potrzebne dla zamówionej korekty.
+2. Przeczytaj fragment z bezpośrednim kontekstem w `Bible.json` oraz całe sekcje kilku komentarzy w Logos, w tym ich strukturę i podsumowanie. Komentarze wybierz według reguły 2 w `AGENTS.md`: w Passage Guide, na karcie Priority, weź od góry co najmniej trzy obejmujące fragment, jeśli biblioteka je zawiera. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research i sprawdź jego tropy w tych komentarzach. Oceń granice perykopy i wystarczalność materiału.
+3. Dla nowego opracowania wydobądź `Bible.md`, a w `Commentary.md` zapisz wyciągi z Logos z metryką każdego źródła według `AGENTS.md`. Gdy źródła już istnieją, przeczytaj je i zweryfikuj. Przy korekcie punktowej zmień wyciąg tylko wtedy, gdy jest to potrzebne dla zamówionej korekty.
 4. Uruchom bramkę źródłową.
 
    ```bash
@@ -26,7 +26,7 @@ Ustal tryb przed pracą: **nowe opracowanie** nie ma jeszcze `5w5.md`; **korekta
 
 5. W trybie korekty uruchom dodatkowo `--phase final` i zapisz pełny wynik jako stan bazowy. Kod 1 jest tu dopuszczalny, ponieważ diagnozujesz zastaną wersję. Jeśli twardy błąd wymaga rozszerzenia zakresu polecenia, uzyskaj decyzję użytkownika przed zmianą.
 
-Nie przechodź dalej bez kodu 0 bramki źródłowej, rozstrzygnięcia jej ostrzeżeń, wymaganej decyzji o konflikcie zakresu ani wtedy, gdy komentarz nie wystarcza do rzetelnej interpretacji.
+Nie przechodź dalej bez kodu 0 bramki źródłowej, rozstrzygnięcia jej ostrzeżeń, wymaganej decyzji o konflikcie zakresu ani wtedy, gdy komentarze nie wystarczają do rzetelnej interpretacji.
 
 ## Faza 2: szkielet przed prozą
 
@@ -45,7 +45,7 @@ python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase outline \
   --document "<TEMP>/outline.md"
 ```
 
-W trybie korekty opcja `--document` sprawdza mechanicznie kompletny plan tymczasowy, więc istniejący twardy błąd w nienaruszonym pliku docelowym nie blokuje zatwierdzenia jego poprawki. Następnie, w obu trybach, zleć recenzentowi wyłącznie odczytową ocenę tego samego szkieletu wobec `Bible.md`, lokalnego `Commentary.md`, pełnej sekcji komentarza z Logos i `tools/styl_5w5.md`. Gdy nie ma drugiego agenta, wykonaj oddzielny przebieg recenzji. Stosuj protokół, pytania, kody i werdykt z sekcji 7 wspólnego standardu. Raport ma najwyżej 10 pozycji.
+W trybie korekty opcja `--document` sprawdza mechanicznie kompletny plan tymczasowy, więc istniejący twardy błąd w nienaruszonym pliku docelowym nie blokuje zatwierdzenia jego poprawki. Następnie, w obu trybach, zleć recenzentowi wyłącznie odczytową ocenę tego samego szkieletu wobec `Bible.md`, lokalnego `Commentary.md`, pełnych sekcji wykorzystanych komentarzy z Logos i `tools/styl_5w5.md`. Gdy nie ma drugiego agenta, wykonaj oddzielny przebieg recenzji. Stosuj protokół, pytania, kody i werdykt z sekcji 7 wspólnego standardu. Raport ma najwyżej 10 pozycji.
 
 Nie pisz ani nie zmieniaj prozy, dopóki szkielet nie obejmuje całego fragmentu, GMF i ORPS nie wynikają ze struktury, a recenzent nie zwróci `WERDYKT: PRZESZEDŁ`. Po dwóch nieudanych korektach wróć do źródeł zamiast dopisywać kolejną rundę uwag.
 

@@ -4,19 +4,28 @@
 
 **Założenia.** Limit 20 minut obejmuje czytanie perykopy. To ostrożne założenie, a tekst bez czytania będzie odpowiednio krótszy. Zastosowanie trafia najpierw do głoszących i starszych, a w krótszej części do całego zboru.
 
-**Słuchacze.** Uczestnicy warsztatu KEKS: głoszący, starsi i członkowie zborów, którzy uczą się przygotowywać wykład tekstu.
+**Słuchacze.** Uczestnicy warsztatu KEKS: głoszący, starsi i członkowie zborów, którzy uczą się przygotowywać kazania ekspozycyjne.
 
-**Źródła.** `Bible.md` (EIB, przekład dosłowny). `Commentary.md` — J. B. Polhill, *Acts*, NAC 26, sekcje „(4) Farewell Address to the Ephesian Elders (20:17–35)” i „(5) Final Leave-Taking (20:36–38)”. Teksty spoza perykopy pochodzą z `Bible.json`.
+**Źródła.** `Bible.md` (EIB, przekład dosłowny). Teksty spoza perykopy pochodzą z `Bible.json`. `Commentary.md` zawiera wyciągi z pięciu komentarzy z serii, którym użytkownik nadał priorytet w Logos, w kolejności karty Priority w Passage Guide:
+
+1. G. A. Krodel, *Acts*, Augsburg Commentary on the New Testament (1986), dalej „Krodel”.
+2. J. A. Fitzmyer, *The Acts of the Apostles*, The Anchor Yale Bible 31 (1998), dalej „Fitzmyer”.
+3. A. Fernando, *Acts*, The NIV Application Commentary (1998), dalej „Fernando”. Odsyłacze: OM — *Original Meaning*, BC — *Bridging Contexts*, CS — *Contemporary Significance*.
+4. F. F. Bruce, *The Book of the Acts*, The New International Commentary on the New Testament (1988), dalej „Bruce”.
+5. C. K. Barrett, *Acts*, t. 2, International Critical Commentary, dalej „Barrett”.
+
+Kotwice wskazują komentarz i oznaczenie akapitu z wyciągu: wersety, które komentarz omawia, albo nazwę części. Eksporty nie mają znaczników stron. Jednotomowy *NIV Application Commentary on the Bible* (2024) w Dz 20 powtarza skrót tekstu Fernanda, więc nie jest osobnym źródłem. Dwa tomy Hermeneia (Conzelmann, Pervo) stoją dalej w kolejce priorytetów. Pięć komentarzy wystarczyło do rozstrzygnięć, więc ich nie eksportowano. Pierwsza wersja planu opierała się na jednym komentarzu spoza priorytetowych serii (J. B. Polhill, NAC 26). Ta wersja go zastępuje (§ 14).
 
 **Tytuł roboczy.** Stado nabyte krwią.
 
 ## 1. Kontekst
 
-- **Granice perykopy.** W. 17 otwiera nową scenę w Milecie po relacji z żeglugi (20:13–16). W. 38 zamyka ją odprowadzeniem Pawła na statek. W 21:1 zaczyna się kolejny etap podróży. Polhill omawia mowę (20:17–35) i pożegnanie (20:36–38) w dwóch kolejnych podsekcjach.
-- **Gatunek.** To narracja Łukasza z wplecioną mową pożegnalną, czyli testamentem. Według Polhilla to trzecia i ostatnia mowa Pawła z okresu misji. Po mowie do Żydów (13:16–41) i do pogan (17:22–31) jest jedyną skierowaną do chrześcijan. Spośród mów Pawła w Dziejach najbardziej przypomina jego listy. Ma cechy mów pożegnalnych (Rdz 49; Joz 23–24; 1Sm 12; Łk 22:14–38; J 13–17): zgromadzenie słuchaczy, zapowiedź odejścia, osobisty przykład, napomnienia i zapowiedź trudnych czasów.
-- **Miejsce w księdze.** Scena zamyka służbę Pawła w Efezie i całą jego misję na wschodzie. Odtąd celem staje się Rzym (Polhill, 20:36–38). Za mową stoją trzy miesiące w synagodze i dwa lata nauczania w szkole Tyrannosa (19:8–10), zwycięstwo Słowa nad magią (19:18–20) i rozruchy (19:23–41). Postanowienie „w Duchu” (19:21) i spisek Żydów (20:3) prowadzą Pawła przez Macedonię. Pośpiech na Pięćdziesiątnicę każe mu ominąć Efez i wezwać starszych do Miletu (20:16–17). Po perykopie następują dalsze ostrzeżenia Ducha (21:4, 11) i gotowość Pawła na śmierć (21:13).
-- **Dane historyczne potrzebne do zrozumienia.** „Prezbiterzy” (w. 17) to ci sami ludzie, których w. 28 nazywa „biskupami”. Według Polhilla terminy są w NT praktycznie wymienne. Może tu chodzić raczej o funkcję doglądania stada niż o urząd. Polhill nie wyklucza, że pierwszych starszych ustanowił sam Paweł. „Po domach” (w. 20) oznacza najpewniej spotkania kościołów domowych (Polhill). Kolekta dla Jerozolimy stanowi tło podróży (Polhill; Rz 15:31). W kazaniu jej nie rozwijam.
-- **Związek z 2Tm.** Polhill wskazuje 1Tm 4:1–16 i 2Tm 3:1–4:8 jako najbliższe paralele mowy. Odnotowuje też wspólny obraz ukończonego biegu (Dz 20:24 i 2Tm 4:7). Według niego listy do Tymoteusza, związane z kościołem w Efezie, potwierdzają spełnienie zapowiedzi z w. 30. Tymoteusz należy do towarzyszy tej podróży (Dz 20:4). Mógł więc słyszeć tę mowę (hipoteza, T27). Według 1Tm 1:3 Paweł pozostawił go później w Efezie.
+- **Granice perykopy.** W. 17 otwiera nową scenę w Milecie po relacji z żeglugi (20:13–16). W. 38 zamyka ją odprowadzeniem Pawła na statek. W 21:1 zaczyna się kolejny etap podróży. Fitzmyer i Barrett omawiają 20:17–38 jako jedną jednostkę. Bruce dzieli ją na wezwanie (17), mowę (18–35) i pożegnanie (36–38).
+- **Gatunek.** To narracja Łukasza z wplecioną mową pożegnalną. Mowa pełni funkcję testamentu Pawła (Fitzmyer, Comment; Bruce, 17). Jest jedyną mową Pawła w Dziejach skierowaną do chrześcijan (Fitzmyer, Comment; Bruce, 17; Krodel, Introduction). Ma motywy mów pożegnalnych ze Starego i Nowego Testamentu: wspomnienie służby, zapowiedź odejścia, napomnienia i ostrzeżenia, powierzenie Bogu (Krodel, gatunek; Fitzmyer, Comment). Fitzmyer nazywa ją mową całkowicie pasterską, bez kerygmatu i apologii. Bruce i Barrett widzą w niej także element obrony własnego postępowania (Bruce, 17; Barrett, 18).
+- **Miejsce w księdze.** Mowa wieńczy pobyt Pawła w Efezie i zapowiada koniec jego działalności misyjnej na wschodzie (Fitzmyer, Comment; Bruce, 25–27). Za mową stoją trzy miesiące w synagodze i dwa lata nauczania w szkole Tyrannosa (19:8–10), zwycięstwo Słowa nad magią (19:18–20) i rozruchy (19:23–41). Postanowienie „w Duchu” (19:21) i spisek Żydów (20:3) prowadzą Pawła przez Macedonię. Pośpiech na Pięćdziesiątnicę każe mu ominąć Efez i wezwać starszych do Miletu (20:16–17). Po perykopie następują dalsze ostrzeżenia Ducha (21:4, 11) i gotowość Pawła na śmierć (21:13).
+- **Dane historyczne potrzebne do zrozumienia.** „Prezbiterzy” (w. 17) to ci sami ludzie, których w. 28 nazywa „biskupami” (wszystkie pięć komentarzy). „Starszy” mówi raczej o dojrzałości i pozycji, „nadzorca” o zadaniu (Fernando, OM; Barrett, 28). „Po domach” (w. 20) oznacza spotkania wierzących w domach, obok nauczania publicznego (Barrett, 20; Krodel, 18b–21; Bruce, 18–21). Kolekty dla Jerozolimy Łukasz tu nie wspomina (Fitzmyer, Notes 22), więc jej nie rozwijam.
+- **Kwestie historyczne poza kazaniem.** Krodel uważa mowę za konstrukcję Łukasza, a Listy pastoralne za pseudonimowe (Krodel, struktura i 22–26). Barrett referuje podobne opinie i ocenia, że Dzieje i Listy pastoralne powstały w podobnych okolicznościach (Barrett, wstęp). Fitzmyer widzi kompozycję Łukasza, która może opierać się na jego pawłowym źródle (Fitzmyer, Comment). Bruce dopuszcza, że Łukasz słyszał tę mowę i oddaje jej treść z pamięci (Bruce, 17). Kazanie objaśnia mowę tak, jak podaje ją tekst, i nie rozstrzyga tych sporów.
+- **Związek z 2Tm.** Barrett przytacza zestawienie sześciu paraleli mowy z Listami pastoralnymi, które sporządził S. G. Wilson. Są to ukończony bieg (Dz 20:24; 2Tm 4:7), troska o Kościół po odejściu Pawła, herezja z zewnątrz i z wewnątrz oraz czujność (2Tm 2:14n; 3:1n; 4:2n), odpowiedzialność starszych i przykład Pawła (2Tm 1:13–14; 2:2; 3:10n), cierpienie i bliska śmierć (2Tm 1:11–12; 2:3; 3:11; 4:6n), przestroga przed chciwością (1Tm 6:9–10) oraz powierzenie łasce (2Tm 4:22). Barrett ocenia te paralele jako *real and substantial* (Barrett, wstęp). Fernando zauważa, że listy pisane do starszych mają z tą mową wiele wspólnego (Fernando, OM). Oba listy łączą się z Efezem: 1Tm wprost (1Tm 1:3), 2Tm przez wzmianki o Onezyforze i Tychiku (2Tm 1:18; 4:12). W zestawieniu przytoczonym przez Barretta ośrodkiem zagrożenia herezją jest Efez (Dz 20:17n; 1Tm 1:3). Tymoteusz należy do towarzyszy tej podróży (Dz 20:4). Mógł więc słyszeć tę mowę (hipoteza, T27). Według 1Tm 1:3 Paweł pozostawił go później w Efezie.
 
 ## 2. Struktura
 
@@ -25,13 +34,15 @@
 | 17 | Wezwanie | Paweł wzywa z Efezu prezbiterów zgromadzenia. | Wstęp: zgromadzenie słuchaczy testamentu. |
 | 18–21 | Przeszłość — wzór | „Wy wiecie”: pokora i łzy, nic pożytecznego nie zatajone, nauczanie publicznie i po domach, Żydom i Grekom, opamiętanie i wiara w Pana Jezusa. | Wzór, który starsi mają naśladować. |
 | 22–27 | Przyszłość Pawła i rozliczenie | Idzie „związany w duchu” ku więzom. Życie liczy mniej niż dokończenie biegu i posługi od Pana Jezusa. Nie zobaczą go więcej. Jest czysty od krwi, bo ogłosił cały plan Boga. | Przygotowanie starszych na nieobecność Pawła i zamknięcie jego rozliczenia. |
-| 28–31 | Kulminacja — wezwanie | „Uważajcie” na siebie i na całe stado, które Duch powierzył im jako biskupom. Mają paść zgromadzenie Boga nabyte krwią. Przyjdą wilki z zewnątrz, a zwodziciele wyjdą z ich grona. „Czuwajcie”, pamiętając łzy Pawła. | Podstawowe polecenie mowy (Polhill: *basic charge*). Tu są jej jedyne dwa rozkazy. |
-| 32–35 | Powierzenie i ostatnie napomnienie | Paweł powierza ich Bogu i Słowu łaski, które buduje i daje dziedzictwo. Nie pożądał cudzego. Pracował rękami, aby wspierać słabych, pamiętając słowo Jezusa. | Błogosławieństwo i ostatnie napomnienie (Polhill: *benediction* i *final exhortation*). |
+| 28–31 | Kulminacja — wezwanie | „Uważajcie” na siebie i na całe stado, które Duch powierzył im jako biskupom. Mają paść zgromadzenie Boga nabyte krwią. Przyjdą wilki z zewnątrz, a zwodziciele wyjdą z ich grona. „Czuwajcie”, pamiętając łzy Pawła. | Praktyczne i teologiczne centrum mowy (Barrett, 28). Tu padają jej jedyne dwa rozkazy. |
+| 32–35 | Powierzenie i ostatnie napomnienie | Paweł powierza ich Bogu i Słowu łaski, które buduje i daje dziedzictwo. Nie pożądał cudzego. Pracował rękami, aby wspierać słabych, pamiętając słowo Jezusa. | Powierzenie i powrót do przykładu Pawła (Krodel, struktura). |
 | 36–38 | Pożegnanie | Modlitwa na kolanach, płacz, pocałunki, ból z powodu zapowiedzi, odprowadzenie na statek. | Rama narracyjna i reakcja postaci. |
 
-**Ruch myśli.** Tekst prowadzi od „wy wiecie” (przykład) przez „ja wiem” (przyszłość Pawła i stada) do „uważajcie… czuwajcie” (zadanie) i „powierzam was” (oparcie), a kończy się modlitwą i płaczem. Polhill wyróżnia dwie główne części mowy: relację Pawła z Efezjanami (18–27) i wezwanie do ich roli jako przywódców (28–35).
+**Ruch myśli.** Tekst prowadzi od „wy wiecie” (przykład) przez „ja wiem” (przyszłość Pawła i stada) do „uważajcie… czuwajcie” (zadanie) i „powierzam was” (oparcie), a kończy się modlitwą i płaczem.
 
-**Sygnały tekstu.** Mowę otwiera „wy wiecie” (18), a pod koniec pada „sami wiecie” (34). Według Polhilla Paweł kończy tak, jak zaczął: swoim przykładem. Słowa „nie uchylałem się” (20, 27) ujmują w ramę pełnię głoszenia. „Uważajcie” (28) i „czuwajcie” (31) otwierają i zamykają część o czujności (Polhill). Łzy pojawiają się w w. 19 i 31, a w w. 37 pojawia się płacz. „Oblicze” pada w w. 25 i 38. Słowa całości łączą rozliczenie z wezwaniem: „całego planu” (27), „całe stado” (28), „każdego z was” (31). Po zapowiedzi ludzi, którzy chcą „pociągnąć za sobą uczniów” (30), pada powierzenie: „powierzam was Bogu i Słowu Jego łaski” (32). Tekst nie zaznacza tego kontrastu, ale kolejność zagrożenia i powierzenia go uprawnia. Polhill: *in the light of the coming threats*. Przedmiotem w. 32 są starsi („was”).
+**Rozbieżności w podziale i wybór.** Krodel dzieli mowę na dwie części: przykład Pawła (18b–27) oraz napomnienia i powierzenie (28–35). W drugiej części powierzenie (32) stoi między dwoma napomnieniami (28–31 i 33–35) (Krodel, struktura i 33–35). Podział na dwie części, 18–27 i 28–35, Fitzmyer odnotowuje jako jedno ze stanowisk. Sam, podobnie jak Bruce, dzieli mowę na cztery części: 18–21, 22–24, 25–31 i 32–35 (Fitzmyer, Comment; Bruce, nagłówki a–d). Fernando porządkuje mowę według trzech tematów: przykład, polecenie z ostrzeżeniem, powierzenie (Fernando, OM). Fitzmyer zaznacza, że strukturę trudno ująć i jest ona przedmiotem sporu (Fitzmyer, Comment). Barrett uważa, że mowa przechodzi od myśli do myśli z licznymi powtórzeniami (Barrett, wstęp). Dwudzielność jest więc wyborem, a nie ustaleniem. Przyjmuję podział Krodela z czterema jednostkami: 18–21, 22–27, 28–31 i 32–35. W. 28 rozpoczyna bezpośrednie wezwania w trybie rozkazującym (Krodel, 28–31). Według Barretta jest praktycznym i teologicznym centrum mowy (Barrett, 28). Zapowiedź z w. 25 zostawiam przy przyszłości Pawła, razem z rozliczeniem (26–27).
+
+**Sygnały tekstu.** Mowę otwiera „wy wiecie” (18), a pod koniec pada „sami wiecie” (34). Paweł kończy więc, jak zaczął, swoim przykładem (Krodel, struktura). Słowa „nie uchylałem się” (20, 27) ujmują w ramę pełnię głoszenia (Krodel, struktura; Barrett, 20). Łzy pojawiają się w w. 19 i 31, a w w. 37 pojawia się płacz (Krodel, struktura; Fernando, BC). „Oblicze” pada w w. 25 i 38. Słowa całości łączą rozliczenie z wezwaniem: „całego planu” (27), „całe stado” (28), „każdego z was” (31). Jawne nauczanie Pawła (20) kontrastuje z „rzeczami zwodniczymi” (30) (Krodel, struktura). Po zapowiedzi ludzi, którzy chcą „pociągnąć za sobą uczniów” (30), pada powierzenie: „powierzam was Bogu i Słowu Jego łaski” (32). Tekst nie zaznacza tego kontrastu, ale kolejność zagrożenia i powierzenia go uprawnia. Przedmiotem w. 32 są starsi („was”).
 
 ## 3. Główne przesłanie i oczekiwana reakcja
 
@@ -39,103 +50,108 @@
 
 **ORPS:** Starsi z Efezu mieli przejąć po Pawle troskę o zgromadzenie — czuwać nad sobą i nad stadem, naśladować jego pełne głoszenie planu Boga, ze łzami strzec wiernych przed zwodzicielami, pracować bezinteresownie i wspierać słabych, polegając na Bogu i Słowie Jego łaski — a przywódcy i zbory, którym Łukasz przekazuje tę mowę, mieli przyjąć ją jako wzór i zadanie: iść śladem Pawła i trwać przy Słowie łaski, a nie przy ludziach, którzy pociągają uczniów za sobą.
 
-**Jak GMF i ORPS wynikają z tekstu.** Wzór (18–27) podaje treść i sposób służby. Wezwanie (28–31) nazywa zadanie. Powierzenie i ostatnie napomnienie (32–35) wskazują oparcie i serce pasterza. Reakcja postaci (36–38) to modlitwa, płacz i odprowadzenie. Mowa zabiega jednak o coś więcej niż wzruszenie. Starsi mają wziąć odpowiedzialność za stado, gdy apostoł odchodzi. Polhill uważa tę mowę za dziedzictwo Pawła dla wszystkich jego zborów i wezwanie przywódców, by szli jego śladem. Według niego w w. 32 Paweł przekazuje starszym „sztandar” (T2, T21).
+**Jak GMF i ORPS wynikają z tekstu.** Wzór (18–27) podaje treść i sposób służby. Wezwanie (28–31) nazywa zadanie. Powierzenie i ostatnie napomnienie (32–35) wskazują oparcie i serce pasterza. Reakcja postaci (36–38) to modlitwa, płacz i odprowadzenie. Mowa zabiega jednak o coś więcej niż wzruszenie. Starsi mają wziąć odpowiedzialność za stado, gdy apostoł odchodzi. Paweł stawia siebie za wzór ich pracy, nauczania i troski o wierzących. Łukasz chce, by tak zapamiętali Pawła także czytelnicy Dziejów (Fitzmyer, Comment). Dziedzictwo Pawła ma być stałym przykładem dla Kościoła, który starsi mają mieć przed oczami po odejściu Pawła (Krodel, Introduction). Wezwanie do odpowiedzialnej służby pasterskiej opiera się na przykładzie z przeszłości i ostrzeżeniach przed przyszłością (Barrett, 31).
 
 ## 4. Teologia biblijna i droga do Chrystusa
 
-- **Chrystus w samej perykopie.** Pan Jezus jest przedmiotem zbawiennej wiary (21). Od Niego Paweł przyjął posługę świadczenia o ewangelii łaski (24). Zgromadzenie zostało nabyte krwią, czyli według Polhilla krwią Jezusa przelaną na krzyżu (28). Słowa Jezusa wyznaczają miarę posługi (35). Droga do Chrystusa jest więc wewnętrzna: stado ma właściciela, który zapłacił za nie życiem.
-- **Linia pasterska w kanonie (jeden krok od w. 28).** Polhill nazywa obraz pasterza powszechnym motywem biblijnym. Prorocy sądzą pasterzy, którzy „paśli samych siebie” i nie wzmacniali słabych (Ez 34:2–4). Bóg obiecuje „pasterzy według mojego serca” (Jr 3:15). Jezus jest dobrym pasterzem, który oddaje życie za owce, a najemnik ucieka przed wilkiem (J 10:11–12). Piotr wzywa starszych, by paśli stado Boga do przyjścia Arcypasterza (1P 5:2–4). Dz 20:28 umieszcza starszych z Efezu w tej linii. Są pasterzami pod Arcypasterzem, a stado pozostaje Boże.
-- **Duch Święty.** W Dziejach Duch daje moc do świadectwa (1:8) i wyznacza posłańców (13:2–3). Prowadzi Pawła i ostrzega go (19:21; 20:22–23). Ustanawia też nadzorców stada (20:28). Według Polhilla zbór najpewniej rozpoznawał ludzi obdarowanych przez Ducha (por. Ef 4:11n; Dz 13:2–3). To Duch Prawdy, którego Jezus obiecał apostołom: „wprowadzi was we wszelką prawdę” i uwielbi Jezusa (J 16:13–14). Zbór otrzymuje tę prawdę przez apostolskie Słowo, któremu Paweł powierza samych starszych (32). Ustanowienie przez Ducha nie gwarantuje więc prawowierności przywódcy, bo zwodziciele mogą powstać „spomiędzy was samych” (30). Chrystus daje pasterzy i nauczycieli, „aby wyposażyć świętych” (Ef 4:12). Pasterzowanie należy do Bożego planu zbawienia: odkupieni krwią wzrastają przez Słowo pod opieką ludzi, których Duch uzdolnił.
-- **Słowo łaski.** Ewangelia łaski jest treścią biegu Pawła (24) i oparciem zboru po jego odejściu (32). W 2Tm ta sama linia prowadzi od Pawła do ludzi wiernych i dalej (2Tm 2:2). Pismo wyposaża człowieka Bożego (2Tm 3:16–17).
+- **Chrystus w samej perykopie.** Pan Jezus jest przedmiotem zbawiennej wiary (21). Od Niego Paweł przyjął posługę świadczenia o ewangelii łaski (24). Zgromadzenie zostało nabyte krwią Jezusa, czyli przez Jego zastępczą śmierć (28) (Fitzmyer, Notes 28; Krodel, 28; Bruce, 28). Słowa Jezusa wyznaczają miarę posługi (35). Droga do Chrystusa jest więc wewnętrzna: stado należy do Boga, który nabył je krwią swego Syna.
+- **Działanie Trójjedynego Boga (w. 28).** W jednym zdaniu pojawiają się Bóg, który nabywa zgromadzenie, Duch, który ustanawia nadzorców, i krew, która wskazuje na Syna. Łukasz łączy ten trynitarny wymiar ze wspólnotą i jej prowadzeniem (Fitzmyer, Notes 28). Urząd starszych nie wynika z teorii sukcesji ani z delegacji zboru. Ustanawia go Bóg, a Duch, który wyznaczył Pawła, ustanawia starszych, którzy będą działać po nim (Krodel, 28–31; Barrett, 28). Zbór potrzebuje tej służby, bo musi wciąż na nowo słyszeć Słowo Boże (Krodel, 28–31).
+- **Linia pasterska w kanonie (jeden krok od w. 28).** Obraz pasterza ma tło w Starym Testamencie: Ps 23, Jr 3:15, Jr 23:1–4 i Ez 34 (Barrett, 28; Fitzmyer, Notes 28; Krodel, 28). Prorocy sądzą pasterzy, którzy „paśli samych siebie” i nie wzmacniali słabych (Ez 34:2–4). Bóg obiecuje „pasterzy według mojego serca” (Jr 3:15). Jezus jest dobrym pasterzem, który oddaje życie za owce, a najemnik ucieka przed wilkiem (J 10:11–12). Prawdziwi pasterze stoją naprzeciw fałszywych nauczycieli tak jak w przypowieści o dobrym pasterzu (Bruce, 29–31). Piotr wzywa starszych, by paśli stado Boga do przyjścia Arcypasterza (1P 5:2–4; Krodel, 28; Bruce, 33–35). Dz 20:28 umieszcza starszych z Efezu w tej linii. Są pasterzami pod Arcypasterzem, a stado pozostaje Boże.
+- **Rządca, nie właściciel.** Paweł trzykrotnie mówi, że pouczył ich w pełni (20, 27, 31). Jak wierny rządca z przypowieści Jezusa dawał Bożemu domowi pokarm we właściwym czasie (Krodel, 33–35; Łk 12:42–43). Starsi otrzymują stado Boże do pasienia, a nie na własność.
+- **Duch Święty.** W Dziejach Duch daje moc do świadectwa (1:8) i wyznacza posłańców (13:2–3). Prowadzi Pawła i ostrzega go (19:21; 20:22–23) (Fitzmyer, Notes 22). Ustanawia też nadzorców stada (20:28). Paweł może wybierać starszych (14:23), ale tylko tych, których Duch już wybrał i uzdolnił swoimi darami (Barrett, 28). Bruce dopuszcza, że wybór Ducha ogłosiły wypowiedzi prorockie (Bruce, 28). To Duch Prawdy, którego Jezus obiecał apostołom: „wprowadzi was we wszelką prawdę” i uwielbi Jezusa (J 16:13–14). Zbór otrzymuje tę prawdę przez apostolskie Słowo, któremu Paweł powierza samych starszych (32). Dziś to przesłanie mamy w Piśmie (Fernando, OM). Ustanowienie przez Ducha nie gwarantuje więc prawowierności przywódcy, bo zwodziciele mogą powstać „spomiędzy was samych” (30). Bóg daje pasterzy dla budowania zboru (Ef 4:11–12; Fitzmyer, Notes 28). Pasterzowanie należy do Bożego planu zbawienia: odkupieni krwią wzrastają przez Słowo pod opieką ludzi, których Duch uzdolnił.
+- **Słowo łaski.** Ewangelia łaski jest treścią biegu Pawła (24) i oparciem zboru po jego odejściu (32). „Słowo Jego łaski” to ewangelia. Bóg działa przez to Słowo, które starsi głoszą i którym sami żyją (Barrett, 32; Fitzmyer, Notes 32; Bruce, 32). Ciągłość Kościoła zapewnia Słowo Boże i służba, która mu służy. Starsi mogą mu służyć tylko wtedy, gdy sami żyją pod nim, a nie nad nim (Krodel, 32). Paweł oddaje odpowiedzialność za starszych Bogu, tak jak Tymoteusz ma przekazać prawdy ewangelii ludziom wiernym (Barrett, 32; 2Tm 2:2). Pismo wyposaża człowieka Bożego (2Tm 3:16–17).
 
 ## 5. Zastosowanie — podróż w czasie
 
 - **Pierwsi odbiorcy.** Starsi z Efezu mieli żegnać apostoła, który ich założył i uczył. Od tej chwili kościół miał stać na Bogu, Słowie łaski i wiernych starszych.
-- **Wspólna sytuacja.** Kościół dziś również żyje po odejściu apostołów i ma Słowo oraz starszych. Wilki i zwodziciele, pokusa zysku i pokusa przypodobania się słuchaczom pozostają aktualne (2Tm 4:3).
-- **Istotne różnice.** Paweł miał autorytet apostolski i otrzymywał osobiste zapowiedzi Ducha (23). Z jego drogi do Jerozolimy nie wynika ogólna reguła prowadzenia. Naszym autorytetem jest Słowo, które przekazał (2Tm 2:2; 3:16). Praca Pawła na własne utrzymanie (34) nie zakazuje wynagradzania głoszących (1Kor 9:14; 1Tm 5:17–18). Obowiązuje zasada wolności od chciwości i hojności wobec słabych. Słowa „po domach” odnoszą się najpewniej do kościołów domowych. Osobistą troskę opieram więc na słowach „każdego z was” (31), a nie na programie wizyt.
+- **Wspólna sytuacja.** Kościół dziś również żyje po odejściu apostołów i ma Słowo oraz starszych. Wilki i zwodziciele (Fernando, BC i CS), pokusa zysku (Krodel, 33–35: *then as now*) i pokusa przypodobania się słuchaczom (2Tm 4:3) pozostają aktualne.
+- **Istotne różnice.** Paweł miał autorytet apostolski i otrzymywał osobiste zapowiedzi Ducha (23). Z jego drogi do Jerozolimy nie wynika ogólna reguła prowadzenia. Naszym autorytetem jest Słowo, które przekazał (2Tm 2:2; 3:16). Pracę Pawła na własne utrzymanie (34) komentarze odnoszą do starszych jako wzór: nie obciążać zboru i wspierać słabych (T33). Ten przykład nie odbiera głoszącym prawa do utrzymania, którego Paweł broni gdzie indziej (1Kor 9:14), a z którego sam rezygnował. W kazaniu z przykładu wynika wolność od chciwości, troska, by nikogo nie obciążać, i hojność wobec słabych. Nie formułuję osobnego wezwania do opłacanych głoszących. Osobistą troskę opieram na słowach „każdego z was” (31), a nie na programie wizyt.
 - **Krok wiary i działania — głoszący i starsi.** Powinni najpierw zbadać siebie, a potem całe stado. Mają głosić cały Boży zamysł zbawienia, ze łzami napominać, bronić przed wilkami i dbać o słabych bez chciwości. Sami mają polegać na Bogu i Słowie łaski i do nich prowadzić zbór, a nie do siebie.
-- **Krok wiary i działania — cały zbór (krótko).** Zbór powinien rozpoznawać tych, którzy mówią „rzeczy zwodnicze”, by „pociągnąć za sobą uczniów” (30). Miarą jest treść, czyli Słowo łaski (32), a nie sama siła osobowości. Ma też trzymać się dziedzictwa „wszystkich uświęconych” (32) oraz pracować, dawać i wspierać słabych (35). Według Polhilla Paweł zalecał to wszystkim wierzącym.
-- **Wniosek praktyczny, a nie nakaz tekstu.** W. 20 i 27 opisują wzór, który starsi mają naśladować. Polhill: *They were to do what Paul had done*. Dziś Boży zamysł zbawienia mamy objawiony w całym Piśmie (2Tm 3:16). Uczciwą drogą naśladowania tego wzoru jest głoszenie kolejnych ksiąg, rozdział po rozdziale. Wtedy temat wyznacza tekst, a nie upodobanie kaznodziei, co chroni przed łechtaniem słuchu (2Tm 4:3). W kazaniu nazwę to wprost moim wnioskiem i umieszczę wyłącznie po w. 27.
+- **Krok wiary i działania — cały zbór (krótko).** Zbór powinien rozpoznawać tych, którzy mówią „rzeczy zwodnicze”, by „pociągnąć za sobą uczniów” (30). Miarą jest treść, czyli Słowo łaski (32), a nie sama siła osobowości. Starsi mają uczyć ludzi prawdy, aby sami umieli rozpoznać błąd (Fernando, CS). Zbór ma też trzymać się dziedzictwa „wszystkich uświęconych” (32) oraz pracować, dawać i wspierać słabych (35). Do pracy i wspierania słabych Paweł wzywa w listach wszystkich wierzących (Fitzmyer, Notes 35; Fernando, OM).
+- **Wniosek praktyczny, a nie nakaz tekstu.** W. 20 i 27 opisują wzór, który starsi mają naśladować. Głoszenie Pawła było pełne, a nie zawężone (Barrett, 20 i 27; Krodel, 27; Fernando, OM). Dziś to przesłanie mamy w Piśmie i wolno je odnieść do całej Biblii (Fernando, OM; ogniwa: T14). Przyjmować naukę apostołów razem z resztą Pisma jako regułę wiary i życia to iść ich śladem (Bruce, 32). Uczciwą drogą naśladowania tego wzoru jest głoszenie kolejnych ksiąg, rozdział po rozdziale. Wtedy temat wyznacza tekst, a nie upodobanie kaznodziei, co chroni przed łechtaniem słuchu (2Tm 4:3). W kazaniu nazwę to wprost moim wnioskiem i umieszczę wyłącznie po w. 27.
 
 ## 6. Główna myśl kazania i planowana odpowiedź
 
 **Główna myśl kazania:** Zgromadzenie należy do Boga, który nabył je własną krwią, dlatego ci, którym Duch Święty powierzył opiekę nad nim, mają — jak Paweł — czuwać nad sobą i nad całym stadem: głosić cały plan Boga, ze łzami napominać i strzec przed wilkami, bezinteresownie wspierać słabych, a sami polegając na Bogu i Słowie Jego łaski, prowadzić zbór do Niego, a nie do siebie.
 
-**Refren do wygłoszenia:** „To nie jest nasze stado. To stado Boga, kupione Jego krwią”.
+**Refren do wygłoszenia:** „To nie jest nasze stado. To stado Boga, nabyte Jego krwią”. Słowo „nabyte” idzie za EIB („nabył”). Bruce, Fernando i Krodel mówią o kupieniu za cenę krwi. Barrett zaznacza, że przelana krew nie jest zapłaconą ceną, a Bóg nabył swój lud, ratując go (Bruce, 28; Fernando, OM; Krodel, 28; Barrett, 28).
 
 **Planowana odpowiedź dzisiejszych słuchaczy:**
 
 - **Głoszący i starsi.** Przed Bogiem badają swoje motywy, czystość i stosunek do pieniędzy. Postanawiają głosić całe Słowo, na przykład kolejnymi księgami. Łączą napominanie ze łzami, nie zostawiają stada wilkom i dbają o słabych. Sami polegają na Bogu i Słowie łaski i do nich prowadzą zbór.
 - **Cały zbór.** Mierzy każde nauczanie Słowem łaski i rozpoznaje tych, którzy mówią rzeczy zwodnicze, by pociągnąć ludzi za sobą. Trzyma się Słowa i wspiera słabych.
 
-## 7. Plan wykładu
+## 7. Plan kazania
 
-**Wprowadzenie (poza udziałem wykładu, ok. 200 słów).** Pytanie o ostatnie słowa do ludzi, z którymi przez trzy lata dzieliło się życie. Mowa z Miletu jest testamentem Pawła dla starszych z Efezu. Najbliższe paralele ma w listach do Tymoteusza (Polhill). Tymoteusz był towarzyszem tej podróży (Dz 20:4) i mógł ją słyszeć. Teza i refren: to nie nasze stado. Zapowiedź czytania.
+**Wprowadzenie (poza udziałami części, ok. 220 słów).** Pytanie o ostatnie słowa do ludzi, z którymi przez trzy lata dzieliło się życie. Mowa z Miletu to jedyna mowa Pawła w Dziejach skierowana do chrześcijan i jego testament (T1). Wiele jej wątków wraca w listach do Tymoteusza (T3). Tymoteusz był towarzyszem tej podróży (Dz 20:4) i mógł ją słyszeć (T27). Teza i refren: to nie nasze stado. Zapowiedź czytania. Bez nazwisk komentatorów.
 
 | Część | Wersety | Wkład w główną myśl | Potrzebne objaśnienie | Kierunek zastosowania | Udział | Uzasadnienie udziału |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1. „Wy wiecie, jak z wami byłem” | 17–21 | Wzór służby: pokorny sługa Pana, który niczego pożytecznego nie zatajał. Nauczał publicznie i po domach, najpewniej w kościołach domowych. Nauczał wszystkich, z ewangelią w centrum. | Paweł omija Efez i wzywa starszych (16–17). Nie tyle się broni, ile pokazuje wzór (Polhill). Trzy cechy: pokora, jawność, powszechność. „Po domach” oznacza najpewniej kościoły domowe. Treść to opamiętanie i wiara w Jezusa, a zbawienie jest tylko w Jego imieniu (Polhill). | Czy moje życie i nauczanie mogą służyć za wzór? Miarą jest to, co „pożyteczne”, a nie to, co miłe. Tymoteusz poszedł za tym wzorem (2Tm 3:10). | 20% | Wzór, który starsi mają naśladować, stanowi podstawę wezwania z w. 28. Wraca w ostatnim napomnieniu (34–35). |
-| 2. „Byle dokonać biegu” | 22–27 | Pasterz stawia posługę od Jezusa ponad własne życie. Wierność oznacza ogłoszenie całego Bożego zamysłu zbawienia, z ostrzeżeniem i wezwaniem do opamiętania. | „Związany w duchu” i ostrzeżenia Ducha nie są sprzeczne (Polhill). „Dusza” w w. 24 znaczy życie. Bieg łączy się z 2Tm 4:7. Słowo o krwi prawdopodobnie nawiązuje do stróża z Ez 33:6 (Polhill: *seems to draw*); odpowiedź należy do słuchacza. Cały plan Boga to pełna ewangelia (Polhill). | Wniosek praktyczny, wyraźnie oznaczony: głosić kolejnymi księgami (2Tm 3:16; 4:3). Pełnia oznacza też uczciwość wobec niewygodnych tematów. | 22% | Część przygotowuje starszych na nieobecność Pawła (Polhill: *prepared them for his absence*). W. 26–27 prowadzi wprost do „Uważajcie” w w. 28. |
-| 3. „Uważajcie na siebie i na całe stado” | 28–31 | Rdzeń głównej myśli: stado Boże, nabyte krwią i powierzone przez Ducha. Pasterz czuwa nad sobą i nad stadem, broni przed wilkami i napomina ze łzami. | Najpierw strzeże siebie (Polhill). Duch ustanawia, a zbór najpewniej rozpoznaje obdarowanych (Polhill). Obietnica Ducha Prawdy dotyczyła najpierw apostołów, a zbór otrzymuje prawdę przez ich Słowo (J 16:13). Osobnym zdaniem: Chrystus daje pasterzy, aby wyposażyć świętych (Ef 4:12). Biskup, prezbiter i pasterz to ta sama rola. Krew to krzyż (Polhill; J 10:11). Wilki przychodzą z zewnątrz, zwodziciele z wewnątrz (Polhill). Spełnienie widać w 2Tm 2:17–18. Najemnik ucieka przed wilkiem (J 10:12). Wezwanie do czujności otwiera i zamyka tę część (Polhill). | Nie jesteśmy właścicielami. Z w. 31 wyprowadzam dwa błędy jako własne zastosowanie: „napominać”, a nie zagłaskać na śmierć; „ze łzami”, a nie bić. „Każdego z was” oznacza osobistą troskę. Tę samą równowagę ma 2Tm 4:2. | 33% | W. 28 jest podstawowym poleceniem mowy (Polhill). Część 28–31 zawiera jej jedyne rozkazy i teologiczne uzasadnienie: Duch, krew, Boża własność. |
-| 4. „Powierzam was Bogu i Słowu Jego łaski” | 32–35 | Paweł powierza starszych Bogu i Słowu łaski. To dar i oparcie: Słowo zbuduje ich i da im dziedzictwo. Jako zastosowanie z tego wynika, że pasterz prowadzi zbór do Boga, a nie do siebie. Paweł daje się za wzór, ale nie uzależnia od siebie. Wzorem jest też dawanie, praca i wspieranie słabych. | Słowo łaski to ewangelia z łaską w centrum. Paweł przekazuje „sztandar” (Polhill). Kolejność zagrożenia (30) i powierzenia (32) to kontrast niezaznaczony wprost (T34). Linia przekazu prowadzi dalej (2Tm 2:2). Chodzi o stosunek do dóbr materialnych, a chciwości nie są wolni przywódcy (Polhill; 1Tm 3:3; 6:3–10). Kontrast z Ez 34:2–4. Słowo Jezusa pokazuje sługę jako dawcę, nie biorcę (Polhill). | Najpierw polegać samemu na Słowie łaski, potem nie budować zboru wokół siebie. Pieniądze i hojność. Wspierać słabych, do czego wezwani są wszyscy wierzący (Polhill). Prestiż i czas to nazwane rozszerzenie. Zastrzeżenie z 1Kor 9:14. | 18% | Zamyka mowę: błogosławieństwo i ostatnie napomnienie (Polhill). Wraca rama „wy wiecie” i „sami wiecie”. |
-| 5. „Zgiął kolana” | 36–38 | Służba kończy się modlitwą. Czujność Pawła wyrastała z miłości, a stado zostaje pod opieką Boga. | Modlitwa, długie pożegnanie i odprowadzenie (Polhill). | Pasterz modli się za stado. Więź pasterza i zboru jest prawdziwa, ale zbór należy do Boga. | 7% | Krótka rama narracyjna i reakcja postaci. |
+| 1. „Wy wiecie, jak z wami byłem” | 17–21 | Wzór służby: pokorny sługa Pana, który niczego pożytecznego nie zatajał. Nauczał publicznie i po domach. Nauczał wszystkich, z ewangelią w centrum. | Paweł omija Efez i wzywa starszych (16–17). Nie tyle się broni, ile pokazuje wzór (T5). Trzy cechy: pokora, jawność, powszechność (T6). „Po domach” oznacza spotkania wierzących w domach (T7). Treść to opamiętanie i wiara w Pana Jezusa, a innego zbawienia nie ma (T6; Dz 4:12). | Czy moje życie i nauczanie mogą służyć za wzór? Miarą jest to, co „pożyteczne”, a nie to, co miłe. Tymoteusz poszedł za tym wzorem (2Tm 3:10; T32). | 20% | Wzór, który starsi mają naśladować, stanowi podstawę wezwania z w. 28. Wraca w ostatnim napomnieniu (34–35). |
+| 2. „Byle dokonać biegu” | 22–27 | Pasterz stawia posługę od Jezusa ponad własne życie. Wierność oznacza ogłoszenie całego Bożego zamysłu zbawienia, z ostrzeżeniem i wezwaniem do opamiętania. | „Związany w duchu” najpewniej oznacza Ducha Świętego. Ostrzeżenia Ducha nie są z tym sprzeczne (T9). „Dusza” w w. 24 znaczy życie. Bieg łączy się z 2Tm 4:7 (T10). Słowo o krwi nawiązuje do stróża z Ezechiela; odpowiedź należy do słuchacza (T12). Cały plan Boga to cały Boży zamysł zbawienia, bez przemilczeń i bez tajnej nauki (T13). | Wniosek praktyczny, wyraźnie oznaczony: głosić kolejnymi księgami (T14; 2Tm 3:16; 4:3). Pełnia oznacza też uczciwość wobec niewygodnych tematów. | 22% | Część przygotowuje starszych na nieobecność Pawła. W. 26–27 prowadzi wprost do „Uważajcie” w w. 28. |
+| 3. „Uważajcie na siebie i na całe stado” | 28–31 | Rdzeń głównej myśli: stado Boże, nabyte krwią i powierzone przez Ducha. Pasterz czuwa nad sobą i nad stadem, broni przed wilkami i napomina ze łzami. | Najpierw strzeże siebie (T15). Duch stoi za ustanowieniem starszych (T16). Obietnica Ducha Prawdy dotyczyła najpierw apostołów, a zbór otrzymuje prawdę przez ich Słowo (T31). Osobnym zdaniem: Chrystus daje pasterzy, aby wyposażyć świętych (Ef 4:12). Biskup, prezbiter i pasterz to ta sama rola (T17). Krew to krzyż (T18), a w jednym wersecie widać działanie Ojca, Syna i Ducha Świętego (T45). Rządca, nie właściciel (T46). Wilki to najpewniej fałszywi nauczyciele z zewnątrz, a zwodziciele wychodzą z wewnątrz; spełnienie widać w 2Tm 2:17–18 (T19). Najemnik ucieka przed wilkiem (J 10:12; T35). | Nie jesteśmy właścicielami. Z w. 31 wyprowadzam dwa błędy jako własne zastosowanie: „napominać”, a nie zagłaskać na śmierć; „ze łzami”, a nie bić. „Każdego z was” oznacza osobistą troskę (T20). Tę samą równowagę ma 2Tm 4:2. | 33% | W. 28 to praktyczne i teologiczne centrum mowy (Barrett, 28). Część 28–31 zawiera jej jedyne rozkazy i teologiczne uzasadnienie: Duch, krew, Boża własność. |
+| 4. „Powierzam was Bogu i Słowu Jego łaski” | 32–35 | Paweł powierza starszych Bogu i Słowu łaski. To dar i oparcie: Słowo zbuduje ich i da im dziedzictwo. Jako zastosowanie z tego wynika, że pasterz prowadzi zbór do Boga, a nie do siebie. Paweł daje się za wzór, ale nie uzależnia od siebie. Wzorem jest też dawanie, praca i wspieranie słabych. | Słowo łaski to ewangelia, przez którą działa Bóg (T21). Paweł oddaje starszych Bogu, jak Tymoteusz ma przekazać prawdę ludziom wiernym (T21; 2Tm 2:2). Kolejność zagrożenia (30) i powierzenia (32) to kontrast niezaznaczony wprost (T34). Prawdziwi następcy apostołów trzymają się ich nauki i całego Pisma (T47). Chciwość grozi przywódcom i bywa okryta pobożnymi hasłami (T22). Kontrast z Ez 34:2–4 (T29). Słowo Jezusa pokazuje sługę jako dawcę, nie biorcę (T23). | Najpierw polegać samemu na Słowie łaski, potem nie budować zboru wokół siebie. Pieniądze i hojność. Wspierać słabych, do czego wezwani są wszyscy wierzący (T37). Prestiż i czas to nazwane rozszerzenie. Zastrzeżenie z 1Kor 9:14 (T33). | 18% | Zamyka mowę: powierzenie Bogu i powrót do przykładu Pawła (Krodel, struktura). Wraca rama „wy wiecie” i „sami wiecie”. |
+| 5. „Zgiął kolana” | 36–38 | Służba kończy się modlitwą. Czujność Pawła wyrastała z miłości, a stado zostaje pod opieką Boga. | Modlitwa, płacz i odprowadzenie (T24). | Pasterz modli się za stado. Więź pasterza i zboru jest prawdziwa, ale zbór należy do Boga. | 7% | Krótka rama narracyjna i reakcja postaci. |
 
-**Suma udziałów:** 100% wykładu. Na w. 18–27 przypada ok. 42%, a na w. 28–35 ok. 51%. To odpowiada dwóm częściom mowy wyróżnionym przez Polhilla.
+**Suma udziałów:** 100% części kazania. Na w. 18–27 przypada ok. 42%, a na w. 28–35 ok. 51%. To odpowiada dwóm częściom mowy w podziale Krodela.
 
-**Domknięcie (poza udziałem wykładu, ok. 140 słów).** Paweł mógł później napisać „biegu dokonałem” (2Tm 4:7). Arcypasterz przyjdzie (1P 5:4). Bóg obiecał „pasterzy według mojego serca” (Jr 3:15). Wezwanie dla głoszących i krótko dla zboru. Na koniec refren.
+**Domknięcie (poza udziałami części, ok. 140 słów).** Paweł mógł później napisać „biegu dokonałem” (2Tm 4:7). Arcypasterz przyjdzie (1P 5:4). Bóg obiecał „pasterzy według mojego serca” (Jr 3:15). Wezwanie dla głoszących i krótko dla zboru. Na koniec refren.
 
 ## 8. Rejestr tez
 
 | Nr | Teza | Kotwica | Pewność | Część |
 | --- | --- | --- | --- | --- |
-| T1 | Mowa z Miletu jest testamentem, czyli mową pożegnalną. To jedyna mowa Pawła w Dziejach skierowana do chrześcijan i najbardziej podobna do jego listów. | Polhill, wstęp do (4), akapity 1–2 | wysoka | wprowadzenie |
-| T2 | Mowa ma cechy gatunku: zgromadzenie, zapowiedź odejścia, osobisty przykład, napomnienia i zapowiedź trudnych czasów. Jest dziedzictwem Pawła dla wszystkich jego zborów. | Polhill, wstęp do (4), akapit 2 | wysoka | wprowadzenie, ORPS |
-| T3 | Najbliższe paralele mowy znajdują się w 1Tm 4:1–16 i 2Tm 3:1–4:8. | Polhill, wstęp do (4), akapit 2 | wysoka | wprowadzenie, 2, 3 |
-| T4 | Mowa ma dwie główne części, 18–27 i 28–35, oraz cztery podjednostki: 18–21, 22–27, 28–31 i 32–35. W. 17 stanowi wstęp, a 36–38 pożegnanie. | Polhill, wstęp do (4), akapit 3; (5) | wysoka | struktura |
-| T5 | Paweł nie tyle się broni, ile przedstawia swoją służbę jako wzór dla przywódców i dla każdego sługi Pana. | Polhill, 20:21, ostatni akapit; 20:25–27 | wysoka (stanowisko Polhilla) | 1 |
-| T6 | Trzy cechy wzoru to pokora sługi (douleuō), jawność głoszenia bez tajemnic i powszechność wobec Żydów i Greków. Treść ewangelii to opamiętanie i wiara. Ewangelia jest dla wszystkich, ale wyłączna: zbawienie jest tylko w imieniu Jezusa. | Polhill, 20:18–19; 20:20; 20:21 | wysoka | 1 |
-| T7 | „Publicznie” nawiązuje do synagogi i szkoły Tyrannosa. „Po domach” oznacza najpewniej spotkania kościołów domowych. | Polhill, 20:20 (*most likely*) | średnia | 1 |
-| T8 | Jawność Pawła kontrastuje z fałszywymi nauczycielami, którzy głoszą ukryte nauki. | Polhill, 20:20 | średnia | 1 |
-| T9 | Duch prowadzi Pawła do Jerozolimy i jednocześnie zapowiada więzy. Nie ma tu sprzeczności, bo ostrzeżenia przygotowują Pawła. Polhill rozumie „związany w duchu” jako przymus Ducha. | Polhill, 20:22–23; tekst w. 22–23 | średnia (odczytanie „w duchu”) | 2 |
-| T10 | Obraz ukończonego biegu łączy Dz 20:24 z 2Tm 4:7. | Polhill, 20:24 | wysoka | 2, domknięcie |
-| T11 | „Ewangelia łaski Bożej” streszcza sedno przesłania Pawła. | Polhill, 20:24 | wysoka | 2, 4 |
-| T12 | Słowa „czysty od krwi” prawdopodobnie nawiązują do stróża z Ez 33:1–6. Kto ostrzegł, wypełnił zadanie, a odpowiedź należy do słuchacza. | Polhill, 20:25–27 (*seems to draw*; *the response is… the hearer’s responsibility*) | średnio-wysoka | 2 |
-| T13 | „Cały plan Boga” oznacza pełną ewangelię z wezwaniem do opamiętania, bez przemilczeń. Zadaniem świadka jest ją ogłosić. | Polhill, 20:25–27; tekst w. 20, 27 | wysoka | 2 |
-| T14 | Wniosek praktyczny: w. 20 i 27 opisują wzór do naśladowania. Dziś Boży zamysł zbawienia mamy w całym Piśmie (2Tm 3:16). Głoszenie kolejnymi księgami uczciwie naśladuje ten wzór i chroni przed łechtaniem słuchu (2Tm 4:3). Tekst tego nie nakazuje. | Polhill, 20:25–27 (*They were to do what Paul had done*); 2Tm 3:16; 4:3 | synteza — wniosek praktyczny | 2 |
-| T15 | Pierwsze wezwanie do starszych brzmi: strzeżcie siebie. | Polhill, 20:28–31, akapit 1 | wysoka | 3 |
-| T16 | Duch ustanawia nadzorców. Zbór najpewniej rozpoznawał ludzi obdarowanych przez Ducha, a urząd pojmowano raczej funkcjonalnie niż formalnie. Polhill dopuszcza, że pierwszych starszych ustanowił Paweł. | Polhill, 20:28, akapit 2 (*Most likely*; Ef 4:11n; Dz 13:2–3) | średnia | 3 |
-| T17 | Episkopos i presbyteros są wymienne, a obraz pasterza przenika w. 28–30. Możliwe, że w. 28 mówi o funkcji doglądania, a nie o urzędzie. | Polhill, 20:28, akapit 3 | wymienność: wysoka; funkcja zamiast urzędu: średnia | 3 |
-| T18 | Zgromadzenie zostało nabyte krwią Jezusa przelaną na krzyżu. Dyskusja tekstu i składni (Bóg albo Syn) nie zmienia tego sensu. | Polhill, 20:28, akapit 4 | wysoka co do sensu, średnia co do składni | 3 |
-| T19 | Wilki przychodzą z zewnątrz, a zwodziciele wychodzą z wnętrza zboru. Wilk to obraz fałszywego nauczyciela (por. Mt 7:15). Listy do Tymoteusza potwierdzają odstępstwo z własnych szeregów. Przykład: Hymeneusz i Filetos „wywracają wiarę niektórych” (2Tm 2:17–18). | Polhill, 20:29–31; 2Tm 2:17–18 | wysoka (Polhill); przykład z 2Tm: synteza | 3 |
-| T20 | Część 28–31 otwiera i zamyka wezwanie do czujności. Wspomnienie trzech lat wzywa do wierności zdrowej nauce. | Polhill, 20:29–31 | wysoka | 3 |
-| T21 | Słowo łaski to prawda ewangelii z łaską w centrum. „Uświęceni” to lud Boży, a dziedzictwo to przyszły udział. Paweł przekazuje starszym „sztandar” i wzywa do wierności jego ewangelii. | Polhill, 20:32 | wysoka | 4, ORPS |
-| T22 | Chciwość jest powszechnym problemem, od którego nie są wolni przywódcy (por. „uważajcie na siebie”). Listy pasterskie wymagają wolności od miłości pieniędzy. Fałszywi nauczyciele mogli być chciwi. | Polhill, 20:33–35 (1Tm 3:3; 6:3–10; *may well*) | wysoka; o chciwości zwodzicieli średnia | 4 |
-| T23 | Słowo Jezusa odnosi się tu do chciwości przywódców: sługa ma być dawcą, nie biorcą. Paweł mógł zostawić tę cechę na koniec jako najważniejszą. | Polhill, 20:33–35, ostatni akapit (*Perhaps*) | wysoka / hipoteza | 4 |
-| T24 | Modlitwa i długie, wzruszające pożegnanie zamykają scenę. „Odprowadzić” znaczy wyprawić w drogę, być może z zapasami. | Polhill, 20:36–38 (*may well*) | wysoka; o zapasach średnia | 5 |
-| T25 | Scena zamyka misję Pawła na wschodzie. Odtąd w centrum jest Rzym. | Polhill, (5), akapit 2 | wysoka | kontekst |
+| T1 | Mowa z Miletu jest mową pożegnalną, która pełni funkcję testamentu Pawła. To jedyna mowa Pawła w Dziejach skierowana do chrześcijan. | Fitzmyer, Comment; Bruce, 17; Krodel, Introduction | wysoka | wprowadzenie |
+| T2 | Mowa ma motywy mów pożegnalnych: wspomnienie służby, zapowiedź odejścia, napomnienia, ostrzeżenia i powierzenie Bogu. Ma być trwałym przykładem dla Kościoła. | Krodel, gatunek i Introduction; Fitzmyer, Comment | wysoka | wprowadzenie, ORPS |
+| T3 | Wątki mowy wracają w listach do Tymoteusza: ukończony bieg, cierpienie dla ewangelii, zwodziciele, czujność, przekazanie Słowa ludziom wiernym i powierzenie łasce. Oba listy łączą się z Efezem (1Tm 1:3; 2Tm 1:18; 4:12). | Barrett, wstęp (zestawienie Wilsona; ocena *real and substantial*); Fernando, OM; Bruce, 17; 1Tm 1:3; 2Tm 1:18; 4:12 | wysoka | wprowadzenie, 2, 3, 4 |
+| T4 | Mowa ma dwie główne części, 18–27 i 28–35. W planie mają one cztery jednostki: 18–21, 22–27, 28–31 i 32–35. W. 17 stanowi wstęp, a 36–38 pożegnanie. Inne podziały odnotowano w § 2. | Krodel, struktura; Fitzmyer, Comment (struktura sporna, podział dwudzielny jako jedno ze stanowisk); Barrett, wstęp | cezura w w. 28 (początek rozkazów): wysoka (T38); dwudzielność i jednostki: wybór za Krodelem, średnia | struktura |
+| T5 | Paweł nie tyle się broni, ile przedstawia swoją służbę jako wzór. Bruce, Barrett i Fernando widzą też element obrony. | Fitzmyer, Notes 18 (*not on the defensive*); Krodel, 18b–21; Bruce, 17 (*mainly hortatory, but also in part apologetic*); Barrett, 18; Fernando, OM (*He defends his behavior, presenting it as an example*) | wysoka co do wzoru; rola obrony sporna | 1 |
+| T6 | Trzy cechy wzoru to pokora sługi, szczerość i pełnia głoszenia oraz świadectwo dla wszystkich. Treść ewangelii to opamiętanie przed Bogiem i wiara w Pana Jezusa. Do zbawienia potrzeba tego, nie mniej i nie więcej. | Fitzmyer, Notes 19, 20, 21; Krodel, 18b–21 (akapit 2); Dz 4:12 | wysoka | 1 |
+| T7 | „Publicznie” to synagoga i szkoła Tyrannosa. „Po domach” to spotkania wierzących w domach. | Barrett, 20; Krodel, 18b–21; Bruce, 18–21; Dz 19:8–9 | wysoka | 1 |
+| T8 | Jawność Pawła kontrastuje z nauczycielami, którzy głoszą ukryte nauki lub zawężoną treść. W „nie uchylałem się” słychać też szczerość, która nie przemilcza tego, co pożyteczne. Barrett widzi tu nacisk na pełnię ewangelii, a nie na odwagę mówienia trudnych prawd. Krodel i Fitzmyer akcentują szczerość. | Krodel, struktura i 18b–21 (Plutarch: *speak with boldness … nor pass over in silence*); Fitzmyer, Notes 20 (*frankness*); Barrett, 20 (*not … courage in speaking unwelcome truths but … the completeness of his Gospel*) i 27 | jawność i pełnia: wysoka; szczerość wobec trudnych prawd: średnio-wysoka | 1, 2 |
+| T9 | „Związany w duchu” najpewniej oznacza prowadzenie przez Ducha Świętego, choć można to czytać jako wewnętrzny przymus. Duch prowadzi Pawła do Jerozolimy i jednocześnie zapowiada więzy. Nie ma tu sprzeczności. | Fitzmyer, Notes 22 (*more likely*); Krodel, 22–26; Bruce, 22–24 (przekład: *under the constraint of the Spirit*); Fernando, OM i BC; Barrett, 22 (zwrot niejednoznaczny, oba odczytania) | średnio-wysoka | 2 |
+| T10 | Obraz ukończonego biegu łączy Dz 20:24 z 2Tm 4:7. | Fitzmyer, Notes 24; Barrett, 24 i wstęp; Krodel, 22–26 | wysoka | 2, domknięcie |
+| T11 | „Ewangelia łaski Bożej” trafnie streszcza głoszenie Pawła. | Fitzmyer, Notes 24; Krodel, 22–26 | wysoka | 2, 4 |
+| T12 | Słowa „czysty od krwi” nawiązują do obrazu stróża z Ezechiela (Ez 3 i 33). Kto ostrzegł, wypełnił zadanie, a odpowiedź należy do słuchacza. | Bruce, 25–27; Fernando, OM (Ez 3:16–21; 33:1–9); Barrett, 26 (Ez 3:18–21); Krodel, 22–26 (formuła niewinności z mów pożegnalnych) | wysoka | 2 |
+| T13 | „Cały plan Boga” to cały zbawczy zamysł Boga wobec ludzi, ogłoszony w całości, bez przemilczeń i bez tajnej nauki. Akcent na pełnię jest pewny. Akcent na odwagę wobec niewygodnych tematów opiera się na T8 i jest wyborem planu, zgodnym z zamówionym akcentem „troska bez schlebiania”. | Barrett, 27 i 20; Krodel, 27; Fitzmyer, Notes 27; Bruce, 25–27; Fernando, OM | pełnia: wysoka; odwaga: średnio-wysoka | 2 |
+| T14 | Wniosek praktyczny: w. 20 i 27 opisują wzór do naśladowania. Ogniwa: w. 27 łączy się z w. 20 i 24 (Krodel, 27); Słowo łaski z w. 32 to ta sama ewangelia łaski co w w. 24 (Bruce, 32; Barrett, 32). Dziś to Słowo mamy w Piśmie i wolno je odnieść do całej Biblii (Fernando, OM; Bruce, 32). Głoszenie kolejnymi księgami uczciwie naśladuje ten wzór i chroni przed łechtaniem słuchu (2Tm 4:3). Tekst tego nie nakazuje. | Krodel, 27; Bruce, 32 (*no appreciable difference*); Barrett, 32; Fernando, OM (*we can legitimately extend it to the entire Bible*) i BC; 2Tm 3:16; 4:3 | synteza — wniosek praktyczny | 2 |
+| T15 | Pierwsze i najważniejsze wezwanie do starszych dotyczy ich samych: mają strzec własnego życia z Bogiem. | Fernando, OM (*Most important*) i CS; Krodel, 28; Barrett, 28; Fitzmyer, Notes 28 | wysoka | 3 |
+| T16 | Duch Święty stoi za ustanowieniem starszych. Paweł i Barnaba „z ich udziałem” wybierali prezbiterów (14:23), ale wybór dotyczy tych, których Duch wybrał i uzdolnił. Bruce dopuszcza, że wybór Ducha ogłosiły wypowiedzi prorockie. W prozie cytuję EIB, bez tez o ustroju zboru. | Barrett, 28; Krodel, 28–31; Bruce, 28 (*It may be implied*); Fitzmyer, Notes 28; Dz 14:23 | wysoka co do Ducha; sposób rozpoznania: średnia | 3 |
+| T17 | Episkopos i presbyteros określają tych samych ludzi. Pierwszy termin mówi o zadaniu doglądania, drugi o dojrzałości. Brak tu sukcesji i instytucjonalizmu. | Fitzmyer, Notes 28; Barrett, 28; Fernando, OM; Krodel, 28–31; Bruce, 17 i 28 | wysoka | 3 |
+| T18 | Zgromadzenie zostało nabyte krwią Jezusa, czyli przez Jego śmierć na krzyżu. Lekcja „Boga” jest pierwotna. Stanowiska co do składni: Krodel i Bruce czytają „krew Jego Własnego”, czyli Syna; Fitzmyer nazywa to rozwiązaniem ostatniej szansy i mówi o zastępczej śmierci Syna; Barrett skłania się ku naturalnemu odczytaniu „własną krwią”, bo Jezus działał jako przedstawiciel Boga. W prozie podaję oba odczytania jednym zdaniem. Spór nie zmienia sensu. | Fitzmyer, Notes 28 (*a last-ditch solution*); Barrett, 28 (*the natural way of reading the Greek should probably be adopted*); Bruce, 28; Krodel, 28 | wysoka co do sensu; średnia co do składni | 3 |
+| T19 | Zwodziciele wychodzą z wnętrza zboru, także spośród przywódców. Wilki z zewnątrz to najpewniej fałszywi nauczyciele: tak Fitzmyer (z Mt 7:15), Bruce, Fernando i Barrett, który dopuszcza też władze prześladowcze. Krodel rozumie wilki szerzej: prześladowcy, kontrmisjonarze, pogańscy kaznodzieje, magowie, i odróżnia je od wilków w owczej skórze z Mt 7:15. Racja wyboru: paralela z w. 30 („rzeczy zwodnicze”) i „wejdą do was”, czyli do wspólnoty. Listy pastoralne i Objawienie pokazują, że zapowiedź się spełniła. Krodel jako przykład podaje 2Tm 2:15–18. | Fitzmyer, Notes 29 i 30; Bruce, 29–31; Fernando, OM; Barrett, 29 i 30; Krodel, 29–31; 2Tm 2:17–18 | spełnienie i zwodziciele z wewnątrz: wysoka; wilki jako nauczyciele: średnio-wysoka | 3 |
+| T20 | „Czuwajcie” dotyczy troski o dalsze życie Kościoła. Przykładem jest trzyletnie napominanie każdego członka zboru ze łzami. Łzy świadczą o osobistym zaangażowaniu. | Barrett, 31; Krodel, 29–31; Fitzmyer, Notes 31 | wysoka | 3 |
+| T21 | Słowo łaski to ewangelia, przez którą działa Bóg. Buduje Kościół teraz i daje dziedzictwo w przyszłości. Paweł oddaje odpowiedzialność za starszych Bogu, tak jak Tymoteusz ma przekazać prawdy ewangelii ludziom wiernym (2Tm 2:2). | Barrett, 32; Fitzmyer, Notes 32; Bruce, 32; Krodel, 32 | wysoka | 4, ORPS |
+| T22 | Chciwość grozi przywódcom i bywa okryta religijnymi hasłami. Przestrogę przed miłością pieniędzy znają też Listy pastoralne. | Krodel, 33–35; Barrett, wstęp (Dz 20:33–35; 1Tm 6:9–10; Tt 1:11) | wysoka | 4 |
+| T23 | Słowo Jezusa z w. 35 jest skierowane do przywódców, którzy chcą raczej brać niż dawać. Sługa woli dawać, niż brać. Słowo porównuje dawanie z braniem i nie poniża słabych, którzy muszą przyjmować pomoc. | Krodel, 33–35 (*not meant to put down the weak*); Barrett, 35 (*logic must not be pressed in this way*); Fitzmyer, Notes 35 | wysoka | 4 |
+| T24 | Modlitwa, płacz i uściski zamykają scenę. Łukasz opisuje pożegnanie w starotestamentowych kategoriach. Scena pokazuje miłość, która otaczała Pawła. | Fitzmyer, Notes 36 i 37; Krodel, 36–38; Bruce, 36–38; Fernando, OM | wysoka | 5 |
+| T25 | Mowa zapowiada koniec działalności misyjnej Pawła na wschodzie. | Fitzmyer, Comment; Bruce, 25–27 | wysoka | kontekst |
 | T26 | Słowa całości („cały plan”, „całe stado”, „każdego z was”) łączą rozliczenie Pawła z wezwaniem starszych. | Tekst w. 27, 28, 31 (własna obserwacja) | wysoka | 2, 3 |
-| T27 | Tymoteusz mógł słyszeć tę mowę. Hipoteza: Łukasz wymienia go wśród towarzyszy (20:4–6), a narracja w pierwszej osobie liczby mnogiej prowadzi do Miletu (20:13–15). Tekst nie mówi wprost, kto był przy mowie. | Dz 20:4–6, 13–15 | hipoteza, średnia | wprowadzenie |
-| T28 | Wycofana po R0. Obj 2:2–4 nie wchodzi do kazania. | — | — | — |
-| T29 | Synteza kanoniczna: Ez 34 sądzi pasterzy, którzy paśli siebie i nie wzmacniali słabych. Paweł robi odwrotnie (w. 33–35). | Ez 34:2–4; Polhill: obraz pasterza jako powszechny motyw | synteza, średnio-wysoka | 4 |
-| T30 | Synteza kanoniczna: stado kupione krwią ma Dobrego Pasterza, który oddał za nie życie (J 10:11). Starsi są pasterzami pod Arcypasterzem (1P 5:2–4). | J 10:11; 1P 5:2–4; Polhill, 20:28 | synteza, wysoka | 3, domknięcie |
-| T31 | Synteza kanoniczna: Duch, który ustanawia nadzorców (28), to Duch Prawdy obiecany apostołom (J 16:13–14). Zbór otrzymuje tę prawdę przez apostolskie Słowo, któremu Paweł powierza starszych (32). Ustanowienie nie gwarantuje prawowierności (30). Chrystus daje pasterzy i nauczycieli, „aby wyposażyć świętych” (Ef 4:12). | J 16:13–14; Ef 4:11–12; Polhill, 20:28 (Ef 4:11n); Dz 20:30, 32 | synteza, średnia | 3 |
-| T32 | Tymoteusz poszedł za wzorem Pawła (2Tm 3:10). | 2Tm 3:10 | wysoka (tekst 2Tm) | 1 |
-| T33 | Zastrzeżenie: w. 34 nie zakazuje wynagradzania głoszących. | 1Kor 9:14; 1Tm 5:17–18 | wysoka | 4 |
-| T34 | Po zapowiedzi zwodzicieli, którzy chcą „pociągnąć za sobą uczniów” (30), Paweł powierza starszych „Bogu i Słowu Jego łaski” (32). Tekst nie zaznacza kontrastu. Na zbór przenoszę go jako zastosowanie: wierny pasterz prowadzi ludzi do Boga, nie do siebie. Rozróżnienie: Paweł daje się za wzór (18–21, 33–35), ale nie uzależnia od siebie. | Dz 20:30, 32 (własna obserwacja); Polhill, 20:32 (*in the light of the coming threats*; *banner*) | średnio-wysoka; przejście na zbór: zastosowanie | 4 |
-| T35 | Najemnik porzuca owce, gdy widzi wilka (J 10:12). To zaniedbanie obrony stada, odwrotność postawy z w. 28–31. | J 10:12–13; Dz 20:29, 31 | synteza, wysoka | 3 |
-| T36 | Zastosowanie z w. 26 i 31: wierność nie oznacza ani służby z lęku przed winą, ani postawy „ostrzegłem i umywam ręce”. Paweł ostrzegał przez trzy lata, nocami i dniami, każdego, ze łzami. | Dz 20:26, 31; Polhill, 20:25–27 | synteza — zastosowanie | 2, 3 |
-| T37 | Pracę i wspieranie słabych Paweł zaleca w listach wszystkim wierzącym, nie tylko przywódcom. | Polhill, 20:33–35 (Rz 15:1; 1Tes 5:14; Ef 4:28; Ga 6:2) | wysoka | 4, zastosowanie zboru |
-| T38 | W mowie tryb rozkazujący pada tylko dwa razy: „uważajcie” (28) i „czuwajcie” (31). W. 35 („trzeba wspierać słabych”) to wniosek z przykładu. | EIB w. 17–35 (obserwacja gramatyczna); Polhill: w. 28 jako *basic charge*, w. 33–35 jako *final exhortation* | wysoka | 3 |
-| T39 | Duch nie obiecał Pawłowi łatwej drogi, tylko zapowiedział więzy (23). Nie mamy obietnicy takich zapowiedzi jak on i z jego drogi nie robimy reguły dla siebie. Nie rozstrzygam sporu o dzisiejsze objawienia (por. Dz 21:4, 11). Dotyczy nas wezwanie z 2Tm 1:8. | Dz 20:23; 2Tm 1:8; szkielet §5 (istotne różnice) | synteza — zastosowanie | 2 |
-| T40 | Duch daje Kościołowi moc do świadectwa o Jezusie (Dz 1:8), ale nie obiecuje świadkom łatwej drogi. W Dziejach wyznacza też posłańców i prowadzi Pawła (13:2–3; 19:21; 20:22–23). | Dz 1:8; 13:2–3; 14:22; 19:21 | synteza kanoniczna, wysoka | 2 |
-| T41 | Jr 3:15 to obietnica dla Izraela (kontekst Jr 3:14–16). W kazaniu używam jej opisowo: Bóg chce dla swojego ludu pasterzy według swojego serca. Nie twierdzę, że się wypełniła. | Jr 3:14–16 | synteza, średnia | domknięcie |
-| T42 | Chrystus „dał siebie”: ukochał Zgromadzenie i wydał za nie samego siebie. Jest to spójne z w. 28. | Ef 5:25; Dz 20:28; Polhill, 20:28 | wysoka | 4 |
+| T27 | Tymoteusz mógł słyszeć tę mowę. Hipoteza: Łukasz wymienia go wśród towarzyszy (20:4–6), a narracja w pierwszej osobie liczby mnogiej prowadzi do Miletu (20:13–15). Tekst nie mówi wprost, kto był przy mowie. | Dz 20:4–6, 13–15; Bruce, 17 (sekcja „my”) | hipoteza, średnia | wprowadzenie |
+| T28 | Wycofana po pierwszej recenzji R0. Obj 2:2–4 nie wchodzi do kazania. | — | — | — |
+| T29 | Synteza kanoniczna: Ez 34 sądzi pasterzy, którzy paśli siebie i nie wzmacniali słabych. Paweł robi odwrotnie (w. 33–35). | Ez 34:2–4; Fitzmyer, Notes 28 i Barrett, 28 (Ez 34 jako tło obrazu); Krodel, 28 | synteza, wysoka | 4 |
+| T30 | Synteza kanoniczna: stado nabyte krwią ma Dobrego Pasterza, który oddał za nie życie (J 10:11). Starsi są pasterzami pod Arcypasterzem (1P 5:2–4). | J 10:11; 1P 5:2–4; Fernando, OM i BC; Krodel, 28; Bruce, 33–35 | synteza, wysoka | 3, domknięcie |
+| T31 | Synteza kanoniczna: Duch, który ustanawia nadzorców (28), to Duch Prawdy obiecany apostołom (J 16:13–14). Zbór otrzymuje tę prawdę przez apostolskie Słowo, któremu Paweł powierza starszych (32). Dziś mamy je w Piśmie. Ustanowienie nie gwarantuje prawowierności (30). Bóg daje pasterzy dla budowania zboru (Ef 4:11–12). | J 16:13–14; Ef 4:11–12; Fitzmyer, Notes 28 (Ef 4:11–12); Fernando, OM; Dz 20:30, 32 | synteza, średnia | 3 |
+| T32 | Tymoteusz poszedł za wzorem Pawła. Jego życie było dla Tymoteusza otwartą księgą (2Tm 3:10–11). | 2Tm 3:10; Fernando, BC; Krodel, 18b–21; Barrett, wstęp | wysoka | 1 |
+| T33 | Komentarze czytają w. 33–35 jako wzór dla starszych: pracować na własne utrzymanie, nie obciążać zboru i wspierać słabych. Paweł miał prawo do utrzymania i dobrowolnie z niego rezygnował, aby nie być ciężarem i nie przeszkadzać ewangelii. Zastrzeżenie, że ten przykład nie odbiera głoszącym prawa do utrzymania, to synteza kanoniczna. | Barrett, 35 (*confirms his advice to the elders to support themselves*) i 34; Krodel, 33–35 (*lest he be a burden*; Łk 10:7); Bruce, 33–35; 1Kor 9:14 | wzór pracy: wysoka; zastrzeżenie o utrzymaniu: synteza, średnio-wysoka | 4 |
+| T34 | Po zapowiedzi zwodzicieli, którzy chcą „pociągnąć za sobą uczniów” (30), Paweł powierza starszych „Bogu i Słowu Jego łaski” (32). Tekst nie zaznacza kontrastu. Na zbór przenoszę go jako zastosowanie: wierny pasterz prowadzi ludzi do Boga, nie do siebie. Rozróżnienie: Paweł daje się za wzór (18–21, 33–35), ale nie uzależnia od siebie. | Dz 20:30, 32 (własna obserwacja); Barrett, 30 (schizma: *to draw away, disciples*); Krodel, 32 (ciągłość przez Słowo) | średnio-wysoka; przejście na zbór: zastosowanie | 4 |
+| T35 | Najemnik porzuca owce, gdy widzi wilka (J 10:12). To zaniedbanie obrony stada, odwrotność postawy z w. 28–31. | J 10:12–13; Dz 20:29, 31; Bruce, 29–31 | synteza, wysoka | 3 |
+| T36 | Zastosowanie z w. 26 i 31: wierność nie oznacza ani służby z lęku przed winą, ani postawy „ostrzegłem i umywam ręce”. Paweł ostrzegał przez trzy lata, nocami i dniami, każdego, ze łzami. | Dz 20:26, 31; Bruce, 25–27; Krodel, 29–31 | synteza — zastosowanie | 2, 3 |
+| T37 | Pracę i wspieranie słabych Paweł zaleca w listach wszystkim wierzącym, nie tylko przywódcom. „Słabi” to najpewniej ci, którzy nie mogą sami się utrzymać. | Fitzmyer, Notes 35 (1Tes 4:10–11; 5:14; Rz 15:1; Ef 4:28); Fernando, OM (Ef 4:28); Krodel, 33–35; Barrett, 35 (też inne odczytanie „słabych”) | wysoka | 4, zastosowanie zboru |
+| T38 | W mowie tryb rozkazujący pada tylko dwa razy: „uważajcie” (28) i „czuwajcie” (31). W. 35 („trzeba wspierać słabych”) to wniosek z przykładu. | EIB w. 17–35 (obserwacja gramatyczna); Krodel, 28–31 (bezpośrednie wezwania); Barrett, 35 (bezokoliczniki zależne od „trzeba”) | wysoka | 3 |
+| T39 | Duch nie obiecał Pawłowi łatwej drogi, tylko zapowiedział więzy (23). Nie mamy obietnicy takich zapowiedzi jak on i z jego drogi nie robimy reguły dla siebie. Nie rozstrzygam sporu o dzisiejsze objawienia (por. Dz 21:4, 11). Dotyczy nas wezwanie z 2Tm 1:8. | Dz 20:23; 2Tm 1:8; Fernando, BC (podwójne przesłanie Ducha); § 5 (istotne różnice) | synteza — zastosowanie | 2 |
+| T40 | Duch daje Kościołowi moc do świadectwa o Jezusie (Dz 1:8), ale nie obiecuje świadkom łatwej drogi. W Dziejach wyznacza też posłańców i prowadzi Pawła (13:2–3; 19:21; 20:22–23). | Dz 1:8; 13:2–3; 14:22; 19:21; Fitzmyer, Notes 22 | synteza kanoniczna, wysoka | 2 |
+| T41 | Jr 3:15 to obietnica dla Izraela (kontekst Jr 3:14–16). Należy do starotestamentowego tła obrazu pasterza. W kazaniu używam jej opisowo: Bóg chce dla swojego ludu pasterzy według swojego serca. Nie twierdzę, że się wypełniła. | Jr 3:14–16; Barrett, 28 (Jr 3:15 wśród tekstów tła) | synteza, średnio-wysoka | domknięcie |
+| T42 | Chrystus „dał siebie”: oddał życie za owce. Wzorem dla pasterzy jest Jezus, który dla nas stał się ubogi. | J 10:11; Fernando, BC (2Kor 8:9; J 10:11–15); Dz 20:28 | wysoka | 4 |
 | T43 | Obietnica z 1P 5:4 jest skierowana do prezbiterów (1P 5:1–4), a Arcypasterzem jest Jezus. | 1P 5:1–4; T30 | wysoka | domknięcie |
-| T44 | Pożegnanie było długie. To ostrożny wniosek Polhilla z czasu niedokonanego greckich czasowników, a nie wyraźna informacja Łukasza. | Polhill, 20:36–38 (*would indicate*) | średnia | 5 |
+| T44 | Wycofana. Teza o długości pożegnania z czasu niedokonanego opierała się wyłącznie na komentarzu spoza priorytetowych serii. Kazanie jej nie podaje. | — | — | — |
+| T45 | W. 28 ma wymiar trynitarny: Bóg nabywa zgromadzenie, Duch ustanawia nadzorców, krew wskazuje na Syna. Pasterzowanie należy do Bożego dzieła zbawienia, bo zbór musi wciąż na nowo słyszeć Słowo. | Fitzmyer, Notes 28 (*triadic nuance*); Krodel, 28–31 | wysoka co do trzech osób w wersecie; „część planu zbawienia” jako synteza | 3 |
+| T46 | Starszy jest rządcą, nie właścicielem. Paweł trzykrotnie podkreśla pełnię swojego pouczania (20, 27, 31). Jak wierny rządca z przypowieści dawał Bożemu domowi pokarm we właściwym czasie. | Krodel, 33–35 (Łk 12:43); Łk 12:42 | synteza, wysoka | 3 |
+| T47 | Prawdziwymi następcami apostołów są ci, którzy ich naukę razem z resztą Pisma przyjmują za regułę wiary i życia. Nie ma tu teorii sukcesji urzędu. | Bruce, 32; Krodel, 28–31; Barrett, 28 (*no suggestion of any succession*) | wysoka | 4 |
 
 ## 9. Bank cytatów
 
-Cytaty z perykopy, które zostaną przytoczone w wykładzie:
+Cytaty z perykopy, które zostaną przytoczone w kazaniu:
 
 - „Wy wiecie, od pierwszego dnia, gdy stanąłem w Azji, jak z wami przez cały czas byłem” (Dz 20:18)
 - „służąc Panu z całą pokorą wśród łez i prób” (Dz 20:19)
@@ -159,16 +175,19 @@ Cytaty z perykopy, które zostaną przytoczone w wykładzie:
 - „Bardziej szczęśliwe jest dawać niż brać” (Dz 20:35)
 - „zgiął wraz z nimi wszystkimi swoje kolana i modlił się” (Dz 20:36)
 
-Cytaty spoza perykopy. Po recenzji prozy jest 17 miejsc w 14 punktach, 8 z nich z 2Tm:
+Cytaty spoza perykopy. Jest 20 miejsc w 17 punktach, 8 z nich z 2Tm:
 
 - „Ty natomiast poszedłeś za moją nauką, postępowaniem, celem, wiarą, cierpliwością, miłością, wytrwałością” (2Tm 3:10)
+- „Nie ma też w nikim innym zbawienia” (Dz 4:12). Dodane w tej wersji, aby nazwać Jezusa jedynym ratunkiem (T6).
 - „Piękny bój stoczyłem, biegu dokonałem, wiarę – zachowałem” (2Tm 4:7)
-- „cierp wraz (ze mną) dla ewangelii, stosownie do mocy Boga” (2Tm 1:8). Dodane po recenzji prozy zamiast reguły rozeznawania (T39).
+- „cierp wraz (ze mną) dla ewangelii, stosownie do mocy Boga” (2Tm 1:8)
 - „jego krwi zażądam od stróża” (Ez 33:6)
 - „Każde Pismo natchnione (jest) przez Boga i pożyteczne do nauki, do upomnienia, do poprawy, do wychowywania – tego w sprawiedliwości” (2Tm 3:16)
 - „chętni łechtać (własny) słuch otoczą się nauczycielami według własnych pożądań” (2Tm 4:3)
+- „z ich udziałem wybrali im po zgromadzeniach prezbiterów” (Dz 14:23). Dodane po recenzji wersji 2 zamiast parafrazy (T16).
 - „wprowadzi was we wszelką prawdę” (J 16:13) i „aby wyposażyć świętych do dzieła posługi” (Ef 4:11–12). To dwa osobne zdania: J 16:13 z zastrzeżeniem o apostołach.
 - „Dobry pasterz kładzie za owce swoją duszę” (J 10:11) i „gdy widzi zbliżającego się wilka, porzuca owce i ucieka” (J 10:12)
+- „wiernym rządcą, roztropnym, którego pan ustanowił nad swoją służbą (domową), aby im dawał przydział zboża o czasie” (Łk 12:42). Dodane w tej wersji (T46).
 - „którzy co do prawdy zboczyli, mówiąc, że zmartwychwstanie już się dokonało – i wywracają wiarę niektórych” (2Tm 2:18)
 - „poprawiaj, upominaj, zachęcaj z wszelką cierpliwością i pouczeniem” (2Tm 4:2)
 - „a co usłyszałeś ode mnie wobec wielu świadków, to przekaż ludziom wiernym, którzy będą zdolni i innych nauczać” (2Tm 2:2)
@@ -176,100 +195,107 @@ Cytaty spoza perykopy. Po recenzji prozy jest 17 miejsc w 14 punktach, 8 z nich 
 - „A gdy ukaże się Arcypasterz, otrzymacie niewiędnący wieniec chwały” (1P 5:4). W prozie pada po zwrocie do starszych (T43).
 - „I dam wam pasterzy według mojego serca” (Jr 3:15)
 
-Odnośniki bez cytatu to kontekst Dziejów i dwa zastrzeżenia. Dz 20:4 i 20:16 opisują Tymoteusza i pośpiech, a Dz 1:8 prowadzenie Kościoła przez Ducha (T40). 1Kor 9:14 zastrzega utrzymanie głoszących, w jednym zdaniu. Wymóg wolności od miłości pieniędzy z 1Tm 3:3 podaję jako parafrazę bez odnośnika w prozie. W prozie nie wypowiadam 1Tm 5:17–18 ani 1Tm 6:3–10, które zostają tylko w planie.
+Odnośniki bez cytatu to kontekst Dziejów i zastrzeżenia. Dz 20:4 i 20:16 opisują Tymoteusza i pośpiech, a Dz 1:8 prowadzenie Kościoła przez Ducha (T40). 1Kor 9:14 zastrzega utrzymanie głoszących, w jednym zdaniu. Wymóg wolności od miłości pieniędzy z 1Tm 3:3 podaję jako parafrazę bez odnośnika w prozie.
 
 ## 10. Słownik i obrazy
 
 | Zwrot | Znaczenie w kontekście | Jak powiem to zwykłą polszczyzną |
 | --- | --- | --- |
-| prezbiterzy / biskupi (17, 28) | Ci sami ludzie: starsi zboru, którzy doglądają stada (Polhill). | „starsi zboru, czyli ci, którzy doglądają stada”. Nie hierarchiczni biskupi. |
-| związany w duchu (22) | Wewnętrzny przymus. Polhill rozumie to jako przymus Ducha Świętego. | „Paweł idzie, bo nie może nie iść”. |
-| nie wystawiam sobie wartości duszy (24) | „Dusza” znaczy tu „życie”. | „Moje życie nie jest dla mnie cenniejsze niż dokończenie biegu”. |
-| czysty od krwi wszystkich (26) | Prawdopodobne nawiązanie do stróża z Ez 33 (Polhill: *seems to draw*). Kto ostrzegł, wypełnił zadanie, a odpowiedź należy do słuchacza. | „Zrobiłem, co do mnie należało”. Zaraz potem przypominam trzy lata łez (31), żeby obraz nie brzmiał jak umycie rąk. |
-| cały plan Boga (27) | Cały Boży zamysł zbawienia, z ostrzeżeniem i wezwaniem do opamiętania, bez przemilczeń. Polhill: *the full gospel, the whole will of God* (por. w. 20). | „całą ewangelię, także jej trudne strony”. Przejście do całego Pisma robię dopiero w oznaczonym wniosku praktycznym. |
-| paść (28) | Karmić i chronić stado. | „karmić i bronić”. |
-| wilki drapieżne (29) | Fałszywi nauczyciele, którzy żerują na stadzie. | „ludzie, którzy przychodzą jeść owce, a nie je karmić”. |
-| napominać (31) | Ostrzegać i upominać konkretnego człowieka z troską. | „mówić komuś w oczy prawdę, która go ratuje”. |
-| Słowo Jego łaski (32) | Ewangelia, w której centrum stoi Boża łaska (Polhill). | „Słowo o łasce, które buduje kościół”. |
-| dziedzictwo między uświęconymi (32) | Przyszły udział ludu Bożego (Polhill). | „miejsce w Bożej przyszłości razem z całym Jego ludem”. |
+| prezbiterzy / biskupi (17, 28) | Ci sami ludzie: starsi zboru, którzy doglądają stada (T17). | „starsi zboru, czyli ci, którzy doglądają stada”. Nie hierarchiczni biskupi. |
+| związany w duchu (22) | Najpewniej prowadzenie przez Ducha Świętego. Możliwe też odczytanie jako wewnętrzny przymus (T9). | „Paweł idzie, bo prowadzi go Duch”. Jedno zdanie o drugim odczytaniu, bez nazwisk. |
+| nie wystawiam sobie wartości duszy (24) | „Dusza” znaczy tu „życie” (Fitzmyer, Notes 24). | „Moje życie nie jest dla mnie cenniejsze niż dokończenie biegu”. |
+| czysty od krwi wszystkich (26) | Nawiązanie do stróża z Ezechiela. Kto ostrzegł, wypełnił zadanie, a odpowiedź należy do słuchacza (T12). | „Zrobiłem, co do mnie należało”. Zaraz potem przypominam trzy lata łez (31), żeby obraz nie brzmiał jak umycie rąk. |
+| cały plan Boga (27) | Cały zbawczy zamysł Boga, ogłoszony w całości, bez przemilczeń (T13). | „całą ewangelię, także jej trudne strony”. Przejście do całego Pisma robię dopiero w oznaczonym wniosku praktycznym. |
+| paść (28) | Prowadzić i chronić stado przed tym, co je zwodzi i niszczy (Barrett, 28; Fernando, OM). | „karmić i bronić”. |
+| wilki drapieżne (29) | Najpewniej fałszywi nauczyciele, którzy żerują na stadzie (T19). | „ludzie, którzy przychodzą jeść owce, a nie je karmić”. |
+| napominać (31) | Porządkować myślenie człowieka, aby myślał i żył jak chrześcijanin (Barrett, 31). | „mówić komuś w oczy prawdę, która go ratuje”. |
+| Słowo Jego łaski (32) | Ewangelia, przez którą działa Bóg (T21). | „Słowo o łasce, które buduje kościół”. |
+| dziedzictwo między uświęconymi (32) | Przyszły udział ludu Bożego (Barrett, 32; Fitzmyer, Notes 32). | „miejsce w Bożej przyszłości razem z całym Jego ludem”. |
+| rządca (Łk 12:42) | Sługa postawiony nad cudzym domem, który zdaje sprawę panu (T46). | „rządca karmi cudzą służbę i zdaje sprawę panu”. |
 | zagłaskać na śmierć | Obraz z zamówienia dla troski bez prawdy. | Używam go raz, jako ilustracji przy w. 31. Nie przypisuję go tekstowi. |
 | lekarz mówiący tylko przyjemne rzeczy (ilustracja do w. 20) | Analogia: to, co pożyteczne, nie zawsze jest miłe. | Jedno zdanie, wyraźnie jako porównanie. |
 | powierzone cudze dziecko (ilustracja do w. 28) | Analogia: nadzorca, nie właściciel. Pilnuje się uważniej tego, co należy do kogoś innego. | Dwa zdania, wyraźnie jako porównanie. |
 
 ## 11. Granice pewności i ryzyka
 
-- „Związany w duchu” (22): Polhill rozumie to jako Ducha Świętego, a EIB pisze małą literą. W kazaniu nie rozstrzygam tego ponad potrzebę.
-- „Przez swą własną krew” (28): istnieje wariant tekstu i spór o składnię. Pewny jest sens: chodzi o krew Jezusa na krzyżu. W kazaniu najwyżej jedno zdanie bez technicznej dyskusji.
-- „Po domach” (20) oznacza najpewniej kościoły domowe. Programu wizyt domowych nie buduję na tym zwrocie, tylko na w. 31.
+- „Związany w duchu” (22): Fitzmyer, Krodel, Bruce i Fernando wskazują na Ducha Świętego. Barrett uznaje zwrot za niejednoznaczny. EIB pisze małą literą. W kazaniu mówię „najprawdopodobniej” i jednym zdaniem wspominam drugie odczytanie.
+- „Przez swą własną krew” (28): istnieje wariant tekstu i spór o składnię. Krodel i Bruce czytają „krew Jego Własnego”, a Fitzmyer i Barrett skłaniają się ku „własnej krwi” (T18). Pewny jest sens: chodzi o krew Jezusa na krzyżu. W kazaniu jedno zdanie nazywa oba odczytania, bez technicznej dyskusji.
+- Wilki (29): większość komentarzy widzi w nich fałszywych nauczycieli, a Krodel także prześladowców i innych przeciwników (T19). W prozie mówię „najpewniej”.
+- „Nie uchylałem się” (20, 27): Barrett akcentuje pełnię ewangelii, a nie odwagę. Krodel i Fitzmyer akcentują szczerość (T8, T13). Ilustracja z lekarzem i słowa o przemilczeniach opierają się na tym drugim akcencie.
+- Obraz ceny: Bruce, Fernando i Krodel mówią o kupieniu krwią, a Barrett przed tym ostrzega. Refren idzie za EIB („nabyte”). Zdanie „każda owca kosztowała krew Syna Bożego” zostaje jako obraz zgodny z większością komentarzy.
+- „Po domach” (20) to spotkania wierzących w domach. Programu wizyt domowych nie buduję na tym zwrocie, tylko na w. 31.
+- Rola obrony w mowie: Fitzmyer jej nie widzi, a Bruce, Barrett i Fernando widzą ją częściowo. Mówię „nie tyle się broni, ile pokazuje wzór”.
+- Sposób ustanowienia starszych: pewne jest działanie Ducha. Udział Pawła (14:23) i wypowiedzi prorockie (Bruce) to tło, nie rozstrzygnięcie.
 - Obecność Tymoteusza w Milecie jest możliwa, nie pewna. W prozie mówię „mógł słyszeć”.
 - Głoszenie kolejnymi księgami to wniosek praktyczny. W prozie mówię to wprost, wyłącznie przy w. 27.
 - J 16:13 to obietnica dana najpierw apostołom. Prawdę zbór otrzymuje przez ich Słowo. Nie sugeruję, że ustanowienie przez Ducha gwarantuje przywódcy prawdę (w. 30).
-- W. 25 a późniejsze podróże Pawła (por. 1Tm 1:3; 2Tm 4:13, 20) wykraczają poza zakres kazania. Nie twierdzę, że Paweł nigdy więcej nie był w Azji. Przekazuję tylko, co powiedział.
-- Nie formułuję twierdzeń o greckich słowach spoza wyciągu. Nie buduję argumentu na zbieżnościach przekładu, np. „pożyteczne” w Dz 20:20 i 2Tm 3:16.
-- Ilustracje (stróż, „zagłaskanie”) służą objaśnieniu. Nie podaję ich jako faktów o tekście.
+- W. 25 a późniejsze podróże Pawła (por. 1Tm 1:3; 2Tm 4:13, 20) to sprawa sporna między komentarzami (Krodel, 22–26; Fitzmyer, Notes 25; Bruce, 25–27). Wykracza poza zakres kazania. Nie twierdzę, że Paweł nigdy więcej nie był w Azji. Przekazuję tylko, co powiedział.
+- Autorstwo Listów pastoralnych i historyczność mowy: komentarze się różnią (§ 1). Kazanie cytuje 2Tm jako list Pawła, zgodnie z tekstem, i nie rozwija sporu.
+- Nie formułuję twierdzeń o greckich słowach spoza wyciągu. Nie buduję argumentu na zbieżnościach przekładu, np. „pożyteczne” w Dz 20:20 i 2Tm 3:16 albo „ustanowił” w Dz 20:28 i Łk 12:42.
+- Ilustracje (stróż, „zagłaskanie”, powierzone dziecko) służą objaśnieniu. Nie podaję ich jako faktów o tekście.
+- W prozie nie wymieniam komentatorów ani tytułów komentarzy. Wnioski z komentarzy podaję jako objaśnienie tekstu.
 
 ## 12. Budżet czasu
 
 - Czytanie: 373 słowa.
-- Proza: 2150–2250 słów, w tym wprowadzenie ok. 200, część 1 ok. 360, część 2 ok. 400, część 3 ok. 620, część 4 ok. 360, część 5 ok. 110 i domknięcie ok. 140.
-- Razem 2520–2620 słów, czyli około 17,5–18 minut przy 145 słowach na minutę. Zostaje zapas na wypowiadane odnośniki i pauzy w granicy 20 minut.
+- Plan prozy: 2180–2320 słów, w tym wprowadzenie ok. 220, część 1 ok. 330, część 2 ok. 430, część 3 ok. 660, część 4 ok. 400, część 5 ok. 100 i domknięcie ok. 160.
+- Pomiar wersji 2 po recenzji: proza ok. 2350 słów, z czytaniem 2726 słów, czyli około 18,8 minuty przy 145 słowach na minutę. Udziały części wynoszą 15,7, 22,4, 35,1, 21,7 i 5,1% wobec planu 20, 22, 33, 18 i 7%. Największe odchylenie to 4,3 p.p. Zostaje zapas na wypowiadane odnośniki i pauzy w granicy 20 minut.
 
-## 13. Rozstrzygnięcie uwag R0 (pierwszy przebieg)
+## 13. Kwerendy Study Assistant (tryb Research)
 
-Werdykt pierwszego przebiegu: wymaga poprawek. Wprowadzone zmiany:
+Data: 9 grudnia 2026 r. Tryb: Research Preview w Logos 55. Zakres: biblioteka użytkownika. Panel Research nie pokazywał osobnego wyboru zakresu. Rozmowa: https://ref.ly/logos4/StudyAssistant?ShareToken=gVMykWBCSjxc2c8h. Odpowiedzi AI są tropami. Do planu trafiły tylko wnioski sprawdzone w wyciągach z `Commentary.md`.
 
-1. J 16:13 (T31): dodano krok. Obietnica była dla apostołów, a zbór otrzymuje prawdę przez ich Słowo (32). Ustanowienie nie gwarantuje prawowierności (30). Pewność oceniono jako średnią.
-2. Usunięto 2Tm 1:15 jako spełnienie w. 30. Zostaje 2Tm 2:17–18 jako przykład potwierdzony ogólną uwagą Polhilla.
-3. Wycofano uwagę, że 2Tm 4:5 „podejmuje” słowo z Dz 20:24. W T29, T31 i T32 uzupełniono poziomy pewności.
-4. Poprawiono sygnały tekstu: łzy w w. 19 i 31, płacz w w. 37. „Sami wiecie” pada pod koniec mowy.
-5. Usunięto Hbr 13:17. Odpowiedź zboru opiera się na w. 30, 32 i 35 oraz T37.
-6. GMF i ORPS obejmują w. 35 i odpowiedź czytelników Łukasza.
-7. Słownik objaśnia „cały plan Boga” jako cały Boży zamysł zbawienia. Przejście do całego Pisma pojawia się dopiero w oznaczonym wniosku.
-8. T14: zamiast „zakazują” jest teraz wzór do naśladowania. Dz 19:9–10 nie służy już za podstawę. Nie ma argumentu ze zbieżności „pożyteczne”.
-9. Dwa błędy zastosowania wynikają z w. 31. J 10:12 mówi tylko o ucieczce przed wilkiem (T35). Obj 2:4 usunięto.
-10. Udziały uzasadniono funkcją w tekście. Jr 3:15 przeniesiono do domknięcia.
-11. Skalibrowano pewność w T5, T7, T12, T16, T17, T24 i T27.
-12. Obraz stróża zrównoważono myślą Polhilla o odpowiedzialności słuchacza oraz w. 31 (T36).
-13. Każdy wątek pojawia się raz: księgi po w. 27, „zagłaskanie” przy w. 31.
-14. Zastosowanie w. 33–35 trzyma się dóbr materialnych i wspierania słabych. Prestiż i czas oznaczono jako rozszerzenie. Z w. 32 wynika, że zbór wiąże się z Bogiem, nie z pasterzem (T34).
-15. Odnośników spoza perykopy jest teraz 13 cytowanych miejsc i 2 odnośniki bez cytatu. Usunięto 2Tm 1:15, 2Tm 2:21, 2Tm 4:5, Dz 19:9, Mt 7:15 jako cytat, Obj 2:4 i Hbr 13:17. Prozę ograniczono do 2150–2250 słów.
-16. Usunięto informację z Passage Guide, której nie ma w wyciągu.
-17. Do słownika dodano „dusza” jako „życie” (w. 24).
+1. **Gatunek, struktura, główna myśl, oczekiwana reakcja i związki z 1–2 Tm** w komentarzach Krodela, Fitzmyera, Fernanda, Bruce’a i Barretta. Potwierdzone: gatunek mowy pożegnalnej, testament, wzór dla przywódców, pamięć czytelników Dziejów, różne podziały mowy, 1Tm 4:16 u Fernanda, spór Krodela i Bruce’a o Listy pastoralne. Niesprawdzone i niewykorzystane: wnioski przypisane komentarzowi Mounce’a (WBC 46). Strony podane przez AI nie zostały sprawdzone, bo eksporty nie mają znaczników stron.
+2. **W. 22–27: „związany w duchu”, „czysty od krwi”, „cały plan Boga”.** Potwierdzone: Duch Święty u Fitzmyera, Krodela i Fernanda, niejednoznaczność u Barretta, stróż z Ezechiela u Bruce’a, Fernanda i Barretta, pełnia głoszenia przeciw tajnej nauce u Barretta i Krodela. Korekty: Bruce nie podaje miejsca z Ezechiela, a Fernando odsyła do Ez 3:16–21 i 33:1–9, nie do Ez 33:1–6 i Dz 18:6. Przypis do ESV Global Study Bible pominięto.
+3. **W. 28–35: nadzorcy i Duch, krew, wilki, „słabi” i prawo do utrzymania.** Potwierdzone: wymienność terminów, wybór przez Ducha u Barretta, lekcja „Boga” i dwa odczytania „własnej krwi”, wilki z zewnątrz i zwodziciele z wewnątrz, spełnienie według Listów pastoralnych i Objawienia, „słabi” jako niezdolni do pracy u Krodela, Bruce’a i Barretta, rezygnacja z prawa do utrzymania. Niesprawdzone i niewykorzystane: przypisy do innych tomów Fitzmyera i Bruce’a.
 
-Pytania recenzenta rozstrzygnięto założeniami zapisanymi na początku planu: czas z czytaniem i krótka odpowiedź zboru. Siedem miejsc z 2Tm mieści się w budżecie.
+## 14. Historia planu i rozstrzygnięcia
 
-## 14. Rozstrzygnięcie uwag R0 (drugi przebieg)
+**Wersja 1 (R0 i przegląd prozy).** Plan przeszedł dwa przebiegi recenzji R0 i przegląd prozy. Najważniejsze rozstrzygnięcia nadal obowiązują:
 
-Werdykt drugiego przebiegu: wymaga poprawek. Konieczne były poz. 1, 3 i 4. Wprowadzone zmiany:
+- J 16:13 pojawia się z zastrzeżeniem o apostołach (T31).
+- Usunięto Hbr 13:17 i Obj 2:4.
+- Wniosek o kolejnych księgach jest oznaczony (T14).
+- Dwa błędy zastosowania wynikają z w. 31 (T35, T36).
+- Główna myśl zawiera oparcie z w. 32.
+- ORPS opisuje odpowiedź.
+- Zbór ma kryterium treści (w. 30, 32).
+- Obraz stróża równoważy w. 31.
+- Wezwanie z 2Tm 1:8 zastąpiło regułę rozeznawania (T39).
+- Jr 3:15 jest użyte opisowo (T41).
+- 1P 5:4 jest skierowane do starszych (T43).
 
-1. W głównej myśli kazania wraca oparcie z w. 32: „a sami polegając na Bogu i Słowie Jego łaski, prowadzić zbór do Niego, a nie do siebie”. „Nie do siebie” jest teraz skutkiem oparcia, a nie kolejnym zadaniem. Tak samo poprawiono kroki wiary, planowaną odpowiedź i część 4 planu.
-2. T34 ma teraz pewność średnio-wysoką, a przejście na zbór oznaczono jako zastosowanie. Dodano rozróżnienie: Paweł daje się za wzór, ale nie uzależnia od siebie. W sygnałach tekstu zaznaczono, że kontrast w. 30 i 32 nie jest wyrażony wprost.
-3. ORPS opisuje teraz odpowiedź, nie spostrzeżenie: przywódcy i zbory mieli przyjąć mowę jako wzór i zadanie.
-4. Odpowiedź zboru ma kryterium treści: „rzeczy zwodnicze” (30) mierzone Słowem łaski (32).
-5. Przyjęto częściowo. J 16:13 występuje z zastrzeżeniem, że obietnica dotyczyła najpierw apostołów, a zbór otrzymuje prawdę przez ich Słowo. Ef 4:12 zostaje w prozie osobnym zdaniem, bo niesie zamówiony wątek wzrostu wierzących pod opieką pasterzy, a Polhill sam przywołuje Ef 4:11n. Rachunek odnośników poprawiono, a 1Tm 3:3 i 1Tm 5:17–18 opisano w banku.
-6. Zastrzeżenia pewności przeniesiono do tabeli planu i słownika: „po domach” i stróż z Ez 33.
-7. Założenia (20 minut z czytaniem, krótka odpowiedź zboru, 7 miejsc z 2Tm) są ostrożne i mieszczą się w zamówieniu: limit jest górną granicą, a nawiązania do 2Tm są wskazane. Raport końcowy poda je użytkownikowi do ewentualnej zmiany.
+Długość wersji 1 wynosiła 2564 słowa z czytaniem.
 
-## 15. Przegląd prozy (dryf) — rozstrzygnięcie
+**Wersja 2 (9 grudnia 2026 r.): źródła i forma kazania.** Uwagi użytkownika: kazanie wymieniało komentatora z nazwiska i nazywało siebie wykładem, a plan opierał się na jednym komentarzu spoza priorytetowych serii. Wprowadzone zmiany:
 
-Niezależny recenzent porównał `Kazanie.md` z tym planem i źródłami. Werdykt brzmiał: wymaga poprawek. Uwagi były punktowe i nie wymagały powrotu do szkieletu. Wprowadzone zmiany:
+- **Źródła i kotwice.** `Commentary.md` zawiera teraz wyciągi z pięciu priorytetowych komentarzy. Wszystkie kotwice przypisano tym komentarzom. Rozbieżności zapisano: § 2 (podział), T5, T9, T16, T18, § 11 (obraz ceny, kwestie historyczne).
+- **Tezy wycofane albo zmienione.** Wycofano tezy oparte wyłącznie na poprzednim komentarzu: długie pożegnanie z czasu niedokonanego (T44), „sztandar” (T21), cechę zostawioną na koniec jako najważniejszą (T23), wyprawienie z zapasami (T24). Zmieniono kotwicę związku z 2Tm (T3). Zamiast dwóch rozdziałów z paralelami są wątki według listy Barretta.
+- **Tezy nowe.** Doszły T45 (wymiar trynitarny w. 28 i miejsce pasterzowania w Bożym dziele), T46 (rządca, nie właściciel; Łk 12:42) i T47 (następcy apostołów to ci, którzy trzymają się ich nauki). Do T6 dodano cytat z Dz 4:12.
+- **Refren.** Zamiast „kupione” jest „nabyte”, zgodnie z EIB (§ 6).
+- **Proza.** W `Kazanie.md` usunięto nazwisko komentatora, słowo „wykład” i odwołania do „komentatorów”. Wnioski podano jako objaśnienie tekstu.
+- **Główna myśl.** GMF, ORPS, główna myśl kazania i udziały części pozostały bez zmian.
 
-- **Fakty i doktryna.**
-  - W. 32 dotyczy „samych starszych”. Kontrast w. 30 i 32 jest oznaczony jako mój wniosek, z poprawionym „chwilę wcześniej”.
-  - Usunięto ryzykowną regułę rozeznawania („może znaczyć, że idziesz tam, dokąd On cię prowadzi”). Zastąpiło ją wezwanie z 2Tm 1:8 i zastrzeżenie, że nie dostajemy zapowiedzi jak Paweł (T39).
-  - Zamiast „nieomylności” jest „wierność prawdzie”. Zamiast „każdy człowiek w zborze” jest „każda owca w tym stadzie”.
-  - Obietnicę 1P 5:4 skierowano do starszych i dodano, że Arcypasterzem jest Jezus (T43).
-  - Zastrzeżono, że wezwanie do wszystkich wierzących pochodzi z listów Pawła (T37).
-  - W. 34–35 brzmią teraz: „Sami wiecie”, utrzymywał siebie i towarzyszy, tym przykładem pokazał, że trzeba wspierać słabych.
-  - Długość pożegnania przypisano Polhillowi (T44).
-  - „Tryb rozkazujący” zastąpił „rozkazy” (T38). Wniosek o kolejnych księgach jest teraz skromniejszy: „utrudnia uleganie tej presji”.
-  - Jr 3:15 jest użyte opisowo (T41). Rozdzielono zdania Polhilla o „związany w duchu” od zdania o Dziejach (T40).
-- **Zgodność z planem.**
-  - Zapowiedź głównej myśli we wstępie obejmuje Ducha, wzór Pawła, wspieranie słabych i „Słowo Jego łaski”.
-  - Przeciwwaga dla obrazu stróża („nie zatrąbił raz tylko po to, żeby mieć czyste ręce”) pada od razu po w. 26–27 (T36).
-- **Mowa.**
-  - Rozbito najdłuższy akapit części 3.
-  - Poprawiono dwuznaczne zaimki i podmioty oraz wprowadzenie 2Tm 2:2.
-  - Zamiast „pożądliwości” jest „chciwość”, a zwrot do zboru brzmi „bracia i siostry, którzy nie pełnicie tej służby”.
-- **Kontrola poprawek.** Recenzent potwierdził wprowadzenie wszystkich 20 uwag. Wskazał 5 drobnych nowych miejsc, które poprawiono jego sformułowaniami: zapowiedzi Ducha bez rozstrzygania sporu (T39), Dz 1:8 jako moc do świadectwa (T40), podmiot w w. 24, orzeczenie w zdaniu o „całym stadzie” i szyk zdania o wierzących. Nie wymagało to powrotu do szkieletu.
-- **Długość po wszystkich poprawkach.** 2564 słowa z czytaniem, ok. 17,7 min przy 145 słowach na minutę. Udziały części wynoszą 16,5, 23,8, 32,3, 21,3 i 6,1% wobec planu 20, 22, 33, 18 i 7%. Największe odchylenie to 3,5 p.p.
+**Recenzja wersji 2 (niezależny recenzent, odczytowo).** Werdykt: wymaga poprawek, 3 uwagi konieczne i 8 drobnych. Recenzent potwierdził, że proza nie wymienia komentatorów i nie nazywa siebie wykładem. Pozostałe tezy mają oparcie we wskazanych akapitach. Rozstrzygnięcia:
+
+1. **Wilki.** Krodel nie utożsamia wilków z fałszywymi nauczycielami. Zapisano stanowiska i rację wyboru (T19, § 11). W prozie jest „najpewniej”.
+2. **Praca na utrzymanie.** Komentarze czytają w. 33–35 jako wzór dla starszych. Zastrzeżenie o prawie do utrzymania oznaczono jako syntezę (T33, § 5). W prozie: „Sam wolał pracować, żeby nikogo nie obciążać. Ten przykład nie odbiera głoszącym prawa do utrzymania, ale wyklucza chciwość”. Osobnego wezwania do opłacanych głoszących nie dodano. Zostawiam to użytkownikowi.
+3. **Pełnia i odwaga w „nie uchylałem się”.** Zapisano rozbieżność Barretta z Krodelem i Fitzmyerem (T8, T13, § 11). Proza bez zmian.
+4. **Ogniwa T14.** Dopisano łańcuch: w. 27 → w. 24 → w. 32 → Pismo.
+5. **Pewność.** T4: dwudzielność to wybór. T5: obronę widzi też Fernando. T18: stanowiska co do składni.
+6. **Kotwice.** Pokusa zysku: Krodel. Zestawienie paraleli: Wilson u Barretta. Związek obu listów z Efezem: T3. W prozie: „Oba te listy łączą się z Efezem”.
+7. **Ewangelia i odpowiedź.** Ewangelia „wzywa do opamiętania… i do wiary”, nie jest z nimi utożsamiona.
+8. **Akapit trynitarny.** „Widać działanie Ojca, Syna i Ducha Świętego”. Służba pasterzy „nie jest ludzkim wymysłem. Daje ją Bóg”.
+9. **Słowo Jezusa.** „Sługa woli dawać, niż brać” (T23).
+10. **Dz 14:23.** Cytat EIB zamiast parafrazy z „to” (T16).
+11. **Mowa.** Nazwano oba odczytania w. 28. Rządca karmi „domowników swojego pana”. Zdanie o następcach apostołów ma pomost od w. 32.
+
+**Kontrola poprawek.** Ten sam recenzent potwierdził, że wszystkie 11 uwag rozwiązano: **WERDYKT: PRZESZEDŁ**. Drobne uwagi kontroli wprowadzono:
+
+- dopisano „ogniwa: T14” w § 5;
+- dodano „najpewniej” przy wilkach w słowniku;
+- przy roli obrony w § 11 wymieniono Fernanda;
+- poprawiono wiersz części 3 planu;
+- przed cytatem z Dz 14:23 wprowadzono uczniów;
+- w w. 28 mowa jest o „zwrocie o krwi”;
+- zachowano „Bogu i Słowu” w zdaniu o następcach apostołów.

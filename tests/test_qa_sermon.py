@@ -95,12 +95,13 @@ class SermonQaTests(unittest.TestCase):
         self.assertIn("brak pliku Kazanie.md", self.run_phase("final").stdout)
 
         self.sermon.write_text(
-            f"# Kazanie\n\n{READING}\n## Wykład\n\nPrzeczytany tekst wymaga objaśnienia.\n",
+            f"# Kazanie\n\n{READING}\n## Objaśnienie\n\nPrzeczytany tekst wymaga objaśnienia.\n",
             encoding="utf-8",
         )
         final = self.run_phase("final")
         self.assertEqual(final.returncode, 0, final.stdout + final.stderr)
         self.assertIn("12 słów", final.stdout)
+        self.assertNotIn("OSTRZEŻENIE", final.stdout)
 
     def test_reading_does_not_inherit_changed_text_from_local_bible(self) -> None:
         self.outline.write_text("# Szkielet\n\nPlan testowy.\n", encoding="utf-8")
@@ -127,7 +128,7 @@ class SermonQaTests(unittest.TestCase):
 
         self.outline.write_text("# Szkielet\n\nPlan testowy.\n", encoding="utf-8")
         self.sermon.write_text(
-            f"# Kazanie\n\n{READING}\n## Wykład\n\n{wrong_quote}\n", encoding="utf-8"
+            f"# Kazanie\n\n{READING}\n## Objaśnienie\n\n{wrong_quote}\n", encoding="utf-8"
         )
         final = self.run_phase("final")
         self.assertEqual(final.returncode, 1, final.stdout + final.stderr)
@@ -147,6 +148,44 @@ class SermonQaTests(unittest.TestCase):
         changed = self.run_phase("outline")
         self.assertEqual(changed.returncode, 1, changed.stdout + changed.stderr)
         self.assertIn("SER003", changed.stdout)
+
+    def write_sermon_body(self, text: str) -> None:
+        self.outline.write_text("# Szkielet\n\nPlan testowy.\n", encoding="utf-8")
+        self.sermon.write_text(
+            f"# Kazanie\n\n{READING}\n## Objaśnienie\n\n{text}\n", encoding="utf-8"
+        )
+
+    def test_rejects_names_of_source_authors_in_sermon(self) -> None:
+        (self.fragment / "Commentary.md").write_text(
+            "# Wyciąg z komentarza — Jo 1,2–2,1\n\n"
+            "> Źródło — Jan Kowalski, *Komentarz testowy* (Warszawa, 2000), sekcja 1.\n"
+            "> Źródło — F. F. Bruce, *The Book of the Acts* (Grand Rapids, 1988), sekcja 2.\n"
+            "> Pominięcia oznaczono `[…]`.\n\n"
+            "Wyciąg do testu walidatora.\n",
+            encoding="utf-8",
+        )
+        self.write_sermon_body("Jak zauważa Kowalski, tekst jest jasny.")
+        named = self.run_phase("final")
+        self.assertEqual(named.returncode, 1, named.stdout + named.stderr)
+        self.assertIn("SER004", named.stdout)
+        self.assertIn("(Kowalski)", named.stdout)
+
+        self.write_sermon_body("Według Bruce’a i Kowalskiego tekst jest jasny.")
+        inflected = self.run_phase("final")
+        self.assertEqual(inflected.returncode, 1, inflected.stdout + inflected.stderr)
+        self.assertEqual(inflected.stdout.count("SER004"), 2)
+
+        self.write_sermon_body("Przeczytany tekst wymaga objaśnienia.")
+        clean = self.run_phase("final")
+        self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+        self.assertNotIn("SER004", clean.stdout)
+
+    def test_warns_when_sermon_sounds_like_a_lecture_on_commentaries(self) -> None:
+        self.write_sermon_body("Komentatorzy różnią się w tym wykładzie.")
+        result = self.run_phase("final")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.count("[OSTRZEŻENIE SER005]"), 2)
+        self.assertIn("Kazanie.md:", result.stdout)
 
     def test_rejects_directory_outside_sermons(self) -> None:
         study = self.root / "5w5" / "Jo" / REFERENCE
