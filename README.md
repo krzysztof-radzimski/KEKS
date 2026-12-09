@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Logo KEKS" width="160">
+  <img src="assets/logo.svg?ID=1" alt="Logo KEKS" width="160">
 </p>
 
 # KEKS
