@@ -28,12 +28,14 @@ Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragment
 Każdy fragment ma katalog wewnątrz katalogu księgi:
 
 ```text
-2Tm/
-└── 2Tm 2,20-26/
-    ├── Bible.md
-    ├── Commentary.md
-    ├── 5w5.md
-    └── 5w5.pdf
+5w5/
+└── 
+  2Tm/
+  └── 2Tm 2,20-26/
+      ├── Bible.md
+      ├── Commentary.md
+      ├── 5w5.md
+      └── 5w5.pdf
 ```
 
 - `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu.
