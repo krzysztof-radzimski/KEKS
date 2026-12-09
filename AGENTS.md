@@ -48,6 +48,8 @@ W nazwie katalogu używaj przecinka i zwykłego łącznika, np. `2Tm 2,20-26` al
 
 Uruchom ekstraktor najpierw z `--dry-run`. Sprawdź znormalizowany odnośnik i komplet wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem oraz w Logos pełną sekcję komentarza obejmującą fragment. Oceń granice perykopy i wystarczalność materiału, a następnie wydobądź `Bible.md` i zapisz lokalny `Commentary.md`.
 
+Przy kwerendzie możesz też zadać pytania wprost w Study Assistant w aplikacji Logos, zgodnie ze skillem `logos-research`. Podaj dokładny zakres perykopy, ogranicz kwerendę do biblioteki użytkownika i zapytaj np. o tok argumentacji, główne przesłanie lub oczekiwaną reakcję pierwszych odbiorców. Poproś o wskazanie komentarza oraz strony lub sekcji. Wykorzystane wnioski sprawdź w `Bible.json` i w otwartych komentarzach.
+
 Dla nowego opracowania albo polecenia obejmującego źródła skróć lokalny komentarz do materiału potrzebnego dla fragmentu. Zachowaj oryginalne brzmienie, język, nagłówki, kolejność i oznaczenia wersetów; każde cięcie oznacz `[…]`. Przy punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że wykryty błąd źródła jest niezbędny do wykonania tej korekty. Następnie uruchom:
 
 ```text
