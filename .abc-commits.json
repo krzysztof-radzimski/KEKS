@@ -1,0 +1,13 @@
+{
+  "scopes": {
+    "studies-5w5": "Opracowania 5w5 i konspekty studiów biblijnych",
+    "sermons": "Kazania ekspozycyjne KEKS i zasady ich przygotowania",
+    "bible": "Dane tekstu biblijnego w formatach JSON i XML",
+    "skills": "Instrukcje dla agentów dotyczące źródeł, opracowań 5w5 i kazań",
+    "qa": "Skrypty kontroli jakości i testy narzędzi",
+    "templates": "Szablony Typst i zasady składu opracowań 5w5",
+    "sources": "Materiały źródłowe do studiów biblijnych",
+    "branding": "Logo i grafika podglądu repozytorium",
+    "repo": "Konfiguracja repozytorium, ustawienia Claude Code i README"
+  }
+}
