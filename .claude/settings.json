@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Applications/code-architect.app/Contents/Resources/backend/dist/hooks/graph-advisor-hook.cjs\" --project-id 17 --port 5145"
+          }
+        ]
+      }
+    ]
+  }
+}
