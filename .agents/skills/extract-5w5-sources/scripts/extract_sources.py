@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract validated source material for a 5w5 passage."""
+"""Wydobywa zweryfikowany tekst Biblii dla fragmentu 5w5."""
 
 from __future__ import annotations
 
@@ -417,22 +417,25 @@ def format_commentary_markdown(
         f"{item.start_line}–{item.end_line}" for item in sections
     )
     preface = (
-        f"# Wyciąg z Commentary.md — {passage.display_reference}\n\n"
+        f"# Wyciąg z komentarza — {passage.display_reference}\n\n"
         "> Automatycznie wydobyta najmniejsza sekcja lub zestaw sekcji komentarza "
-        f"obejmujących fragment: {references} (wiersze {line_ranges} głównego "
-        "`Commentary.md`). Przed użyciem w opracowaniu "
-        "należy ograniczyć ją do materiału bezpośrednio związanego z fragmentem.\n\n"
+        f"obejmujących fragment: {references} (wiersze {line_ranges} pliku wejściowego). "
+        "Przed użyciem uzupełnij informację o źródle i ogranicz wyciąg do fragmentu.\n\n"
     )
     return preface + "\n\n---\n\n".join(excerpts) + "\n"
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Wydobądź Bible.md i roboczy Commentary.md dla fragmentu 5w5."
+        description="Wydobądź Bible.md i opcjonalnie roboczy wyciąg z eksportu Logos."
     )
     parser.add_argument("passage", help="Np. '2Tm 2,20-26' lub '2Tm 1,15-2,7'.")
     parser.add_argument("--bible", type=Path, default=Path("Bible.json"))
-    parser.add_argument("--commentary", type=Path, default=Path("Commentary.md"))
+    parser.add_argument(
+        "--commentary",
+        type=Path,
+        help="Eksport komentarza w Markdown z zakresami wersetów w nagłówkach.",
+    )
     parser.add_argument("--output-root", type=Path, default=Path("."))
     parser.add_argument(
         "--commentary-alias",
@@ -446,9 +449,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Zastąp istniejące Bible.md i Commentary.md.",
+        help="Zastąp istniejące pliki, które skrypt ma wygenerować.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.commentary_alias and args.commentary is None:
+        parser.error("--commentary-alias wymaga opcji --commentary.")
+    return args
 
 
 def main() -> int:
@@ -457,31 +463,32 @@ def main() -> int:
         requested = parse_passage(args.passage)
         bible = load_bible(args.bible)
         passage, verses, ordinal_by_verse = validate_and_collect(bible, requested)
-        sections, commentary_lines = locate_commentary_sections(
-            args.commentary,
-            passage,
-            ordinal_by_verse,
-            args.commentary_alias,
-        )
-
         destination = args.output_root / passage.book / passage.folder_reference
-        bible_path = destination / "Bible.md"
-        commentary_path = destination / "Commentary.md"
+        outputs = {destination / "Bible.md": format_bible_markdown(passage, verses)}
         print(f"Fragment: {passage.display_reference}")
         print(f"Wersety: {len(verses)}")
-        print("Komentarz:")
-        for section in sections:
-            print(
-                f"- {section.reference}, wiersze "
-                f"{section.start_line}–{section.end_line}"
+        if args.commentary is not None:
+            sections, commentary_lines = locate_commentary_sections(
+                args.commentary, passage, ordinal_by_verse, args.commentary_alias
             )
+            outputs[destination / "Commentary.md"] = format_commentary_markdown(
+                passage, sections, commentary_lines
+            )
+            print("Sekcje komentarza w pliku wejściowym:")
+            for section in sections:
+                print(
+                    f"- {section.reference}, wiersze "
+                    f"{section.start_line}–{section.end_line}"
+                )
+        else:
+            print("Materiał do Commentary.md przygotuj w Logos lub użyj istniejącego wyciągu.")
         print(f"Katalog: {destination}")
 
         if args.dry_run:
             print("Tryb podglądu: nie zapisano plików.")
             return 0
 
-        collisions = [path for path in (bible_path, commentary_path) if path.exists()]
+        collisions = [path for path in outputs if path.exists()]
         if collisions and not args.force:
             names = ", ".join(str(path) for path in collisions)
             raise ExtractionError(
@@ -489,15 +496,12 @@ def main() -> int:
             )
 
         destination.mkdir(parents=True, exist_ok=True)
-        bible_path.write_text(format_bible_markdown(passage, verses), encoding="utf-8")
-        commentary_path.write_text(
-            format_commentary_markdown(passage, sections, commentary_lines),
-            encoding="utf-8",
-        )
-        print(f"Zapisano: {bible_path}")
-        print(f"Zapisano: {commentary_path}")
+        for path, content in outputs.items():
+            with path.open("w" if args.force else "x", encoding="utf-8") as handle:
+                handle.write(content)
+            print(f"Zapisano: {path}")
         return 0
-    except ExtractionError as exc:
+    except (ExtractionError, OSError) as exc:
         print(f"Błąd: {exc}", file=sys.stderr)
         return 2
 

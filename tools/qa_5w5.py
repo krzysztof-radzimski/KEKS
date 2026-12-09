@@ -290,34 +290,67 @@ def check_bible(
         )
 
 
-def commentary_body(local: str, source: str) -> str | None:
-    source_lines = set(source.splitlines())
-    lines = local.splitlines(keepends=True)
-    for index, line in enumerate(lines[1:], 1):
-        plain = line.rstrip("\r\n")
-        if plain.startswith("#") and plain in source_lines:
-            return "".join(lines[index:])
-    return None
-
-
 def check_commentary(
-    root: Path,
     fragment_dir: Path,
     passage: object,
     ordinals: dict[tuple[int, int], int],
     issues: list[Issue],
+    source_path: Path | None,
     commentary_alias: str | None,
 ) -> None:
     local_path = fragment_dir / "Commentary.md"
-    source_path = root / "Commentary.md"
     if not local_path.is_file():
         add(issues, "BŁĄD", "COM001", f"brak pliku {local_path}")
         return
-    if not source_path.is_file():
-        add(issues, "BŁĄD", "COM001", f"brak głównego pliku {source_path}")
+
+    title, _, remainder = local_path.read_text(encoding="utf-8").partition("\n\n")
+    preamble, _, body = remainder.partition("\n\n")
+    expected_title = f"# Wyciąg z komentarza — {passage.display_reference}"
+    legacy_title = f"# Wyciąg z Commentary.md — {passage.display_reference}"
+    titles = {expected_title} if source_path is None else {expected_title, legacy_title}
+    if title not in titles:
+        add(
+            issues,
+            "BŁĄD",
+            "REF002",
+            f"tytuł Commentary.md powinien brzmieć dokładnie: {expected_title}",
+        )
+
+    attribution = "> Źródło — "
+    preamble_lines = preamble.splitlines()
+    has_attribution = (
+        len(preamble_lines) >= 2
+        and preamble_lines[-1] == "> Pominięcia oznaczono `[…]`."
+        and all(
+            line.startswith(attribution) and line[len(attribution) :].strip()
+            for line in preamble_lines[:-1]
+        )
+    )
+    if not any(
+        line.strip()
+        and not line.lstrip().startswith("#")
+        and line.strip() not in {"---", "[…]", "[...]"}
+        for line in body.splitlines()
+    ):
+        add(
+            issues,
+            "BŁĄD",
+            "COM001",
+            "lokalny Commentary.md nie zawiera treści źródłowej poza nagłówkami",
+        )
+
+    if source_path is None:
+        if not has_attribution:
+            add(
+                issues,
+                "BŁĄD",
+                "COM002",
+                "podaj źródło wyciągu w preambule Commentary.md",
+            )
+        if any(line.strip() == "[...]" for line in body.splitlines()):
+            add(issues, "BŁĄD", "COM003", "pominięcia oznaczaj znakiem […]")
         return
 
-    local = local_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     try:
         sections, source_lines = EXTRACTOR.locate_commentary_sections(
             source_path, passage, ordinals, commentary_alias
@@ -328,48 +361,32 @@ def check_commentary(
     selected_source = "\n\n---\n\n".join(
         "".join(source_lines[item.start_line - 1 : item.end_line]).rstrip()
         for item in sections
-    ).replace("\r\n", "\n")
-    expected_title = f"# Wyciąg z Commentary.md — {passage.display_reference}"
-    if not local.splitlines() or local.splitlines()[0] != expected_title:
-        add(
-            issues,
-            "BŁĄD",
-            "REF002",
-            f"tytuł Commentary.md powinien brzmieć dokładnie: {expected_title}",
-        )
-
-    body = commentary_body(local, selected_source)
-    if body is None:
-        add(
-            issues,
-            "BŁĄD",
-            "COM001",
-            "nie znaleziono w lokalnym Commentary.md nagłówka pochodzącego ze źródła",
-        )
-        return
-    prefix = local[: local.find(body)]
-    generated = EXTRACTOR.format_commentary_markdown(passage, sections, source_lines)
-    generated_body = commentary_body(generated, selected_source)
-    generated_prefix = (
-        generated[: generated.find(generated_body)] if generated_body is not None else ""
     )
-    canonical_prefix = (
-        f"{expected_title}\n\n"
+    draft = EXTRACTOR.format_commentary_markdown(passage, sections, source_lines)
+    legacy_canonical = (
         f"> Wyciąg z głównego `Commentary.md` dotyczący "
-        f"{passage.display_reference}. Pominięcia oznaczono `[…]`.\n\n"
+        f"{passage.display_reference}. Pominięcia oznaczono `[…]`."
     )
     references = ", ".join(f"`{item.reference}`" for item in sections)
     line_ranges = ", ".join(
         f"{item.start_line}–{item.end_line}" for item in sections
     )
-    legacy_prefix = (
-        f"{expected_title}\n\n"
+    legacy_excerpt = (
         f"> Wyciąg z sekcji {references} (wiersze {line_ranges} głównego "
         f"`Commentary.md`), ograniczony do materiału dotyczącego "
         f"{passage.display_reference} i niezbędnego kontekstu. "
-        "Pominięcia oznaczono `[…]`.\n\n"
+        "Pominięcia oznaczono `[…]`."
     )
-    if prefix not in {generated_prefix, canonical_prefix, legacy_prefix}:
+    legacy_draft = (
+        "> Automatycznie wydobyta najmniejsza sekcja lub zestaw sekcji komentarza "
+        f"obejmujących fragment: {references} (wiersze {line_ranges} głównego "
+        "`Commentary.md`). Przed użyciem w opracowaniu "
+        "należy ograniczyć ją do materiału bezpośrednio związanego z fragmentem."
+    )
+    allowed_preambles = {draft.split("\n\n", 2)[1]}
+    if title == legacy_title:
+        allowed_preambles.update({legacy_canonical, legacy_excerpt, legacy_draft})
+    if not has_attribution and preamble not in allowed_preambles:
         add(
             issues,
             "BŁĄD",
@@ -380,7 +397,6 @@ def check_commentary(
 
     cursor = 0
     kept_segments = 0
-    kept_source_content = False
     markers = list(OMISSION_RE.finditer(body))
     starts_with_marker = bool(markers) and not body[: markers[0].start()].strip()
     ends_with_marker = bool(markers) and not body[markers[-1].end() :].strip()
@@ -395,7 +411,7 @@ def check_commentary(
                 "BŁĄD",
                 "COM002",
                 "zachowany fragment Commentary.md nie występuje dosłownie "
-                "i we właściwej kolejności w głównym komentarzu",
+                "i we właściwej kolejności w pliku źródłowym",
             )
             return
         if kept_segments == 0 and selected_source[:position].strip() and not starts_with_marker:
@@ -407,22 +423,8 @@ def check_commentary(
             )
         cursor = position + len(segment)
         kept_segments += 1
-        if any(
-            line.strip()
-            and not line.lstrip().startswith("#")
-            and line.strip() != "---"
-            for line in segment.splitlines()
-        ):
-            kept_source_content = True
 
-    if kept_segments == 0 or not kept_source_content:
-        add(
-            issues,
-            "BŁĄD",
-            "COM001",
-            "lokalny Commentary.md nie zawiera żadnej treści źródłowej poza nagłówkiem",
-        )
-    elif selected_source[cursor:].strip() and not ends_with_marker:
+    if kept_segments and selected_source[cursor:].strip() and not ends_with_marker:
         add(
             issues,
             "BŁĄD",
@@ -778,6 +780,16 @@ def check_outline(
         )
 
 
+def check_pdf(fragment_dir: Path, issues: list[Issue]) -> None:
+    path = fragment_dir / "5w5.pdf"
+    if not path.is_file():
+        add(issues, "BŁĄD", "PDF001", "brak pliku 5w5.pdf")
+        return
+    with path.open("rb") as handle:
+        if handle.read(5) != b"%PDF-":
+            add(issues, "BŁĄD", "PDF002", "plik 5w5.pdf nie ma nagłówka PDF")
+
+
 def validate_fragment(
     root: Path,
     fragment_dir: Path,
@@ -785,9 +797,10 @@ def validate_fragment(
     allow_long: bool = False,
     commentary_alias: str | None = None,
     document_path: Path | None = None,
+    commentary_path: Path | None = None,
 ) -> list[Issue]:
     issues: list[Issue] = []
-    allowed_files = {"Bible.md", "Commentary.md", "5w5.md"}
+    allowed_files = {"Bible.md", "Commentary.md", "5w5.md", "5w5.pdf"}
     unexpected = sorted(
         item.name
         for item in fragment_dir.iterdir()
@@ -806,7 +819,7 @@ def validate_fragment(
 
     check_bible(fragment_dir, passage, verses, issues)
     check_commentary(
-        root, fragment_dir, passage, ordinals, issues, commentary_alias
+        fragment_dir, passage, ordinals, issues, commentary_path, commentary_alias
     )
     if phase != "sources":
         check_outline(
@@ -823,7 +836,7 @@ def validate_fragment(
         issues,
         "RECENZJA",
         "SEM001",
-        "oceń adekwatność wyciągu komentarza i wystarczalność źródeł",
+        "porównaj wyciąg z podanym źródłem i oceń wystarczalność materiału",
     )
     if phase != "sources":
         add(
@@ -833,6 +846,7 @@ def validate_fragment(
             "sprawdź strukturę, GMF, ORPS, kotwice tez i granice pewności",
         )
     if phase == "final":
+        check_pdf(fragment_dir, issues)
         add(
             issues,
             "RECENZJA",
@@ -859,8 +873,13 @@ def parse_args() -> argparse.Namespace:
         help="Zmień przekroczenie 900 słów w ostrzeżenie (tylko na polecenie użytkownika).",
     )
     parser.add_argument(
+        "--commentary",
+        type=Path,
+        help="Eksport źródłowy w Markdown do znakowego porównania wyciągu.",
+    )
+    parser.add_argument(
         "--commentary-alias",
-        help="Dodatkowa nazwa księgi używana w nagłówkach głównego komentarza.",
+        help="Dodatkowa nazwa księgi w nagłówkach eksportu podanego przez --commentary.",
     )
     parser.add_argument(
         "--document",
@@ -876,7 +895,10 @@ def parse_args() -> argparse.Namespace:
         default=PROJECT_ROOT,
         help=argparse.SUPPRESS,
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.commentary_alias and args.commentary is None:
+        parser.error("--commentary-alias wymaga opcji --commentary.")
+    return args
 
 
 def main() -> int:
@@ -906,10 +928,11 @@ def main() -> int:
         issues = validate_fragment(
             root,
             fragment,
-            args.phase,
-            args.allow_long,
-            args.commentary_alias,
-            document,
+            phase=args.phase,
+            allow_long=args.allow_long,
+            commentary_alias=args.commentary_alias,
+            document_path=document,
+            commentary_path=args.commentary,
         )
     except (OSError, RuntimeError) as exc:
         print(f"Błąd użycia: {exc}", file=sys.stderr)

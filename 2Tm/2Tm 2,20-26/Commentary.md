@@ -1,6 +1,7 @@
-# Wyciąg z Commentary.md — 2Tm 2,20–26
+# Wyciąg z komentarza — 2Tm 2,20–26
 
-> Wyciąg z sekcji `2 Tim 2:14–26` (wiersze 520–699 głównego `Commentary.md`), ograniczony do materiału dotyczącego 2Tm 2,20–26 i niezbędnego kontekstu. Pominięcia oznaczono `[…]`.
+> Źródło — archiwalny wyciąg z sekcji „A. Timothy and Opponents Contrasted (2 Tim 2:14–26)”, wiersze 520–699 eksportu z wersji repozytorium `82e8a99`.
+> Pominięcia oznaczono `[…]`.
 
 ### A. Timothy and Opponents Contrasted (2 Tim 2:14–26)
 

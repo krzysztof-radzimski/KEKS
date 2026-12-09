@@ -4,12 +4,12 @@ To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde gra
 
 ## 1. Zasady pracy z tekstem
 
-1. **Najpierw źródła, potem teza.** `Bible.json` rozstrzyga brzmienie tekstu EIB, a główny `Commentary.md` rozstrzyga egzegezę, kontekst i strukturę. Braku źródła nie zastępuj prawdopodobnym domysłem.
+1. **Najpierw źródła, potem teza.** Brzmienie tekstu EIB ustal w `Bible.json`. Egzegezę, kontekst i strukturę oprzyj na zweryfikowanym komentarzu z Logos i udokumentuj w lokalnym `Commentary.md`. Braku źródła nie zastępuj domysłem.
 2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
 3. **GMF wynika z całego fragmentu.** Jedno pełne zdanie odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
 4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.
 5. **Zastosowanie zachowuje kierunek ORPS.** Prowadź jawnie od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji; uwzględnij różnice między nimi.
-6. **Teologia biblijna potrzebuje związku, nie listy.** Każdy odnośnik kanoniczny objaśnij. Związek z Chrystusem pokaż wtedy, gdy prowadzi do niego tekst i komentarz; nie dodawaj go jako obowiązkowej formuły.
+6. **Teologia biblijna wyjaśnia powiązania.** Każdy odnośnik kanoniczny objaśnij. Gdy pozwalają na to tekst i komentarz, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa.
 7. **Stopień pewności ma pozostać widoczny.** Możliwości przedstawione w komentarzu jako niejednoznaczne zachowaj jako możliwości. Nie zmieniaj „może” w „na pewno”.
 8. **Cytat i własna proza są rozdzielone.** Cytat EIB przepisuj dokładnie i oznaczaj. Cytat spoza badanego fragmentu połącz bezpośrednio z odnośnikiem; zwrot wyróżniony, który nie jest cytatem, zapisz bez cudzysłowu albo kursywą. Poza cytatem pisz naturalną polszczyzną, nie składnią przekładu ani angielskiego komentarza.
 
@@ -64,6 +64,8 @@ Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zasto
 - Nie dodawaj anegdot, modlitwy, apelu, serii pytań retorycznych, osobnego wstępu ani zakończenia.
 - Cel to 650–850 słów bez nagłówków. Przekroczenie 900 wymaga wyraźnego polecenia użytkownika.
 - W treści używaj odnośników `2Tm 2:20–26`; przecinek i zwykły łącznik pozostają wyłącznie w nazwie katalogu `2Tm 2,20-26`.
+
+W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. W lewej podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów, w strukturze zachowaj zakresy i funkcje części, a w wierszach GMF i ORPS zapisz po jednym pełnym zdaniu. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
 
 ## 5. Dziesięć błędów, które blokują jakość
 

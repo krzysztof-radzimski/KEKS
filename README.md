@@ -10,16 +10,16 @@
 
 Projekt służy do tworzenia zwartych, polskojęzycznych opracowań fragmentów Biblii na wysokim poziomie egzegetycznym i teologicznym. Każdy tekst pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz uzasadnione zastosowanie współczesne.
 
-Opracowanie nie jest kazaniem ani rozważaniem dewocyjnym. Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków.
+Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków. `5w5.pdf` przedstawia tę samą treść w formie jednostronicowego konspektu A4 do prezentacji trwającej 3–5 minut.
 
 ## Źródła prawdy
 
-- [`Bible.json`](Bible.json) — dokładne brzmienie Biblii w przekładzie dosłownym EIB;
-- [`Commentary.md`](Commentary.md) — egzegeza, kontekst historyczno-literacki, struktura i główne wnioski teologiczne;
-- [`tools/styl_5w5.md`](tools/styl_5w5.md) — wspólny standard autora i recenzenta;
+- [`Bible.json`](Bible.json) — dokładne brzmienie Biblii w przekładzie dosłownym EIB.
+- Biblioteka Logos — komentarze do egzegezy, kontekstu historyczno-literackiego, struktury i wniosków teologicznych. Każdy fragment ma własny wyciąg z informacją o źródle.
+- [`tools/styl_5w5.md`](tools/styl_5w5.md) — wspólny standard autora i recenzenta.
 - [`AGENTS.md`](AGENTS.md) — twarde granice oraz routing workflow.
 
-Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragmentu, workflow zatrzymuje się i wskazuje brak. Nie zastępuje go domysłem ani internetowym komentarzem.
+Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragmentu, wskaż brakujący materiał.
 
 ## Struktura fragmentu
 
@@ -30,12 +30,14 @@ Każdy fragment ma katalog wewnątrz katalogu księgi:
 └── 2Tm 2,20-26/
     ├── Bible.md
     ├── Commentary.md
-    └── 5w5.md
+    ├── 5w5.md
+    └── 5w5.pdf
 ```
 
-- `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu;
-- `Commentary.md` jest adekwatnym, dosłownym wyciągiem z komentarza głównego;
-- `5w5.md` zawiera dokładnie pięć części: Kontekst, Struktura, GMF + ORPS, Teologia biblijna i Zastosowanie.
+- `Bible.md` zawiera znakowo wierny tekst wskazanego zakresu.
+- `Commentary.md` zawiera dosłowny wyciąg z wykorzystanego komentarza i jego metrykę.
+- `5w5.md` zawiera pięć części. Są to Kontekst, Struktura, GMF + ORPS, Teologia biblijna i Zastosowanie.
+- `5w5.pdf` zawiera dwukolumnową tabelę z sześcioma wierszami, w tym osobne wiersze głównego przesłania i oczekiwanej reakcji pierwszych odbiorców. [Przykładowy konspekt 2Tm 2:20–26](2Tm/2Tm%202,20-26/5w5.pdf).
 
 Nazwy katalogów używają przecinka i zwykłego łącznika (`2Tm 2,20-26`). Odnośniki wewnątrz `5w5.md` używają dwukropka i półpauzy (`2Tm 2:20–26`).
 
@@ -43,9 +45,9 @@ Nazwy katalogów używają przecinka i zwykłego łącznika (`2Tm 2,20-26`). Odn
 
 Całość ma trzy fazy i bramkę po każdej z nich.
 
-1. **Źródła** — skill [`extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) waliduje odnośnik, wydobywa `Bible.md` i roboczy `Commentary.md`; autor ogranicza wyciąg i uruchamia QA źródeł.
+1. **Źródła** — skill [`extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) prowadzi wydobycie `Bible.md` oraz przygotowanie i weryfikację lokalnego wyciągu z Logos.
 2. **Szkielet przed prozą** — skill [`write-5w5`](.agents/skills/write-5w5/SKILL.md) ustala w strukturze docelowego pliku funkcje części, GMF, ORPS, kotwice tez, powiązania kanoniczne i kierunek zastosowania. Bramka semantyczna działa, zanim powstaną pełne akapity, a zatwierdzony szkielet otrzymuje tymczasową migawkę poza repozytorium.
-3. **Redakcja i QA** — tekst powstaje sekcja po sekcji ze wspólną samokontrolą, przechodzi walidator mechaniczny, ograniczony przegląd dryfu wobec migawki i źródeł oraz końcową lekturę całego dokumentu.
+3. **Redakcja i QA** — tekst powstaje sekcja po sekcji ze wspólną samokontrolą. Autor przygotowuje konspekt z [szablonu Typst](tools/5w5.typ), porównuje go z Markdown i sprawdza jego wygląd. Końcowy przegląd porównuje oba pliki ze źródłami i zatwierdzonym szkieletem.
 
 Przy nowym fragmencie szkielet powstaje w docelowym `5w5.md`. Przy korekcie istniejącego opracowania bieżąca proza pozostaje na miejscu, a plan i migawka bazowa trafiają do zweryfikowanego katalogu tymczasowego poza repozytorium; do pliku wracają wyłącznie zmiany objęte poleceniem. Przed edycją workflow zapisuje także wynik walidacji bazowej. Twardy błąd spoza zamówionego zakresu wymaga decyzji o jego rozszerzeniu — workflow nie poprawia go po cichu ani nie ogłasza pełnego przejścia QA z pozostawionym błędem.
 
@@ -66,14 +68,14 @@ python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
   "2Tm 2,20-26" --dry-run
 ```
 
-Wydobycie źródeł dla nowego katalogu:
+Wydobądź tekst biblijny do nowego katalogu.
 
 ```text
 python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
   "2Tm 2,20-26"
 ```
 
-Skrypt celowo odmawia nadpisania istniejących plików bez `--force`. Tej opcji wolno użyć dopiero po przeczytaniu istniejącej zawartości i na polecenie wymagające jej zastąpienia.
+Autor przygotowuje `Commentary.md` z sekcji przeczytanej w Logos. Gdy ma eksport w Markdown z zakresami w nagłówkach, może podać go przez `--commentary` w ekstraktorze i walidatorze. `--force` służy wyłącznie do zamówionego zastąpienia istniejących plików.
 
 Trzy zakresy kontroli:
 
@@ -98,7 +100,7 @@ Walidator rozróżnia:
 
 Bramka przechodzi po kodzie 0, świadomym rozstrzygnięciu każdego ostrzeżenia oraz — dla szkieletu i tekstu finalnego — werdykcie semantycznym `PRZESZEDŁ`. Po poprawkach wymagana jest ponowna kontrola mechaniczna i semantyczna.
 
-Automat sprawdza m.in. nazwy i zakres, dokładność `Bible.md`, dosłowność zachowanych fragmentów komentarza, strukturę `5w5.md`, GMF i ORPS, pełne oraz skrócone listy odnośników, cytaty powiązane z odnośnikiem oraz objętość. Nie potwierdza poprawności egzegezy, zasadności kotwic, teologii biblijnej ani zastosowania — temu służy bramka semantyczna skillu.
+Automat sprawdza m.in. nazwy i zakres, dokładność `Bible.md`, metrykę wyciągu, strukturę `5w5.md`, odnośniki, cytaty i objętość. Faza `final` sprawdza też obecność `5w5.pdf` i jego nagłówek. Znakowe porównanie wyciągu z eksportem wymaga opcji `--commentary`. Wierność źródłom, interpretację i zgodność PDF z Markdown sprawdza się podczas odrębnej recenzji.
 
 ## Testy
 

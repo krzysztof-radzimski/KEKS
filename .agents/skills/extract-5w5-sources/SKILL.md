@@ -1,73 +1,56 @@
 ---
 name: extract-5w5-sources
-description: Wydobywa i waliduje tekst wskazanego fragmentu z projektowego Bible.json oraz odnajduje najmniejszą sekcję lub zestaw sekcji głównego Commentary.md obejmujących ten fragment. Używaj przy tworzeniu lub odtwarzaniu katalogu źródłowego opracowania 5w5, generowaniu Bible.md, przygotowywaniu lokalnego Commentary.md albo sprawdzaniu poprawności odnośnika biblijnego.
+description: Wydobywa i waliduje tekst fragmentu z projektowego Bible.json oraz prowadzi przygotowanie wyciągu z komentarza w Logos. Używaj przy tworzeniu lub odtwarzaniu źródeł 5w5, generowaniu Bible.md, przygotowywaniu lokalnego Commentary.md albo sprawdzaniu odnośnika biblijnego.
 ---
 
 # Wydobywanie źródeł 5w5
 
-To jest faza źródłowa workflow. Przy tworzeniu kompletnego opracowania dalsze
-fazy prowadzi `$write-5w5`, a wspólną normą autora i recenzenta jest
-`tools/styl_5w5.md`.
+To jest faza źródłowa. Przy tworzeniu kompletnego opracowania dalsze fazy prowadzi `$write-5w5`, a wspólną normą autora i recenzenta jest `tools/styl_5w5.md`.
 
 ## Procedura
 
-1. Pracuj z katalogu głównego repozytorium zawierającego `Bible.json` i `Commentary.md`.
-2. Uruchom najpierw podgląd:
+1. Pracuj z katalogu głównego repozytorium zawierającego `Bible.json`. Uruchom podgląd odnośnika.
 
    ```bash
    python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26" --dry-run
    ```
 
-3. Sprawdź znormalizowany odnośnik, liczbę wersetów i wskazaną sekcję komentarza. Przed zapisem przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem oraz cały zakres linii głównego `Commentary.md` wskazany przez podgląd. Oceń, czy granice perykopy i materiał komentarza rzeczywiście obejmują żądany zakres.
-4. Jeśli dopasowanie jest poprawne, materiał wystarcza, a docelowe pliki jeszcze nie istnieją, wygeneruj je:
+2. Sprawdź znormalizowany odnośnik i liczbę wersetów. Przeczytaj w `Bible.json` fragment z bezpośrednim kontekstem. Gdy potrzebny jest również komentarz, użyj wbudowanego skillu `logos-research` w aplikacji desktopowej Logos. W przewodniku po fragmencie otwórz odpowiedni komentarz i przeczytaj całą sekcję obejmującą perykopę. Oceń granice fragmentu i wystarczalność materiału.
+3. Wydobądź brakujący `Bible.md` poniższą komendą.
 
    ```bash
    python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py "2Tm 2,20-26"
    ```
 
-5. Jeśli katalog lub którykolwiek plik już istnieje, nie uruchamiaj zapisu i nie używaj `--force`: przeczytaj bieżącą zawartość oraz diff, zwaliduj źródła i zmień tylko zakres objęty poleceniem. `--force` jest dopuszczalne wyłącznie po wyraźnym poleceniu zastąpienia istniejących źródeł. Brakujący plik przy obecnych ręcznych plikach zgłoś zamiast regenerować cały komplet.
-6. Przeczytaj nowe albo istniejące pliki i porównaj `Bible.md` z zakresem w `Bible.json`.
-7. Dla nowego wyciągu albo polecenia obejmującego redakcję źródeł potraktuj lokalny `Commentary.md` jako materiał roboczy. Skróć go do treści bezpośrednio dotyczącej fragmentu, zachowując oryginalne brzmienie, nagłówki i oznaczenia `[…]` w miejscach cięć. Przy samym sprawdzeniu lub punktowej korekcie istniejącego `5w5.md` nie zmieniaj lokalnego komentarza, chyba że bramka wykazała błąd źródła niezbędny do zakresu polecenia. Po ręcznym skróceniu zastąp automatyczną preambułę dokładnym zdaniem:
+4. Jeśli pliki już istnieją, przeczytaj ich zawartość oraz diff i ogranicz zmiany do zakresu polecenia. `--force` jest dopuszczalne po wyraźnym poleceniu zastąpienia istniejących źródeł. Porównaj `Bible.md` z zakresem w `Bible.json`.
+5. Kiedy przygotowujesz komentarz, zapisz w `Commentary.md` potrzebny materiał. Przenieś tekst z Logos przez schowek lub Print/Export zgodnie ze skillem. Zachowaj oryginalne brzmienie, język, nagłówki i kolejność. Umieszczaj `[…]` w osobnym wierszu w każdym miejscu cięcia. Dodaj metrykę źródła z adresem w Logos oraz stronami z wydania lub nazwą sekcji.
 
    ```markdown
-   > Wyciąg z głównego `Commentary.md` dotyczący <ZAKRES>. Pominięcia oznaczono `[…]`.
+   # Wyciąg z komentarza — 2Tm 2,20–26
+
+   > Źródło — <autor, tytuł, wydanie, strony lub sekcja, adres zasobu w Logos>.
+   > Pominięcia oznaczono `[…]`.
    ```
-8. Uruchom bramkę źródłową:
+
+6. Gdy polecenie obejmuje komplet źródeł, uruchom bramkę źródłową i porównaj lokalny wyciąg z materiałem w Logos.
 
    ```bash
    python3 tools/qa_5w5.py "<KSIĘGA>/<FRAGMENT>" --phase sources
    ```
 
-   Jeśli ekstraktor wymagał `--commentary-alias`, przekaż tę samą opcję bramce.
-
-9. Jeśli użytkownik zamówił kompletne opracowanie, kontynuuj przez fazę
-   szkieletu i redakcji opisaną w `$write-5w5`. Przy prośbie wyłącznie o źródła
-   zakończ po ich kontroli.
+   Jeśli masz źródłowy eksport w Markdown poza repozytorium, przekaż do bramki `--commentary "<ścieżka do eksportu>"` na potrzeby znakowego porównania. Jeżeli nazwa księgi w eksporcie jest niestandardowa, dodaj także `--commentary-alias`.
 
 ## Zachowanie skryptu
 
-Skrypt `scripts/extract_sources.py`:
+Skrypt przyjmuje pojedynczy werset, zakres między rozdziałami lub cały rozdział. Odczytuje zakres niezależnie od kolejności kluczy w `Bible.json`, sprawdza jego kompletność i zapisuje `Bible.md` w katalogu fragmentu. Użyj `--output-root`, aby zapisać wynik w innym miejscu.
 
-- przyjmuje zapis z przecinkiem lub dwukropkiem, np. `2Tm 2,20-26` albo `2Tm 2:20-26`;
-- obsługuje pojedynczy werset, cały rozdział i zakres między rozdziałami;
-- sprawdza księgę, rozdziały i każdy werset w `Bible.json`;
-- sortuje rozdziały i wersety numerycznie, niezależnie od kolejności kluczy JSON;
-- tworzy katalog `<KSIĘGA>/<FRAGMENT>/` oraz `Bible.md` i `Commentary.md`;
-- wybiera najmniejszy nagłówek Markdown w głównym komentarzu, którego zakres obejmuje cały fragment, albo najmniejszy zestaw sekcji, gdy fragment przekracza ich granicę;
-- nie tworzy `5w5.md` i nie interpretuje komentarza;
-- odmawia nadpisania istniejących plików bez opcji `--force`.
-
-Użyj `--commentary-alias`, jeśli komentarz stosuje nazwę księgi, której skrypt nie rozpoznaje automatycznie:
+Jeżeli masz eksport komentarza w Markdown z zakresami w nagłówkach, możesz wydobyć też roboczy `Commentary.md`. Skrypt wybierze najmniejszą sekcję lub zestaw sekcji obejmujących cały fragment. Dopisz `--commentary-alias` tylko wtedy, gdy skrypt nie rozpoznaje nazwy księgi.
 
 ```bash
 python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
-  "2Tm 2,20-26" --commentary-alias "2 Tim"
+  "2Tm 2,20-26" --commentary "/ścieżka/do/eksportu.md" --dry-run
 ```
 
-Użyj `--output-root`, aby przeprowadzić bezpieczny test poza docelowym katalogiem. Użyj `--force` wyłącznie po przeczytaniu istniejących plików i potwierdzeniu, że mają zostać zastąpione.
+Po podglądzie możesz uruchomić tę samą komendę bez `--dry-run` dla nowego kompletu źródeł. Następnie skróć roboczy wyciąg i uzupełnij jego metrykę. Gdy nagłówki eksportu nie opisują zakresów, przygotuj wyciąg z sekcji odczytanej w Logos.
 
-## Granice automatyzacji
-
-Automatyczne dopasowanie działa na zakresach zapisanych w nagłówkach `Commentary.md`. Wydobyta sekcja lub sekcje mogą obejmować więcej wersetów niż żądany fragment, gdy komentarz omawia je wspólnie. Nie uznawaj całego automatycznie wydobytego materiału za gotowy wyciąg końcowy: dokonaj ręcznej selekcji zgodnie z `AGENTS.md`.
-
-Jeśli nie znaleziono sekcji obejmującej fragment, nie zgaduj i nie wybieraj sekcji tylko na podstawie podobnych słów. Sprawdź alias księgi i nagłówki komentarza. Jeśli odpowiedniego materiału rzeczywiście brakuje, zgłoś użytkownikowi konieczność uzupełnienia głównego `Commentary.md`.
+Jeżeli w bibliotece brakuje materiału wystarczającego dla badanego fragmentu, wskaż dokładnie, którego zakresu lub zagadnienia brakuje.

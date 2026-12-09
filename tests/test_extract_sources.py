@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -45,6 +46,31 @@ def bible_with_verses(verses: dict[str, str] | None = None) -> dict:
 
 
 class PassageTests(unittest.TestCase):
+    def test_extracts_bible_without_a_root_commentary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            command = [
+                sys.executable,
+                str(MODULE_PATH),
+                "2Tm 2,20-26",
+                "--bible",
+                str(ROOT / "Bible.json"),
+            ]
+            dry_run = subprocess.run(
+                [*command, "--dry-run"], cwd=root, capture_output=True, text=True
+            )
+            self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
+            self.assertEqual(list(root.iterdir()), [])
+
+            result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            fragment = root / "2Tm" / "2Tm 2,20-26"
+            self.assertEqual([path.name for path in fragment.iterdir()], ["Bible.md"])
+            self.assertEqual(
+                (fragment / "Bible.md").read_bytes(),
+                (ROOT / "2Tm" / fragment.name / "Bible.md").read_bytes(),
+            )
+
     def test_parses_same_and_cross_chapter_ranges(self):
         same = extract.parse_passage("2Tm 2:20-26")
         cross = extract.parse_passage("2Tm 1,15-2,7")

@@ -47,7 +47,8 @@ class QaFixture:
             "Pominięta linia.\n\n"
             "Trzecia linia.\n"
         )
-        (base / "Commentary.md").write_text(source_commentary, encoding="utf-8")
+        self.commentary_source = base / "logos-export.md"
+        self.commentary_source.write_text(source_commentary, encoding="utf-8")
 
         requested = qa.EXTRACTOR.parse_passage("2Tm 2,1-2")
         loaded = qa.EXTRACTOR.load_bible(base / "Bible.json")
@@ -67,6 +68,7 @@ class QaFixture:
         (self.fragment / "Commentary.md").write_text(
             local_commentary, encoding="utf-8"
         )
+        (self.fragment / "5w5.pdf").write_bytes(b"%PDF-1.7\n")
         self.write_document()
 
     def write_document(self, extra: str = "") -> None:
@@ -111,7 +113,10 @@ class QaTests(unittest.TestCase):
 
     def validate(self, phase: str = "final"):
         return qa.validate_fragment(
-            self.fixture.root, self.fixture.fragment, phase=phase
+            self.fixture.root,
+            self.fixture.fragment,
+            phase=phase,
+            commentary_path=self.fixture.commentary_source,
         )
 
     def test_valid_fixture_has_no_hard_errors(self):
@@ -119,7 +124,39 @@ class QaTests(unittest.TestCase):
 
     def test_sources_phase_does_not_require_document(self):
         (self.fixture.fragment / "5w5.md").unlink()
+        (self.fixture.fragment / "5w5.pdf").unlink()
         self.assertEqual(errors(self.validate("sources")), [])
+
+    def test_final_phase_requires_a_pdf(self):
+        path = self.fixture.fragment / "5w5.pdf"
+        path.unlink()
+        self.assertIn("PDF001", [issue.code for issue in errors(self.validate())])
+        self.assertEqual(errors(self.validate("outline")), [])
+
+        path.write_text("# 5w5", encoding="utf-8")
+        self.assertIn("PDF002", [issue.code for issue in errors(self.validate())])
+
+    def test_default_validation_uses_attributed_local_commentary(self):
+        path = self.fixture.fragment / "Commentary.md"
+        excerpt = (
+            "# Wyciąg z komentarza — 2Tm 2,1–2\n\n"
+            "> Źródło — Komentarz testowy, sekcja 2Tm 2:1–2 (Logos).\n"
+            "> Pominięcia oznaczono `[…]`.\n\n"
+            "### Jednostka (2 Tim 2:1–2)\n\n"
+            "Pierwsza linia.\n\n[…]\n\nTrzecia linia.\n"
+        )
+        self.fixture.commentary_source.unlink()
+        for text, expected_codes in (
+            (excerpt, []),
+            (excerpt.replace("Źródło — Komentarz testowy", "Luźne notatki"), ["COM002"]),
+            (excerpt.replace("\n[…]\n", "\n[...]\n"), ["COM003"]),
+        ):
+            with self.subTest(expected_codes=expected_codes):
+                path.write_text(text, encoding="utf-8")
+                issues = qa.validate_fragment(
+                    self.fixture.root, self.fixture.fragment, phase="sources"
+                )
+                self.assertEqual([issue.code for issue in errors(issues)], expected_codes)
 
     def test_outline_can_validate_external_correction_plan(self):
         target = self.fixture.fragment / "5w5.md"
@@ -136,6 +173,7 @@ class QaTests(unittest.TestCase):
             self.fixture.fragment,
             phase="outline",
             document_path=plan,
+            commentary_path=self.fixture.commentary_source,
         )
 
         self.assertEqual(errors(issues), [])
@@ -155,6 +193,7 @@ class QaTests(unittest.TestCase):
             self.fixture.fragment,
             phase="outline",
             document_path=plan,
+            commentary_path=self.fixture.commentary_source,
         )
 
         self.assertIn("DOC001", [issue.code for issue in errors(issues)])
@@ -170,7 +209,7 @@ class QaTests(unittest.TestCase):
         self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
 
     def test_unmarked_terminal_commentary_cut_is_rejected(self):
-        path = self.fixture.root / "Commentary.md"
+        path = self.fixture.commentary_source
         path.write_text(
             path.read_text(encoding="utf-8") + "\nNieoznaczony dalszy materiał.\n",
             encoding="utf-8",
@@ -300,7 +339,7 @@ class QaTests(unittest.TestCase):
             "### Pierwsza (2 Tim 2:1)\n\nTreść pierwsza.\n\n"
             "### Druga (2 Tim 2:2)\n\nTreść druga.\n"
         )
-        (self.fixture.root / "Commentary.md").write_text(source, encoding="utf-8")
+        self.fixture.commentary_source.write_text(source, encoding="utf-8")
         local = (
             "# Wyciąg z Commentary.md — 2Tm 2,1–2\n\n"
             "> Wyciąg z głównego `Commentary.md` dotyczący 2Tm 2,1–2. "
@@ -319,7 +358,7 @@ class QaTests(unittest.TestCase):
         self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
 
     def test_commentary_alias_is_propagated_to_validation(self):
-        source_path = self.fixture.root / "Commentary.md"
+        source_path = self.fixture.commentary_source
         local_path = self.fixture.fragment / "Commentary.md"
         source_path.write_text(
             source_path.read_text(encoding="utf-8").replace(
@@ -338,6 +377,7 @@ class QaTests(unittest.TestCase):
             self.fixture.root,
             self.fixture.fragment,
             commentary_alias="Second Timothy",
+            commentary_path=source_path,
         )
         self.assertEqual(errors(with_alias), [])
 
