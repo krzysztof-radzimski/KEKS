@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kazanie ekspozycyjne KEKS"
+  short_description: "Prowadzi perykopę od źródeł do kazania"
+  default_prompt: "Użyj $write-sermon, aby przygotować kazanie ekspozycyjne na podstawie wskazanej perykopy."

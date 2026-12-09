@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Sprawdza źródła, czytanie i oznaczone cytaty kazania ekspozycyjnego."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+from qa_5w5 import (
+    EXPLICIT_BIBLE_REFERENCE_RE,
+    EXTRACTOR,
+    MARKDOWN_HEADING_RE,
+    PROJECT_ROOT,
+    WORD_RE,
+    Issue,
+    add,
+    canonical_passage,
+    check_bible,
+    check_commentary,
+    section_ranges,
+)
+
+
+QUOTE_REFERENCE_RE = re.compile(
+    rf"[ \t]*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\)"
+)
+WORDS_PER_MINUTE = 145
+
+
+def read_document(path: Path, issues: list[Issue]) -> str:
+    if not path.is_file():
+        add(issues, "BŁĄD", "SER001", f"brak pliku {path.name}")
+        return ""
+    markdown = path.read_text(encoding="utf-8")
+    if not WORD_RE.search(MARKDOWN_HEADING_RE.sub("", markdown)):
+        add(issues, "BŁĄD", "SER001", f"brak treści w {path.name}")
+        return ""
+    return markdown
+
+
+def check_tagged_quotes(
+    label: str, markdown: str, bible: dict, issues: list[Issue]
+) -> None:
+    openings: list[int] = []
+    for mark in re.finditer(r"[„”]", markdown):
+        if mark.group() == "„":
+            openings.append(mark.start())
+            continue
+        if not openings:
+            continue
+        start = openings.pop()
+        attribution = QUOTE_REFERENCE_RE.match(markdown, mark.end())
+        if attribution is None:
+            continue
+        reference = attribution.group("reference")
+        quote = markdown[start + 1 : mark.start()]
+        line = markdown.count("\n", 0, start) + 1
+        location = f"{label}:{line}"
+        try:
+            passage = EXTRACTOR.parse_passage(reference)
+            _, verses, _ = EXTRACTOR.validate_and_collect(bible, passage)
+        except EXTRACTOR.ExtractionError as exc:
+            add(issues, "BŁĄD", "SER003", f"{location} — {reference} — {exc}")
+            continue
+        if not quote.strip() or quote not in " ".join(verse for _, _, verse in verses):
+            add(
+                issues,
+                "BŁĄD",
+                "SER003",
+                f"{location} — cytat nie jest znakowo zgodny z {reference} w Bible.json",
+            )
+
+
+def check_reading(
+    markdown: str,
+    passage: object,
+    verses: list[tuple[int, int, str]],
+    issues: list[Issue],
+) -> tuple[str, int | None]:
+    headings, ranges = section_ranges(markdown)
+    if headings.count("Czytanie") != 1:
+        add(issues, "BŁĄD", "SER002", "Kazanie.md wymaga jednej sekcji ## Czytanie")
+        return markdown, None
+
+    start, end = ranges["Czytanie"]
+    _, _, bible_text = EXTRACTOR.format_bible_markdown(passage, verses).split("\n\n", 2)
+    expected = [f"> {line}" for line in bible_text.splitlines() if line.strip()]
+    actual = [
+        line for line in markdown[start:end].splitlines() if line.strip() not in {"", ">"}
+    ]
+    prose = markdown[:start] + "\n" * markdown.count("\n", start, end) + markdown[end:]
+    if actual != expected:
+        add(
+            issues,
+            "BŁĄD",
+            "SER002",
+            "sekcja Czytanie ma zawierać wyłącznie cały tekst perykopy z Bible.json "
+            "w bloku cytatu, z numerami wersetów i nagłówkami rozdziałów z Bible.md",
+        )
+        return prose, None
+
+    spoken_prose = EXPLICIT_BIBLE_REFERENCE_RE.sub("", MARKDOWN_HEADING_RE.sub("", prose))
+    prose_words = len(WORD_RE.findall(spoken_prose))
+    if not prose_words:
+        add(issues, "BŁĄD", "SER001", "brak tekstu kazania poza czytaniem")
+    reading_words = sum(len(WORD_RE.findall(verse)) for _, _, verse in verses)
+    return prose, prose_words + reading_words
+
+
+def validate_fragment(
+    root: Path,
+    fragment: Path,
+    phase: str,
+    commentary: Path | None,
+    commentary_alias: str | None,
+) -> tuple[list[Issue], int | None]:
+    issues: list[Issue] = []
+    passage, verses, ordinals = canonical_passage(root, fragment, issues)
+    if passage is None:
+        return issues, None
+    check_bible(fragment, passage, verses, issues)
+    check_commentary(fragment, passage, ordinals, issues, commentary, commentary_alias)
+    if phase == "sources":
+        return issues, None
+
+    bible = EXTRACTOR.load_bible(root / "Bible.json")
+    outline = read_document(fragment / "szkielet.md", issues)
+    check_tagged_quotes("szkielet.md", outline, bible, issues)
+    if phase == "outline":
+        return issues, None
+
+    sermon = read_document(fragment / "Kazanie.md", issues)
+    if not sermon:
+        return issues, None
+    prose, word_count = check_reading(sermon, passage, verses, issues)
+    check_tagged_quotes("Kazanie.md", prose, bible, issues)
+    return issues, word_count
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fragment", type=Path, help="Np. 'kazania/Jo/Jo 3,1-10'.")
+    parser.add_argument("--phase", choices=("sources", "outline", "final"), default="final")
+    parser.add_argument("--commentary", type=Path, help="Eksport do porównania wyciągu.")
+    parser.add_argument("--commentary-alias", help="Dodatkowa nazwa księgi w eksporcie.")
+    parser.add_argument("--root", type=Path, default=PROJECT_ROOT, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.commentary_alias and args.commentary is None:
+        parser.error("--commentary-alias wymaga opcji --commentary.")
+
+    root = args.root.resolve()
+    fragment = (root / args.fragment).resolve()
+    if not fragment.is_dir() or fragment.parent.parent != root / "kazania":
+        print(
+            f"Błąd użycia: oczekiwano istniejącego katalogu kazania, otrzymano {fragment}",
+            file=sys.stderr,
+        )
+        return 2
+    try:
+        issues, word_count = validate_fragment(
+            root, fragment, args.phase, args.commentary, args.commentary_alias
+        )
+    except (OSError, RuntimeError, UnicodeError) as exc:
+        print(f"Błąd wykonania kontroli: {exc}", file=sys.stderr)
+        return 2
+
+    for issue in issues:
+        print(f"[{issue.level} {issue.code}] {issue.message}")
+    errors = sum(issue.level == "BŁĄD" for issue in issues)
+    if word_count is not None and not errors:
+        minutes = f"{word_count / WORDS_PER_MINUTE:.1f}".replace(".", ",")
+        print(f"Orientacyjna długość z czytaniem: {word_count} słów, około {minutes} min.")
+    print(f"Kontrola mechaniczna ({args.phase}): {errors} błędów.")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -12,6 +12,8 @@ Projekt służy do tworzenia zwartych, polskojęzycznych opracowań fragmentów 
 
 Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków. `5w5.pdf` przedstawia tę samą treść w formie jednostronicowego konspektu A4 do prezentacji trwającej 3–5 minut.
 
+Projekt obsługuje też [przygotowanie kazań ekspozycyjnych KEKS](#kazania-ekspozycyjne-keks) z użyciem tych samych źródeł biblijnych.
+
 ## Źródła prawdy
 
 - [`Bible.json`](Bible.json) — dokładne brzmienie Biblii w przekładzie dosłownym EIB.
@@ -21,7 +23,7 @@ Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków. `5w5.pdf` przedsta
 
 Jeżeli komentarz nie daje podstaw do rzetelnego opracowania wskazanego fragmentu, wskaż brakujący materiał.
 
-## Struktura fragmentu
+## Struktura fragmentu 5w5
 
 Każdy fragment ma katalog wewnątrz katalogu księgi:
 
@@ -41,7 +43,7 @@ Każdy fragment ma katalog wewnątrz katalogu księgi:
 
 Nazwy katalogów używają przecinka i zwykłego łącznika (`2Tm 2,20-26`). Odnośniki wewnątrz `5w5.md` używają dwukropka i półpauzy (`2Tm 2:20–26`).
 
-## Workflow
+## Workflow 5w5
 
 Całość ma trzy fazy i bramkę po każdej z nich.
 
@@ -101,6 +103,31 @@ Walidator rozróżnia:
 Bramka przechodzi po kodzie 0, świadomym rozstrzygnięciu każdego ostrzeżenia oraz — dla szkieletu i tekstu finalnego — werdykcie semantycznym `PRZESZEDŁ`. Po poprawkach wymagana jest ponowna kontrola mechaniczna i semantyczna.
 
 Automat sprawdza m.in. nazwy i zakres, dokładność `Bible.md`, metrykę wyciągu, strukturę `5w5.md`, odnośniki, cytaty i objętość. Faza `final` sprawdza też obecność `5w5.pdf` i jego nagłówek. Znakowe porównanie wyciągu z eksportem wymaga opcji `--commentary`. Wierność źródłom, interpretację i zgodność PDF z Markdown sprawdza się podczas odrębnej recenzji.
+
+## Kazania ekspozycyjne KEKS
+
+```text
+Użyj $write-sermon i przygotuj kazanie ekspozycyjne do Jo 3:1–10.
+```
+
+[Skill autora](.agents/skills/write-sermon/SKILL.md) prowadzi od tekstu EIB i lokalnego wyciągu z Logos przez `szkielet.md`, recenzję planu i redakcję `Kazanie.md` do końcowego przeglądu. Możesz zamówić sam szkielet. [Standard KEKS](tools/keks_zasady.md) opisuje zasady pracy nad kontekstem, strukturą, przesłaniem i reakcją pierwszych odbiorców, teologią biblijną oraz zastosowaniem.
+
+Pliki kazania do powyższej perykopy trafiają do `kazania/Jo/Jo 3,1-10/`. Przy pracy ze źródłami bezpośrednio z terminala użyj wspólnego ekstraktora.
+
+```bash
+python3 .agents/skills/extract-5w5-sources/scripts/extract_sources.py \
+  "Jo 3,1-10" --output-root kazania --dry-run
+```
+
+Po sprawdzeniu zakresu uruchom polecenie bez `--dry-run` i dodaj `Commentary.md` z metryką Logos. Gotowy katalog sprawdzisz przez
+
+```bash
+python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase sources
+python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase outline
+python3 tools/qa_sermon.py "kazania/Jo/Jo 3,1-10" --phase final
+```
+
+Faza finalna porównuje także pełne czytanie i oznaczone cytaty z `Bible.json` oraz podaje orientacyjny czas z czytaniem. Sens i wierność ekspozycji ocenia recenzja planu i prozy.
 
 ## Testy
 
