@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Logo 5w5" width="160">
+  <img src="assets/logo.svg" alt="Logo KEKS" width="160">
 </p>
 
-# 5w5
+# KEKS
 
-**Pięć najważniejszych punktów o fragmencie Biblii — do przeczytania w pięć minut.**
+**Kazania ekspozycyjne i pięciominutowe opracowania fragmentów Biblii (5w5) po polsku.**
 
 ## Cel
 
-Projekt służy do tworzenia zwartych, polskojęzycznych opracowań fragmentów Biblii na wysokim poziomie egzegetycznym i teologicznym. Każdy tekst pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz uzasadnione zastosowanie współczesne.
+KEKS pomaga przygotować [kazanie ekspozycyjne](#kazania-ekspozycyjne-keks) i [krótkie studium biblijne 5w5](#workflow-5w5). Obie formy korzystają z tekstu EIB i komentarzy z biblioteki Logos.
+
+Kazanie prowadzi słuchacza tokiem perykopy od czytania przez wykład do odpowiedzi. Opracowanie 5w5 pokazuje kontekst, ruch myśli, główne przesłanie i oczekiwaną reakcję pierwszych odbiorców, miejsce fragmentu w teologii biblijnej oraz współczesne zastosowanie.
 
 Finalny `5w5.md` ma zwykle 650–850 słów bez nagłówków. `5w5.pdf` przedstawia tę samą treść w formie jednostronicowego konspektu A4 do prezentacji trwającej 3–5 minut.
-
-Projekt obsługuje też [przygotowanie kazań ekspozycyjnych KEKS](#kazania-ekspozycyjne-keks) z użyciem tych samych źródeł biblijnych.
 
 ## Źródła prawdy
 

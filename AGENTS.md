@@ -2,7 +2,7 @@
 
 ## Cel projektu
 
-Twórz po polsku opracowania fragmentów Biblii i kazania ekspozycyjne o wysokiej jakości egzegetycznej i teologicznej. Dobierz tryb do zlecenia.
+W projekcie KEKS twórz po polsku opracowania fragmentów Biblii i kazania ekspozycyjne o wysokiej jakości egzegetycznej i teologicznej. Dobierz tryb do zlecenia.
 
 - **Pięciominutówka 5w5.** Zwięzłe opracowanie objaśnia fragment i prowadzi do odpowiedzi. Ma formę studium do przeczytania w około pięć minut. Użyj [`$write-5w5`](.agents/skills/write-5w5/SKILL.md).
 - **Kazanie ekspozycyjne KEKS.** Tekst do wygłoszenia prowadzi słuchacza tokiem perykopy od czytania przez wykład do odpowiedzi. Do szkieletu, pełnego kazania lub jego recenzji użyj [`$write-sermon`](.agents/skills/write-sermon/SKILL.md).

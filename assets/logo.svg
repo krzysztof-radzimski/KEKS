@@ -1,23 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
-  <title id="title">Logo projektu 5w5</title>
-  <desc id="description">Cyfra pięć na tarczy czasu nad otwartą, kolorową Biblią.</desc>
+  <title id="title">Logo KEKS</title>
+  <desc id="description">Otwarta Biblia, dymek wypowiedzi i napis KEKS na ciemnym tle.</desc>
+  <defs>
+    <linearGradient id="background" x1="36" y1="24" x2="478" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173C41"/>
+      <stop offset="1" stop-color="#10202C"/>
+    </linearGradient>
+  </defs>
 
-  <rect x="16" y="16" width="480" height="480" rx="104" fill="#111936"/>
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="url(#background)"/>
+  <rect x="17" y="17" width="478" height="478" rx="103" fill="none" stroke="#E7FFF8" stroke-opacity=".16" stroke-width="2"/>
 
-  <rect x="234" y="58" width="44" height="40" rx="12" fill="#FFB547"/>
-  <rect x="224" y="52" width="64" height="16" rx="8" fill="#FFF8E9"/>
-  <circle cx="256" cy="202" r="116" fill="#FFB547"/>
-  <circle cx="256" cy="202" r="88" fill="#FFF8E9"/>
+  <path d="M81 241c62-22 119-16 175 15 56-31 113-37 175-15v126c-61-18-119-10-175 24-56-34-114-42-175-24Z" fill="#47BCA5"/>
+  <path d="M101 223c53-13 104-4 148 24v116c-44-27-95-35-148-22Z" fill="#FFF6E7"/>
+  <path d="M263 247c44-28 95-37 148-24v118c-53-13-104-5-148 22Z" fill="#E5F3E8"/>
+  <path d="M256 259v115" fill="none" stroke="#173C41" stroke-width="5" stroke-linecap="round"/>
 
-  <path d="M211 112H306V147H244L240 173C248 169 257 167 267 167C298 167 318 189 318 222C318 262 289 285 250 285C225 285 203 277 187 261L208 234C220 245 234 251 248 251C269 251 283 240 283 223C283 207 272 198 254 198C242 198 232 202 222 211L194 201L211 112Z" fill="#111936"/>
+  <g fill="none" stroke="#537A77" stroke-width="6" stroke-linecap="round">
+    <path d="M124 252c33-5 67 0 101 17m-101 10c33-5 67 0 101 17m-101 10c33-5 67 0 101 17"/>
+    <path d="M287 269c34-17 68-22 101-17m-101 44c34-17 68-22 101-17m-101 44c34-17 68-22 101-17"/>
+  </g>
 
-  <path d="M67 274C122 247 184 250 244 282V411C191 381 128 376 67 397V274Z" fill="#20C4C7"/>
-  <path d="M445 274C390 247 328 250 268 282V411C321 381 384 376 445 397V274Z" fill="#6D5CE8"/>
+  <path d="M211 83h96a41 41 0 0 1 41 41v7a41 41 0 0 1-41 41h-48l-33 27v-27h-15a41 41 0 0 1-41-41v-7a41 41 0 0 1 41-41Z" fill="#F6C16F"/>
+  <path d="M208 118h103m-103 21h69" fill="none" stroke="#21383E" stroke-width="8" stroke-linecap="round"/>
 
-  <path d="M89 294C136 276 186 280 225 299V377C184 361 137 358 89 371V294Z" fill="#73E1D8"/>
-  <path d="M423 294C376 276 326 280 287 299V377C328 361 375 358 423 371V294Z" fill="#A99BFF"/>
-
-  <path d="M244 282C248 278 252 276 256 276C260 276 264 278 268 282V411C264 407 260 405 256 405C252 405 248 407 244 411V282Z" fill="#FFFFFF"/>
-  <path d="M67 397C130 376 192 381 244 411" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
-  <path d="M268 411C320 381 382 376 445 397" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <g fill="none" stroke="#FFF6E7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 411v36m29-36-29 21m11-8 19 23"/>
+    <path d="M243 411h-29v36h29m-29-18h24"/>
+    <path d="M268 411v36m29-36-29 21m11-8 19 23"/>
+    <path d="M352 411h-19a9 9 0 0 0 0 18h10a9 9 0 0 1 0 18h-19"/>
+  </g>
 </svg>
