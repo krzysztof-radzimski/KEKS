@@ -103,6 +103,10 @@ Nie dodawaj szóstej części, osobnego wstępu ani zakończenia.
 
 Przygotuj jednostronicowy konspekt A4 do prezentacji trwającej 3–5 minut. Użyj [szablonu Typst](tools/5w5.typ). Tabela ma dwie kolumny i sześć wierszy tematycznych. Główne przesłanie i oczekiwana reakcja pierwszych odbiorców mają osobne wiersze. Zasady skracania i kontroli opisują [standard 5w5](tools/styl_5w5.md) oraz [skill autora](.agents/skills/write-5w5/SKILL.md).
 
+### Postać DOCX
+
+Limit jednej strony dotyczy tylko `5w5.pdf`. Konspekt 5w5 zamówiony jako DOCX nie musi mieścić się na jednej stronie. Nie skracaj zatwierdzonej treści i nie zmniejszaj pisma, odstępów ani marginesów tylko po to, żeby go zmieścić.
+
 ### Granica automatyzacji 5w5
 
 `tools/qa_5w5.py` sprawdza format, nazwy, dokładność `Bible.md`, obecność metryki wyciągu, pięć części Markdown, odnośniki i objętość oraz obecność pliku z nagłówkiem PDF. Opcja `--commentary` sprawdza również dosłowność wyciągu wobec wskazanego eksportu Markdown. Poprawność teologiczną, wierność wyciągu wobec Logos i wygląd PDF ocenia się odrębnie.
