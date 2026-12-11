@@ -17,7 +17,7 @@ To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde gra
 
 Przed rozwinięciem akapitów przygotuj w szkielecie `5w5.md`:
 
-- potrzebny kontekst przed fragmentem i po nim;
+- zwięzły kontekst całej księgi (autor, czas powstania, pierwsi adresaci, ton) oraz potrzebny kontekst przed fragmentem i po nim;
 - podział na części z zakresami wersetów oraz funkcją każdej części;
 - jednozdaniowe GMF i ORPS;
 - 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami;
@@ -28,7 +28,7 @@ Przed rozwinięciem akapitów przygotuj w szkielecie `5w5.md`:
 
 Obserwację tekstową można zakotwiczyć w konkretnym wersecie. Wniosek o znaczeniu, kontekście albo stopniu pewności musi mieć również kotwicę w stabilnej sekcji lokalnego `Commentary.md`, która rzeczywiście uzasadnia całe twierdzenie. Każdy kandydacki tekst kanoniczny przeczytaj wraz z kontekstem w `Bible.json`; nie dobieraj go wyłącznie z pamięci. Podobne słowo lub luźne skojarzenie nie jest kotwicą. Oznaczenia robocze usuń podczas redakcji finalnej.
 
-Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `TOK` i `SYTUACJA`; w Strukturze podaj zakres, jednozdaniowy sens i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
+Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `KSIĘGA`, `TOK` i `SYTUACJA`; w Strukturze podaj zakres, jednozdaniowy sens i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
 
 Orientacyjna waga tekstu to: Kontekst 15%, Struktura 10%, GMF + ORPS 10%, Teologia biblijna 35% i Zastosowanie 30%. To narzędzie planowania, nie kwoty do sztucznego wypełnienia; proporcje zmień, gdy charakter fragmentu tego wymaga.
 
@@ -36,7 +36,9 @@ Orientacyjna waga tekstu to: Kontekst 15%, Struktura 10%, GMF + ORPS 10%, Teolog
 
 ### Kontekst
 
-Podaj tylko dane potrzebne do zrozumienia fragmentu: miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst i do czego on prowadzi. Tło bez wpływu na odczytanie fragmentu pomiń.
+Zacznij od bardzo zwięzłego, prosto ujętego kontekstu całej księgi. Odpowiedz w kilku krótkich zdaniach, kto ją napisał, kiedy powstała, do kogo była skierowana (pierwszy adresat i szerszy krąg odbiorców) i jaki ma ton. Oprzyj te dane na wstępach komentarzy zapisanych w `Commentary.md`. Gdy komentarze się różnią, np. w datowaniu, pokaż rozrzut jednym prostym zdaniem zamiast wybierać jedną datę.
+
+Potem podaj tylko dane potrzebne do zrozumienia fragmentu: miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst i do czego on prowadzi. Tło bez wpływu na odczytanie fragmentu pomiń.
 
 ### Struktura
 

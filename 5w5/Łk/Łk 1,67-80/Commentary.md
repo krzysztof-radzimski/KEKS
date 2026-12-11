@@ -1,13 +1,57 @@
 # Wyciąg z komentarza — Łk 1,67–80
 
-> Źródło — John Nolland, *Luke 1:1–9:20*, Word Biblical Commentary, t. 35A (Dallas: Word, Incorporated, 1989), sekcja „The Infancy Prologue (1:5–2:52) › Zechariah’s Prophecy (1:67–80)”, części „Form/Structure/Setting”, „Comment” i „Explanation”, zasób Logos `wbc35a` (https://ref.ly/Lk1.67-80;wbc35a), eksport Print/Export z 11 grudnia 2026 r. bez znaczników stron; pominięto bibliografię, przekład autora, uwagi tekstowe, akapity o podobieństwach do Magnificat i o propozycjach struktury chiastycznej oraz stopkę eksportu.
-> Źródło — Arthur A. Just Jr., *Luke 1:1–9:50*, Concordia Commentary (St. Louis, MO: Concordia Pub. House, 1996), sekcja „Luke 1:5–2:52: The Infancy Narrative › Luke 1:67–80: The Benedictus”, części „Textual Notes” i „Commentary”, zasób Logos `cphcluke` (https://ref.ly/Lk1.67-80;cphcluke), eksport Print/Export z 11 grudnia 2026 r. bez znaczników stron; pominięto przekład autora, uwagi do λαῷ (w. 68), μνησθῆναι (w. 72) i w. 75, schemat chiazmu, akapity o obrzezaniu i o krwawych przymierzach Starego Testamentu oraz stopkę eksportu.
-> Źródło — David L. Tiede, *Luke*, Augsburg Commentary on the New Testament (Minneapolis, MN: Augsburg Publishing House, 1988), sekcja „The Visitation of the Lord God of Israel (1:5–2:52) › Births, Circumcisions and Presentations (1:57–2:52) › The Circumcision and Presentation of John (1:59–80)”, zasób Logos `augcomnt63lu` (https://ref.ly/Lk1.59-80;augcomnt63lu), eksport Print/Export z 11 grudnia 2026 r. bez znaczników stron; pominięto komentarz do ww. 59–64 oraz stopkę eksportu.
+> Źródło — John Nolland, *Luke 1:1–9:20*, Word Biblical Commentary, t. 35A (Dallas: Word, Incorporated, 1989), sekcja „Introduction”, części „Why Did Luke Write His Gospel?”, „Who Was Luke?” i „When Did Luke Write His Gospel?”, oraz sekcja „The Infancy Prologue (1:5–2:52) › Zechariah’s Prophecy (1:67–80)”, części „Form/Structure/Setting”, „Comment” i „Explanation”, zasób Logos `wbc35a` (https://ref.ly/Lk1.67-80;wbc35a), eksporty Print/Export z 11 grudnia 2026 r. bez znaczników stron; we wstępie pominięto jego wcześniejsze części i część „Luke and Acts”, akapity o rozprawie autora i o innych badaczach, część świadectw tradycji i dyskusji o autorstwie, tok argumentacji o dacie oraz uwagi o miejscu powstania; w komentarzu pominięto bibliografię, przekład autora, uwagi tekstowe, akapity o podobieństwach do Magnificat i o propozycjach struktury chiastycznej oraz stopkę eksportu.
+> Źródło — Arthur A. Just Jr., *Luke 1:1–9:50*, Concordia Commentary (St. Louis, MO: Concordia Pub. House, 1996), sekcja „Introduction › The Lukan Message in Light of Past and Present Historical Contexts”, akapity wprowadzające i część „The Two Audiences of the Gospel”, oraz sekcja „Luke 1:5–2:52: The Infancy Narrative › Luke 1:67–80: The Benedictus”, części „Textual Notes” i „Commentary”, zasób Logos `cphcluke` (https://ref.ly/Lk1.67-80;cphcluke), eksporty Print/Export z 11 grudnia 2026 r. bez znaczników stron; we wstępie pominięto akapity o natchnieniu, o kulcie, o rysunku 1 i o pierwszym audytorium, części „Baptism as a Rite of Passage”, „Catechumens” i „House Churches”, tabelę okresów ewangelizacji oraz dalsze części wstępu; w komentarzu pominięto przekład autora, uwagi do λαῷ (w. 68), μνησθῆναι (w. 72) i w. 75, schemat chiazmu, akapity o obrzezaniu i o krwawych przymierzach Starego Testamentu oraz stopkę eksportu.
+> Źródło — David L. Tiede, *Luke*, Augsburg Commentary on the New Testament (Minneapolis, MN: Augsburg Publishing House, 1988), sekcja „Introduction”, części „1. The Problems of “Introductions””, „2. Luke as Historian and Theologian” i „3. An Introduction to This Commentary”, oraz sekcja „The Visitation of the Lord God of Israel (1:5–2:52) › Births, Circumcisions and Presentations (1:57–2:52) › The Circumcision and Presentation of John (1:59–80)”, zasób Logos `augcomnt63lu` (https://ref.ly/Lk1.59-80;augcomnt63lu), eksporty Print/Export z 11 grudnia 2026 r. bez znaczników stron; we wstępie pominięto większość uwag o metodzie wstępów, o tożsamości autora i o historii badań oraz zapowiedź trzech aspektów komentarza z jego pierwszymi dwoma punktami; w komentarzu pominięto komentarz do ww. 59–64 oraz stopkę eksportu.
 > Źródło — Joseph A. Fitzmyer, *The Gospel according to Luke I–IX: Introduction, Translation, and Notes*, The Anchor Yale Bible, t. 28 (Doubleday, 1970; Passage Guide podaje „1970 [2008]”), sekcja „I. The Infancy Narrative › B. The Birth and the Infancy of John and Jesus › 6. The Circumcision and Manifestation of John (1:59–80)”, części „Comment” i „Notes”, zasób Logos `anchor63alk` (https://ref.ly/Lk1.67-80;anchor63alk), eksport Print/Export z 11 grudnia 2026 r. bez znaczników stron; pominięto przekład autora, części komentarza o obrzezaniu i nadaniu imienia, o jedności i pochodzeniu kantyku, uwagi do ww. 59–66, część uwag do ww. 69–80 (m.in. o hipotezie esseńskiej), bibliografię i stopkę eksportu.
 > Źródło — Darrell L. Bock, *Luke*, The NIV Application Commentary (Grand Rapids, MI: Zondervan Publishing House, 1996), sekcja „Commentary on Luke › Luke 1:57–80” z częściami Original Meaning, Bridging Contexts i Contemporary Significance (eksport nie zawiera tych nagłówków), zasób Logos `nivac63lu` (https://ref.ly/Lk1.57-80;nivac63lu), eksport Print/Export z 11 grudnia 2026 r. bez znaczników stron; pominięto tekst NIV, części o nadaniu imienia i o lekcji Zachariasza, przykłady z życia współczesnego oraz stopkę eksportu.
 > Pominięcia oznaczono `[…]`.
 
 ## John Nolland, *Luke 1:1–9:20* (Word Biblical Commentary)
+
+### Introduction
+
+[…]
+
+#### WHY DID LUKE WRITE HIS GOSPEL?
+
+The usual and indeed the long-standing traditional assumption is that Luke was a Gentile Christian who wrote his Gospel for the Gentile church of the late first century; that it was a pastoral document concerned with issues within the church; and that the time of Christian outreach to the Jews was long past, even if some Jewish Christians continued to play an important role in the ongoing life of the church. If, however, there is an identifiable customary assumption, there is not a clear consensus. Perhaps already the studied secularity of the preface (1:1–4) should make us wonder whether this is quite such an inner-church document.
+
+[…]
+
+Indeed, I thought then, and think now, that the ideal first-century reader for much of the Gospel of Luke (and of Acts) is a God-fearer; one whose birth is not Jewish and whose background culture is Hellenistic, but who had been attracted to Judaism, drawn to the God of Israel and the worship of the synagogue; one who had taken on from his Jewish mentors many of the ethical and religious values of the faith on whose threshold he stood; but one who had not yet taken the final step of circumcision and full incorporation into the national and cultural life of the Jews.
+
+Such a God-fearer would have experienced the ambiguity of his situation in Judaism: welcomed, but at the crucial divide still considered to be an outsider to the promises of God. Luke’s God-fearer will have been no stranger to the Christian gospel; perhaps he has been reached in an evangelistic itineration like those attributed to Paul in Acts. Luke’s God-fearer is also, however, no stranger to Christianity’s detractors (whose form he will also recognize in the Acts material). He has not fully found his way into Judaism, and now he stands at the crossroads. On the one hand Christianity is being offered to him as the completion and fulfillment of the Judaism to which he has been drawn, a version of Judaism which can embrace him in his Gentile identity, while itself holding dear all from Judaism that he has come to hold dear. On the other hand there are his Jewish friends who consider Christianity to be a dangerous perversion of their Jewish heritage, and who urge our God-fearer to make the break and to abandon his Gentile identity once and for all and to come all the way into Judaism, to become a Jew.
+
+[…]
+
+The preface suggests that the Gospel is for a certain Theophilus, who is greeted under the honorific title κράτιστε (“most excellent”). That he is actually addressed in the preface, and that no wider readership is identified there, are both unusual features for ancient dedications and may suggest that we should take rather seriously the apparent claim to focused attention on Theophilus’ needs. We know nothing further of such a Theophilus, and we cannot rule out the possibility that the real recipient is here being addressed under a pseudonym. If this were to be the case, then the etymology of the name, “friend of God,” would suit very well a God-fearer audience.
+
+It is not unlikely that Luke’s agenda is wider than the God-fearer focus which I propose; or, at least, that Luke thinks in terms of giving his addressee a Gospel that not only concerns itself with the issues that pertain to his entry into the faith but will also be of comprehensive service for a Theophilus who moves on and comes to have the needs of Luke’s own immediate contemporaries in the church. Or, indeed, it is not unlikely that Luke, in going to all the trouble to produce such a Gospel, would want his work to be serviceable for a range of people alongside its more precise focus on his target audience. Either way, the suggestion here proposed should not be taken in a limiting way but should only be considered to the degree that it provides focus for important strands within Luke’s project.
+
+[…]
+
+#### WHO WAS LUKE?
+
+The actual text of the Third Gospel offers no indication of authorship. This does not, however, mean that it was an anonymous work. The presence of a dedicatory preface (Luke 1:1–4) suggests that the one addressed would be aware of who it was that he was being addressed by. A review of the ancient practice of dedication supports this impression, since wherever one is in a position to check, ancient works with dedications were not in fact anonymous.
+
+The earliest surviving attributions of the Third Gospel cluster in the late second and early third centuries. The title εὐαγγέλιον κατὰ Λουκᾶν (“Gospel according to Luke”) is found at the end of the text of the oldest extant copy of the Gospel, P75, which is to be dated to the period A.D. 175–225. What is probably the second most ancient witness to Lukan authorship is to be found in the Muratorian Canon, which is normally dated to around 170–180 (but has been occasionally dated to the fourth century). It must be reconstructed from a rather corrupt eighth-century text, but there is no doubt about its attributing the Third Gospel to Luke, and also identifying him as a physician, as one who had not himself seen the Lord, and as a companion of Paul. Also from the end of the second century is the testimony of Irenaeus (Adversus haereses 3.1.1). He speaks of Luke, the companion of Paul, setting forth in a book the gospel as preached by Paul. This is developed in 3.14.1 where it becomes clear that the “we” passages in Acts are the basis for Irenaeus’ claim for an intimate association between Paul and Luke. Irenaeus has an apologetic interest in a link that serves to provide an apostolic origin for the Gospel of Luke. Any careful comparison of Luke’s theology with Paul’s makes it impossible to accept Irenaeus’ claim for the link between Paul’s gospel and the Lukan text.
+
+[…]
+
+How do we evaluate this traditional ascription? The role attributed to Luke in the NT is quite modest. In Philem 24 he occurs in a list of Paul’s fellow workers. In Col 4:14 Luke the beloved physician sends greetings (and is normally thought to be of non-Jewish origin on the basis of v 11, though this can be read in other ways). In 2 Tim 4:11 he is said to be Paul’s sole companion. That is all, unless we identify this Luke with the Lucius (Λούκιος) who is said to be kinsman of Paul in Rom 16:21. The tradition has certainly exploited these texts to maximize the link with Paul; but this is clearly in the context of the sub-apostolic standing of Luke, which itself constituted a problem for the recognition of this text as Scripture and canon.
+
+[…]
+
+The case for Lukan authorship is not clear-cut. There are, however, no decisive arguments against it. In such a situation it would seem best to assume that the early tradition is based on a continuity of memory that goes back to the first readers’ undoubted knowledge of who it was who had produced this Gospel for their use.
+
+#### WHEN DID LUKE WRITE HIS GOSPEL?
+
+[…]
+
+Taken together, the considerations that we have reviewed encourage a date for the Gospel between the late sixties and the late seventies of the first century, although it is not possible to be rigid even about the limits of this range.
+
+[…]
 
 ### Zechariah’s Prophecy (1:67–80)
 
@@ -117,6 +161,36 @@ After the canticle, the section is concluded with a growth statement about John 
 
 ## Arthur A. Just Jr., *Luke 1:1–9:50* (Concordia Commentary)
 
+### Introduction
+
+#### The Lukan Message in Light of Past and Present Historical Contexts
+
+[…]
+
+A tentative answer has already been given in the opening paragraphs and will now be expanded upon. Luke is writing a gospel primarily for Jewish Christians to use in evangelizing and catechizing God-fearers and pagan Gentiles. The concept of revelatory instruction as catechesis for pilgrims serves as a helpful formulation for considering the unity of God’s work in Jesus’ ministry, in Luke’s church, in the early catechetical communities, and in the church’s ministry today. The gospel was used in catechesis, which we may define broadly as the instruction of those who have come to faith and who look forward to Baptism or who have been baptized already. Catechesis is centered in Jesus Christ of Nazareth, who was promised in the OT and became incarnate to accomplish the Father’s plan of salvation. Jesus continues to be present—spiritually and in his flesh—in preaching and in the sacraments, where he offers the gifts of the forgiveness of sins, life, and salvation.
+
+Luke’s gospel is a book of the church, written for the church, to be used by the church in its proclamation of the Gospel to the unbaptized and the baptized. The community that receives Luke’s gospel is a catechetical and eucharistic body that already in the first century had a method for making Christians. That method originated in Christ’s own ministry, then was continued by the Jewish followers of the Christ. Thus, the context in which Scripture is received is liturgical, that is, a church that worships Christ, who is present in the reading and preaching of the Word and the receiving of the Sacraments.
+
+[…]
+
+Since Scripture’s home is the worshiping community, it is likely that Luke’s gospel was first received by a worshiping community. It is addressed to an individual named Theophilus, who almost certainly was a member of such a community (see the commentary on 1:3). The original first-century audience was composed of two primary groups: (1) those who participated in the events of Jesus’ life (the ministry of Jesus in A.D. 30) and (2) those who first received the gospel (Luke’s church in A.D. 55–60). (See figure 1.) Many who participated in Jesus’ life (first audience) also were part of the second audience. Two later contexts (Hippolytus in A.D. 215 and today’s church) are also diagramed to illustrate the ongoing interpretation of the gospel in view of its theological significance and application for the community of believers—baptized and unbaptized catechumens—in every time and place.
+
+[…]
+
+#### The Two Audiences of the Gospel
+
+[…]
+
+The second audience is the community of believers who received Luke’s gospel. It is composed of catechumens: both those preparing for Baptism and those already baptized, who continue to be catechized and who commune with Christ in the Eucharist. These are liturgical Christians who are living in a eucharistic community. They receive and use Luke’s gospel in the context of liturgy as part of the Liturgy of the Word, along with readings from the OT and other NT documents. The difference between the first and second audiences is that Luke’s eucharistic community of catechumens knows the end of the story—they know that Christ has gone to the cross, risen, ascended, and that after Pentecost he is continually present in the church through his Spirit. Jesus’ presence in both his human and divine natures is just as real in his church now as it was in his earthly ministry. It is a real presence in body as well as in spirit. It comes through the proclamation of the Word and the administration of the Lord’s Supper.
+
+[…]
+
+In figure 1, this second audience is represented by the second diagram, entitled “Luke’s Church,” where the presbyter/pastor would be someone like Luke who reads the gospel in the Liturgy of the Word and interprets it for the whole church. A catechumen may have been someone like Theophilus, perhaps a Gentile who had been a pagan or a God-fearer, but who now has entered into a house church of Jewish Christians who are fully engaged in the evangelization of Gentiles. According to Luke’s prologue, Theophilus has been catechized already (Lk 1:4). This author’s view is that Matthew’s gospel served as the primary gospel for the second period of evangelization and catechization, from A.D. 30 to 46, which addressed the Jewish (Petrine) mission as recorded in Acts 1–12. This group would be composed mostly of Jews living in Palestine and some Gentile God-fearers. As an intensely Jewish gospel, Matthew catechized the Jews during this early period with authoritative and authentic teaching about Jesus from one of the Twelve who was both a Jew and a tax collector.
+
+Matthew’s highly semitic perspective assumes that the hearer is familiar with OT and Jewish customs and beliefs. Therefore, Matthew may not have satisfied the increasingly Gentile audience that became a force in the church. Theophilus may have been a literary patron, as many have suggested, who underwrote Luke’s gospel for Gentiles like himself who need to know more about the OT and Judaism in order to understand Jesus. The dominance of the temple in Luke (episodes in the temple frame both the infancy narrative and the conclusion of the gospel) and his detailed description of the structure of the Passover (Luke 22) are two examples where Luke takes care to describe Jewish things to an audience that may not be that familiar with them. Theophilus and the (Pauline) Gentile mission make up this third period of evangelization and catechization, from A.D. 46 to 58, as recorded in Acts 13–28. More Gentile catechumens flooded into the church, requiring the Apostolic Council in Jerusalem (Acts 15) in A.D. 49. The dates of this period correspond to the beginning of Paul’s first missionary journey (A.D. 46–48) and his imprisonment in Rome (A.D. 58). The mission during this period is directed toward the greater diaspora of Jews and to Gentiles in Asia and Greece, with a direct appeal to Gentile God-fearers. Luke’s gospel is written during this period, most likely toward the end (ca. A.D. 57–58), when the church’s need for a “Gentile” gospel was finally acute. Paul had been arrested and imprisoned in Caesarea (A.D. 55–57), journeyed to Rome (A.D. 57–58), and is there when Luke writes his gospel (A.D. 58–60).
+
+[…]
+
 ### Luke 1:67–80
 
 The Benedictus
@@ -216,6 +290,32 @@ Luke provides Jewish Christians with a resource to catechize God-fearers or Gent
 […]
 
 ## David L. Tiede, *Luke* (Augsburg Commentary on the New Testament)
+
+### INTRODUCTION
+
+#### 1. The Problems of “Introductions”
+
+[…]
+
+Modern notions of “authorship” and “history” have interfered significantly with the way Luke is read. The traditional questions of introduction require a kind of information which the narrative simply does not supply. “Who?” “What?” “Why?” “Where?” and “When?” are worthy questions. It is possible to pursue such questions by means of historical research, but the results are thoroughly disputed. This narrative remains an anonymous ancient document of uncertain origin. Some general statements about its probable origin may be made with greater confidence (see below), but decisive answers to these introductory questions remain elusive. Modern interpreters often find that situation quite frustrating.
+
+[…]
+
+This problem is compounded by the disputed reliability of traditional identifications of who wrote “Luke’s” narrative, as well as where, when, and why. While the narrative never identifies the author by name or personal history, traditions dated from the late second and early third century (Irenaeus, Against Heresies 3.1.13, and Tertullian, Against Marcion 4.2) linked this book and Acts with the name of Luke who accompanied Paul on portions of his travels. It is not impossible that this “beloved physician” (Col. 4:14) and Paul’s “fellow worker” (Philemon 24, see also 2 Tim. 4:11) was the author of this narrative, but even then almost nothing is known about this person. Instead of our indulging in speculation, it is crucial for us to remember that both “Luke” and “Acts” are anonymous narratives, as are all of the Gospels. They make no claim with regard to their authorship nor do they identify any of the authors. The documents themselves must bear the weight of interpretation, and the author they indirectly reveal is the only author worth discussing.
+
+[…]
+
+#### 2. Luke as Historian and Theologian
+
+[…]
+
+Subsequent studies of Luke and Acts have been compelled to come to terms with each of these three phases of the modern discussion. Fresh assessments have been made of (a) Luke’s literary skill and style, (b) Luke’s usage of the Scriptures to verify the truth of the narrative, and (c) the complexity of Luke’s picture of the varieties of Jewish groups and their relationships to the followers of Jesus. The discussion of Luke and the Jews has been particularly productive because of the wealth of recent historical, archeological, and literary research on first-century or second-temple Judaism. Whether the author himself was a circumcised Jewish Christian or a Gentile who laid claim to the Law and the Prophets may never be determined, but this narrative must be interpreted from within the struggles of the faithful in Israel. As history and theology, Luke’s narrative testifies to Jesus as the fulfillment of God’s promises to Israel.
+
+#### 3. An Introduction to This Commentary
+
+[…]
+
+Luke’s testimony is to Jesus the Messiah and Lord as God’s way of ruling the world, God’s will at work in the world. None of the promises which God made to Israel of restoration, redemption, salvation, and kingdom will fail—at least God will not fail in these promises. But what happens when the Messiah’s death and resurrection have become memories in a time when the Gentiles appear to triumph (21:24)? Is a testimony to God’s triumph in Jesus a “theology of glory” if it is written at a time when “the kings of the Gentiles lord it over them” (22:25 NIV). What has become of the kingdom of God and God’s righteous rule in history when those who are Jesus’ followers appear to be called to suffer (see Acts 9:16)? Here is where the urgency and validity of Luke’s testimony emerges, probably in the midst of the difficult situation of Luke’s Christian community in the last third of the first century (see the comments on Luke 1:1–4). This is not an abstract theodicy, wrought at the expense of others. This is a word of assurance and consolation, declaring the ultimate lordship of Jesus the Messiah in the midst of difficult times.
 
 ### The Circumcision and Presentation of John (1:59–80)
 

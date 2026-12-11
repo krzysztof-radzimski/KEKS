@@ -14,7 +14,7 @@ Ustal tryb przed pracą: **nowe opracowanie** nie ma jeszcze `5w5.md`; **korekta
 ## Faza 1: źródła
 
 1. Użyj `$extract-5w5-sources` najpierw z `--dry-run`, aby ustalić znormalizowany zakres bez zapisu.
-2. Przeczytaj fragment z bezpośrednim kontekstem w `Bible.json` oraz całe sekcje kilku komentarzy w Logos, w tym ich strukturę i podsumowanie. Komentarze wybierz według reguły 2 w `AGENTS.md`: w Passage Guide, na karcie Priority, weź od góry co najmniej trzy obejmujące fragment, jeśli biblioteka je zawiera. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research i sprawdź jego tropy w tych komentarzach. Oceń granice perykopy i wystarczalność materiału.
+2. Przeczytaj fragment z bezpośrednim kontekstem w `Bible.json` oraz całe sekcje kilku komentarzy w Logos, w tym ich strukturę i podsumowanie. Komentarze wybierz według reguły 2 w `AGENTS.md`: w Passage Guide, na karcie Priority, weź od góry co najmniej trzy obejmujące fragment, jeśli biblioteka je zawiera. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research i sprawdź jego tropy w tych komentarzach. Z tych samych komentarzy wyeksportuj części wstępu o autorze, czasie powstania, adresatach i celu księgi, bo Kontekst zaczyna się od kontekstu całej księgi (`tools/styl_5w5.md`, sekcja 3). Oceń granice perykopy i wystarczalność materiału.
 3. Dla nowego opracowania wydobądź `Bible.md`, a w `Commentary.md` zapisz wyciągi z Logos z metryką każdego źródła według `AGENTS.md`. Gdy źródła już istnieją, przeczytaj je i zweryfikuj. Przy korekcie punktowej zmień wyciąg tylko wtedy, gdy jest to potrzebne dla zamówionej korekty.
 4. Uruchom bramkę źródłową.
 
@@ -75,7 +75,7 @@ Przeczytaj skill PDF pakietu ABC Office przed przygotowaniem pliku. W katalogu r
 #import "layout.typ": study-outline
 
 #study-outline("2Tm 2:20–26", (
-  background: [Kontekst],
+  background: [Punkt o całej księdze (autor, czas, adresaci, ton), potem bliższy kontekst],
   structure: [Zakresy wersetów, przy każdym jedno zdanie o sensie części],
   main-point: [Jedno zdanie, które z elementów struktury składa sens całego fragmentu],
   expected-response: [Jednozdaniowa reakcja pierwotnych odbiorców],
@@ -84,7 +84,7 @@ Przeczytaj skill PDF pakietu ABC Office przed przygotowaniem pliku. W katalogu r
 ))
 ```
 
-W polach opisowych użyj list Typst. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Główne przesłanie wyprowadź z tych zdań: jedno dobre zdanie o sensie całego fragmentu. W Teologii biblijnej każdy punkt zaczyna pogrubiony odnośnik (np. **Rdz 22:16–17**), po nim półpauza i jedno zdanie bez cytatów. Punkty idą w kolejności ksiąg biblijnych, a kolejność sprawdzisz polem `bnumber` w `Bible.json`. Zastosowanie to same jasne pytania konfrontujące, bez zdań wprowadzających kontekst. Te same zasady obowiązują w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
+W polach opisowych użyj list Typst. Pierwszy punkt Kontekstu prosto i bardzo zwięźle opisuje całą księgę: kto ją napisał, kiedy, do kogo i jakim tonem. Dalsze punkty podają bliższy kontekst przed fragmentem i po nim. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Główne przesłanie wyprowadź z tych zdań: jedno dobre zdanie o sensie całego fragmentu. W Teologii biblijnej każdy punkt zaczyna pogrubiony odnośnik (np. **Rdz 22:16–17**), po nim półpauza i jedno zdanie bez cytatów. Punkty idą w kolejności ksiąg biblijnych, a kolejność sprawdzisz polem `bnumber` w `Bible.json`. Zastosowanie to same jasne pytania konfrontujące, bez zdań wprowadzających kontekst. Te same zasady obowiązują w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
 
 ```bash
 office="/Applications/code-architect.app/Contents/Resources/backend/plugins/abc-office/scripts/office.mjs"
