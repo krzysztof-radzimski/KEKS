@@ -77,14 +77,14 @@ Przeczytaj skill PDF pakietu ABC Office przed przygotowaniem pliku. W katalogu r
 #study-outline("2Tm 2:20–26", (
   background: [Kontekst],
   structure: [Zakresy wersetów, przy każdym jedno zdanie o sensie części],
-  main-point: [Jednozdaniowe główne przesłanie],
+  main-point: [Jedno zdanie, które z elementów struktury składa sens całego fragmentu],
   expected-response: [Jednozdaniowa reakcja pierwotnych odbiorców],
-  biblical-theology: [Powiązania kanoniczne i ich znaczenie],
-  application: [Zastosowania dla współczesnych odbiorców],
+  biblical-theology: [Punkty „odnośnik — jedno zdanie” w kolejności ksiąg],
+  application: [Jasne pytania konfrontujące bez wstępu],
 ))
 ```
 
-W polach opisowych użyj list Typst. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
+W polach opisowych użyj list Typst. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Główne przesłanie wyprowadź z tych zdań: jedno dobre zdanie o sensie całego fragmentu. W Teologii biblijnej każdy punkt zaczyna pogrubiony odnośnik (np. **Rdz 22:16–17**), po nim półpauza i jedno zdanie bez cytatów. Punkty idą w kolejności ksiąg biblijnych, a kolejność sprawdzisz polem `bnumber` w `Bible.json`. Zastosowanie to same jasne pytania konfrontujące, bez zdań wprowadzających kontekst. Te same zasady obowiązują w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
 
 ```bash
 office="/Applications/code-architect.app/Contents/Resources/backend/plugins/abc-office/scripts/office.mjs"

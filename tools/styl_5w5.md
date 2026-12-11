@@ -6,7 +6,7 @@ To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde gra
 
 1. **Najpierw źródła, potem teza.** Brzmienie tekstu EIB ustal w `Bible.json`. Egzegezę, kontekst i strukturę oprzyj na kilku zweryfikowanych komentarzach z Logos, zaczynając od serii, którym użytkownik nadał priorytet, i udokumentuj w lokalnym `Commentary.md`. Gdy komentarze się różnią, zapisz stanowiska i rację wyboru. Braku źródła nie zastępuj domysłem.
 2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
-3. **GMF wynika z całego fragmentu.** Jedno pełne zdanie odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
+3. **GMF wynika ze struktury.** Jedno dobre zdanie składa sens elementów Struktury w sens całego fragmentu i odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
 4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.
 5. **Zastosowanie zachowuje kierunek ORPS.** Prowadź jawnie od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji; uwzględnij różnice między nimi.
 6. **Teologia biblijna wyjaśnia powiązania.** Każdy odnośnik kanoniczny objaśnij. Gdy pozwalają na to tekst i komentarz, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa.
@@ -44,15 +44,19 @@ Przedstaw syntetyczny podział z zakresami wersetów. Każdy element struktury t
 
 ### GMF + ORPS
 
-GMF ma być kompletne, konkretne i na tyle charakterystyczne, by nie pasowało równie dobrze do wielu innych fragmentów. ORPS opisuje zamysł autora wobec pierwszych adresatów i nie powtarza GMF innymi słowami.
+GMF ma być kompletne, konkretne i na tyle charakterystyczne, by nie pasowało równie dobrze do wielu innych fragmentów. Zbuduj je ze zdań o sensie elementów Struktury, tak by ujęło ich wspólny sens, zamiast skleić je w listę. ORPS opisuje zamysł autora wobec pierwszych adresatów i nie powtarza GMF innymi słowami.
 
 ### Teologia biblijna
 
 Pokaż miejsce fragmentu w rozwoju przesłania Biblii. Wyjaśnij kierunek związku z innymi tekstami: wcześniejsza obietnica, rozwinięcie tematu, kontrast, wypełnienie albo skutek dzieła Chrystusa. Nie buduj argumentu sprzecznego z lokalnym komentarzem.
 
+Każde powiązanie zapisz jako osobny punkt: pogrubiony odnośnik, np. **Rdz 22:16–17**, półpauza i jedno zdanie z myślą teologii biblijnej, bez cytatów. Punkty ułóż w kolejności ksiąg biblijnych, a w obrębie księgi według rozdziałów i wersetów.
+
 ### Zastosowanie
 
 Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zastosowanie ma wynikać z GMF i zachowywać kierunek ORPS, ale nie może ignorować różnicy między pierwotną a współczesną sytuacją.
+
+W konspekcie (PDF, DOCX) zapisz zastosowanie jako jasne pytania konfrontujące. Nie poprzedzaj ich zdaniami, które nakreślają kontekst, bo słuchacz zna go już z wcześniejszych wierszy. Takie pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu sekcji 4 i kodu KAZANIE.
 
 ## 4. Styl i miara
 
@@ -65,7 +69,7 @@ Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zasto
 - Cel to 650–850 słów bez nagłówków. Przekroczenie 900 wymaga wyraźnego polecenia użytkownika.
 - W treści używaj odnośników `2Tm 2:20–26`; przecinek i zwykły łącznik pozostają wyłącznie w nazwie katalogu `2Tm 2,20-26`.
 
-W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. W lewej podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów. W strukturze przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia. W wierszach GMF i ORPS zapisz po jednym pełnym zdaniu. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
+W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. W lewej podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów. W strukturze przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia. W wierszach GMF i ORPS zapisz po jednym pełnym zdaniu. Teologię biblijną i Zastosowanie zapisz według sekcji 3: punkty „odnośnik — jedno zdanie” w kolejności ksiąg oraz same pytania konfrontujące. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
 
 ## 5. Dziesięć błędów, które blokują jakość
 
@@ -98,7 +102,7 @@ Cztery wzorce korekty:
 Recenzent nie edytuje plików. Najpierw odpowiada na pięć pytań:
 
 1. Czy podział obejmuje każdy werset, a każdy element jednym zdaniem ujmuje sens części w ruchu tekstu, bez streszczania?
-2. Czy GMF wyraża nadrzędne twierdzenie całego fragmentu, a nie listę szczegółów?
+2. Czy GMF wynika ze Struktury i jednym dobrym zdaniem wyraża sens całego fragmentu, a nie listę szczegółów?
 3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
 4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
 5. Czy powiązania kanoniczne oraz most zastosowania wynikają z GMF?
