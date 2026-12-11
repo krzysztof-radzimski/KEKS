@@ -28,7 +28,7 @@ Przed rozwinięciem akapitów przygotuj w szkielecie `5w5.md`:
 
 Obserwację tekstową można zakotwiczyć w konkretnym wersecie. Wniosek o znaczeniu, kontekście albo stopniu pewności musi mieć również kotwicę w stabilnej sekcji lokalnego `Commentary.md`, która rzeczywiście uzasadnia całe twierdzenie. Każdy kandydacki tekst kanoniczny przeczytaj wraz z kontekstem w `Bible.json`; nie dobieraj go wyłącznie z pamięci. Podobne słowo lub luźne skojarzenie nie jest kotwicą. Oznaczenia robocze usuń podczas redakcji finalnej.
 
-Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `TOK` i `SYTUACJA`; w Strukturze podaj zakres, funkcję i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
+Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `TOK` i `SYTUACJA`; w Strukturze podaj zakres, jednozdaniowy sens i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
 
 Orientacyjna waga tekstu to: Kontekst 15%, Struktura 10%, GMF + ORPS 10%, Teologia biblijna 35% i Zastosowanie 30%. To narzędzie planowania, nie kwoty do sztucznego wypełnienia; proporcje zmień, gdy charakter fragmentu tego wymaga.
 
@@ -40,7 +40,7 @@ Podaj tylko dane potrzebne do zrozumienia fragmentu: miejsce w toku księgi, syt
 
 ### Struktura
 
-Przedstaw syntetyczny podział z zakresami wersetów. Każdy punkt nazwij przez jego funkcję w całości, np. ustanawia kontrast, uzasadnia polecenie, rozwija obraz albo podaje cel. Nie twórz komentarza werset po wersecie.
+Przedstaw syntetyczny podział z zakresami wersetów. Każdy element struktury to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu, np. ustanawia kontrast, uzasadnia polecenie, rozwija obraz albo podaje cel. To zdanie nie streszcza treści wersetów. Nie dopisuj do elementu kolejnych zdań ani cytatów. Szczegóły przenieś do innych części, a spory i zastrzeżenia zostaw w szkielecie. Nie twórz komentarza werset po wersecie.
 
 ### GMF + ORPS
 
@@ -65,11 +65,11 @@ Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zasto
 - Cel to 650–850 słów bez nagłówków. Przekroczenie 900 wymaga wyraźnego polecenia użytkownika.
 - W treści używaj odnośników `2Tm 2:20–26`; przecinek i zwykły łącznik pozostają wyłącznie w nazwie katalogu `2Tm 2,20-26`.
 
-W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. W lewej podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów, w strukturze zachowaj zakresy i funkcje części, a w wierszach GMF i ORPS zapisz po jednym pełnym zdaniu. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
+W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. W lewej podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów. W strukturze przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia. W wierszach GMF i ORPS zapisz po jednym pełnym zdaniu. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
 
 ## 5. Dziesięć błędów, które blokują jakość
 
-1. **TEMATY:** struktura jest listą tematów, a nie ruchem tekstu.
+1. **TEMATY:** struktura jest listą tematów albo streszczeniem treści, a nie ruchem tekstu ujętym w jednym zdaniu o sensie każdej części.
 2. **GMF-OGÓLNE:** GMF mogłoby opisywać dowolny fragment albo pomija część badanego tekstu.
 3. **GMF-LISTA:** GMF skleja szczegóły bez nadrzędnego twierdzenia.
 4. **ORPS-APLIKACJA:** ORPS mówi już o współczesnym czytelniku.
@@ -97,7 +97,7 @@ Cztery wzorce korekty:
 
 Recenzent nie edytuje plików. Najpierw odpowiada na pięć pytań:
 
-1. Czy podział obejmuje każdy werset i opisuje funkcję części w ruchu tekstu?
+1. Czy podział obejmuje każdy werset, a każdy element jednym zdaniem ujmuje sens części w ruchu tekstu, bez streszczania?
 2. Czy GMF wyraża nadrzędne twierdzenie całego fragmentu, a nie listę szczegółów?
 3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
 4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
