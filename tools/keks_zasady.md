@@ -63,6 +63,16 @@ Objaśniaj tylko to, co pomaga słuchaczowi usłyszeć tok i konsekwencje tekstu
 
 Przeplataj objaśnienie i zastosowanie tam, gdzie pomaga to śledzić tekst. Ilustracja ma objaśniać konkretną myśl i nie pomniejszać powagi tekstu. Spory i stopnie pewności zostają w szkielecie. W prozie oznacz niepewność jednym słowem i racją z tekstu. Drugie odczytanie podaj tylko wtedy, gdy zmienia sens dla słuchacza. W razie braku innych wskazań pisz dla słuchaczy polskiego zboru baptystycznego, zgodnie z kontekstem projektu „Mt”.
 
+### Kazanie ewangelizacyjne i kazanie przy chrzcie
+
+Gdy kazanie ma charakter ewangelizacyjny albo towarzyszy chrztowi, przeczytaj wzory użytkownika w `tools/przyklady_kazan/`: „Zła i dobra nowina” (J 6:37) i „Zrodzeni z Ducha” (J 3:1–8). Bierz z nich tok i głos, a nie egzegezę:
+
+- zła nowina przed dobrą: konkretny grzech słuchacza i kaznodziei, a potem krzyż i zmartwychwstanie jako sedno;
+- opamiętanie i wiara nazwane konkretnie, wezwanie „dziś”;
+- chrzest jako publiczne wyznanie tego, co Bóg już uczynił, po opamiętaniu i wierze, i słowo skierowane wprost do chrzczonych.
+
+Kazanie prowadzi słuchacza krok po kroku do tej odpowiedzi. Objaśnienie perykopy służy temu ruchowi i nie przegląda wszystkich jej wątków.
+
 ### Rejestr
 
 Kazanie mówi o sprawach ostatecznych i ma ich ciężar. Pisz do dorosłych, którzy myślą, a nie do dzieci prowadzonych za rękę. Zwykła polszczyzna nie znaczy uproszczona. Używaj konkretnych rzeczowników, mocnych czasowników i obrazów z samego tekstu i jego świata. Mieszaj długość zdań: krótkie niech uderzają, a dłuższe prowadzą tok myśli. Tam, gdzie tekst stawia wymaganie, mów wprost do sumienia słuchacza. Siła ma pochodzić z tekstu, z jego słów, powtórzeń i napięć, a nie z przymiotników i wykrzykników. Unikaj wzorców, które zamieniają kazanie w pogadankę:

@@ -27,7 +27,7 @@ kazania/Dz/Dz 20,17-38/
 └── Dz 20,17-38 - Kazanie.docx
 ```
 
-Wzory dokumentów leżą w [`tools/5w5.docx`](tools/5w5.docx) i [`tools/kazanie.docx`](tools/kazanie.docx).
+Wzory dokumentów leżą w [`tools/5w5.docx`](tools/5w5.docx) i [`tools/kazanie.docx`](tools/kazanie.docx). Wzorem toku i głosu kazania ewangelizacyjnego i kazania przy chrzcie są kazania autora w [`tools/przyklady_kazan`](tools/przyklady_kazan).
 
 ## Jak zamówić
 
