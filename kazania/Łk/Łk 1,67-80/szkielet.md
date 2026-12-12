@@ -331,6 +331,46 @@ Tezy zostają w rejestrze jako tło.
 
 **Plan wersji 1 (druga tura).** Cztery części: „Nawiedził swój lud” (32%), „Nawiedzi nas z wysoka Wschodzące Słońce” (23%), „Z mroku i cienia śmierci” (30%) i „Na drogę pokoju” (15%). Po nich domknięcie „Czas nawiedzenia”. Razem ok. 3230 słów. Plik wersji 1 zostaje bez zmian, a jego bank cytatów jest w historii repozytorium (commit 18a913c).
 
+## 7b. Wersje 3 i 4 (czwarta tura, 12–13 grudnia 2026 r.)
+
+**Polecenie użytkownika.** Po lekturze wersji 2 użytkownik napisał: „Jest tyle naćkane tych cytatów, tyle rozpraszających, pobocznych myśli, że czytając to, już jestem zmęczony, a co dopiero słuchacz”. Poprosił o trzecią wersję, „nie taką która będzie poprawioną wersją poprzedniej, ale coś nowego i świeżego”, i dodał: „Nie duś swojej kreatywności jakimiś bramkami”. Dlatego obie wersje powstały bez recenzji R0 i bez recenzji prozy. Sprawdziłem tylko skryptem dwie rzeczy:
+
+- cytaty z perykopy zgadzają się z czytaniem EKU;
+- jedyny cytat spoza niej (Łk 15:24 w wersji 4) zgadza się z `Bible.json`.
+
+**Poprawki użytkownika w wersji 2.** Nie są tekstem do zachowania, ale wskazują kierunek:
+
+- skreślił Nain, Egipt i czas przeszły;
+- wzmocnił sprawiedliwość Boga i wieczną karę;
+- dodał zarzut „nie jestem jakimś strasznym grzesznikiem” i myśl, że Bóg czasem nas zatrzymuje;
+- napisał, że potomkiem Abrahama jest Chrystus.
+
+Obie nowe wersje przejmują te akcenty.
+
+**Wersja 3 „Wschodzące Słońce”** (`Łk 1,67-80 - Kazanie (wersja 3).docx`). Całość niesie jeden obraz: noc i świt. Wstęp zaczyna się od grudniowej ciemności i pytania rodzin. Części:
+
+- „Przyszedł nas uwolnić” (w. 68–75);
+- „Słońce dla siedzących w mroku” (w. 76–79);
+- „Z mroku do wody”;
+- „Dziś”.
+
+Cytaty pochodzą tylko z perykopy według EKU i nie mają odnośników. Wersja ma ok. 2580 słów z czytaniem, czyli ok. 18 minut przy 145 słowach na minutę.
+
+**Wersja 4 „Pieśń ojca”** (`Łk 1,67-80 - Kazanie (wersja 4).docx`). To inna koncepcja całości. Ojciec, który trzyma upragnionego syna, najpierw błogosławi Boga za inne Dziecko. Kazanie mówi do rodziców i bliskich ochrzczonych. Części:
+
+- „Najpierw Bóg” (w. 68–75);
+- „A ty, dziecko” (w. 76–79);
+- „Pierwszy krok” (w. 80 i chrzest);
+- „Twoje pierwsze słowa” (wezwanie).
+
+Kulminacją jest Bóg Ojciec, który oddaje Syna (parafraza Rz 8:32). Wezwanie opiera się na ojcu z przypowieści, który wybiega naprzeciw synowi (Łk 15:20–24). Wersja ma ok. 2210 słów z czytaniem, czyli ok. 15 minut przy 145 słowach na minutę. Użytkownik zdecydował w ask_user 13 grudnia 2026 r., żeby dodać ją jako wersję 4 obok wersji 3.
+
+**Kroki homiletyczne wersji 4.**
+
+- Zachariasz był w domu podczas odwiedzin Marii (Łk 1:39–45). W czasie milczenia słyszał więc, jak Elżbieta nazwała Marię matką swojego Pana. Stąd pieśń zaczyna się od Mesjasza. To wniosek z toku Łukasza, a nie teza komentarzy.
+- Zmiłowanie z w. 78 i wzruszenie ojca z Łk 15:20 mają po grecku ten sam rdzeń (σπλάγχνα, ἐσπλαγχνίσθη). Proza łączy tylko obrazy i nie mówi o grece.
+- Dziedziczenie „serca skłonnego do zła” to synteza kanoniczna (Ps 51:7; Rz 5:12).
+
 ## 8. Rejestr tez
 
 | Nr | Teza | Werset | Kotwica | Pewność | Część |

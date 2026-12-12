@@ -71,7 +71,7 @@ Gdy kazanie ma charakter ewangelizacyjny albo towarzyszy chrztowi, przeczytaj wz
 - opamiętanie i wiara nazwane konkretnie, wezwanie „dziś”;
 - chrzest jako publiczne wyznanie tego, co Bóg już uczynił, po opamiętaniu i wierze, i słowo skierowane wprost do chrzczonych.
 
-Kazanie prowadzi słuchacza krok po kroku do tej odpowiedzi. Objaśnienie perykopy służy temu ruchowi i nie przegląda wszystkich jej wątków.
+Kazanie prowadzi słuchacza krok po kroku do tej odpowiedzi. Objaśnienie perykopy służy temu ruchowi i nie przegląda wszystkich jej wątków. Cytuj przede wszystkim perykopę, którą słuchacze właśnie usłyszeli. Inne miejsca Pisma opowiadaj własnymi słowami. Jeden obraz niesie całość, a każdy akapit niesie jedną myśl.
 
 ### Rejestr
 
