@@ -11,6 +11,20 @@
 - Część o chrzcie zostaje syntezą z Pisma, a luka w wyciągu jest nazwana w szkielecie (§4, §10). Wyciągu nie uzupełnia się z Logos.
 - Konkretne odniesienia do gości z tradycji katolickiej zostają: chrzest w dzieciństwie jako możliwe dobre dziedzictwo, które nie zastępuje nawrócenia, oraz „ani kapłan, ani ksiądz, ani pastor, ani ja”.
 
+**Decyzje użytkownika — druga tura (12 grudnia 2026 r., wieczorem).** Użytkownik odrzucił pierwszą prozę. Jego zdaniem rozbijała tekst na kawałki i gubiła główną myśl, jakby na siłę omawiała każdy aspekt. Polecił oprzeć kazanie na dwóch głównych częściach z 5w5:
+
+- **Ww. 68–75.** W. 68–70 zapowiadają przyjście Mesjasza, a w. 71–75 mówią o Jego roli wyzwoleńczej. Nieprzyjaciółmi nie są wrogowie polityczni, tylko grzech. Odkupienie oznacza odpuszczenie grzechów, na co wskazuje druga część.
+- **Ww. 76–79.** Jan zostaje zaanonsowany jako poprzednik Mesjasza, ale modlitwa dotyczy Pana Jezusa. Tematem jest zbawienie przez odpuszczenie grzechów i wielkie zmiłowanie Boga, który objawia się tym, którzy są w mroku śmierci.
+- **Proporcje.** Objaśnienie ma być zwarte, żeby było miejsce na wybrzmienie głównej myśli, na nawiązanie do chrztu i jego kluczowego znaczenia na drodze wychodzenia z mroku cienia śmierci oraz na zastosowanie.
+
+Użytkownik sam zmienił w DOCX:
+- czytanie na przekład EKU, jednym akapitem;
+- ostatnie pytanie wstępu;
+- kontekst;
+- akapity części 1 do w. 69, w tym dodał objaśnienie nazwy „Benedictus” i cytat w. 69 według EKU.
+
+Te zmiany zostają. Cytaty z perykopy w nowej prozie idą za czytaniem EKU i nie mają odnośników, bo standard wymaga odnośnika tylko przy cytatach spoza czytania. Pozostałe cytaty pochodzą z EIB (`Bible.json`). Bramka zgłasza SER002, bo czytanie nie jest z `Bible.json`. To skutek decyzji użytkownika (por. kazanie do Dz 20).
+
 **Założenia.**
 
 - 30 minut przy 145 słowach na minutę daje około 4350 słów. Czytanie perykopy liczy 172 słowa. Proza ma około 3870 słów, co z czytaniem daje około 28 minut. Pauzy wydłużą wygłoszenie do około 30 minut.
@@ -199,48 +213,35 @@ Cel z ORPS, czyli pewność, przyjęcie odpuszczenia i ufność, staje się wezw
 
 **Planowana odpowiedź słuchaczy.** Goście nawracają się i wierzą w Pana Jezusa. Nowo ochrzczeni błogosławią Boga i służą Mu bez lęku. Zbór z wdzięcznością błogosławi Boga i wskazuje innym drogę do przebaczenia. Postawa sąsiadów z 1:66 („składali to sobie w sercu”) służy tylko przypomnieniu pytania we wstępie i domknięciu. Nie jest w prozie osobnym wezwaniem.
 
-## 7. Plan kazania
+## 7. Plan kazania (wersja 2 — po uwagach użytkownika)
 
-**Wprowadzenie (poza udziałami części, ok. 250 słów).**
+**Wprowadzenie, czytanie, kontekst.** Bez zmian względem DOCX z ręcznymi poprawkami użytkownika:
 
-- Sytuacja na sali: przed chwilą ktoś bliski wszedł do wody i z niej wyszedł. Goście patrzyli ze wzruszeniem, z niepokojem, z zakłopotaniem albo tylko z grzeczności. Wielu boi się, że coś traci.
-- Pytanie, którego nie zadaje się głośno: co się z nim stało? Pod nim drugie: czy Bóg naprawdę wchodzi w ludzkie życie?
-- Pytanie jest uczciwe i bardzo stare. Łukasz zapisał je przy innej rodzinnej uroczystości: „Kim więc będzie to dziecko?” (Łk 1:66) (T1, T2).
-- Jedno zdanie o tym, kto stoi w scenie: odpowiedź daje ojciec, stary kapłan Zachariasz, któremu Bóg na wiele miesięcy odebrał mowę i właśnie mu ją oddał.
-- Pytania budzące głód tekstu, bez odpowiedzi przed czytaniem: co mówi człowiek, który tak długo milczał; od czego zaczyna; co jego słowa mają wspólnego z wodą i z tobą.
-- Ostatnie zdanie zapowiada czytanie.
-- Bez formułki powitalnej, bez tła historycznego i bez głównej myśli.
+- czytanie z EKU;
+- we wstępie pytanie o „wodę chrztu”;
+- w kontekście „ratunek od wiecznej kary” w akapicie z główną myślą tekstu.
 
-**Czytanie.** Łk 1:67–80 z `Bible.md`, akapit na werset.
+| Część | Wersety | Treść i ruch | Udział |
+| --- | --- | --- | --- |
+| 1. „Nawiedził swój lud” | 67–75 | **67–70: zapowiedź przyjścia Mesjasza.** Akapity użytkownika: Duch otwiera usta, „Benedictus”, wdzięczność, nawiedzenie łaski i Nain, czas przeszły, moc zbawcza z domu Dawida i Łk 2:11. Do tego jedno zdanie o zapowiedzi proroków (Bóg dotrzymuje słowa). **71–75: wyzwoleńcza rola Mesjasza.** Nieprzyjacielem jest grzech, a za nim szatan i śmierć. Pokazują to w. 77 i Dz 26:18 (T48). Odkupienie to przede wszystkim odpuszczenie grzechów: Przymierze, Jr 31:34 i Łk 22:20 (T49). Celem jest służba bez lęku, w pobożności i sprawiedliwości, aż do końca dni. Pytanie o lęk prowadzi do drugiej części. | 32% |
+| 2. „Nawiedzi nas z wysoka Wschodzące Słońce” | 76–79 | Jan jest zapowiedziany jako poprzednik (Ml 3:1), ale pieśń jest o Panu, który idzie za nim, o Panu Jezusie (T50). Zbawienie przychodzi przez odpuszczenie grzechów i tu pieśń odsłania sens części pierwszej. Źródłem jest wielkie zmiłowanie Boga. Wschodzące Słońce to najpewniej Mesjasz, por. Iz 9:1 (T25). Ci, którzy pozostają w mroku i cieniu śmierci, to grzesznicy: grzech jako bunt (przykazania, „mówię to także o sobie”), wigilijny stół. Zachariasz mówi „nasze kroki” (decyzja P2: „ani kapłan, ani ksiądz, ani pastor, ani ja”). Światło przychodzi przez krzyż i zmartwychwstanie (T44) na drogę pokoju, czyli pojednania z Bogiem. Adwent w zastosowaniu. | 23% |
+| 3. „Z mroku i cienia śmierci” | 80 i synteza | Główna myśl wybrzmiewa jednym zdaniem: „Bóg nawiedził nas w Panu Jezusie, aby przez odpuszczenie grzechów wyprowadzić nas z mroku i cienia śmierci na drogę pokoju”. W. 80 prowadzi do Łk 3:3. Chrzest jest krokiem na drodze z mroku: najpierw opamiętanie i wiara, potem chrzest (Dz 2:38). Zanurzenie oznacza pogrzeb starego życia i wyjście do nowego (Rz 6:4) (T51). Do ochrzczonych i do gości: dziedzictwo nie zastąpi nawrócenia (parafraza Łk 3:8). Dodatkowo: jak wygląda wyjście z mroku (światło, rozpoznanie grzechu, wiara), droga pokoju jako pokój z Bogiem (T27, Łk 2:14) oraz chrzest a nadzieja zmartwychwstania (parafraza Rz 6:5, 8). | 30% |
+| 4. „Na drogę pokoju” | zastosowanie | Pytania z 5w5. Do gości: czy przyjąłeś odpuszczenie, w jakiej sprawie trwasz w ciemności. Do ochrzczonych i zboru: ufność w obietnice, lęk i służba w pobożności i sprawiedliwości, komu powiecie o przebaczeniu. Pytanie o wdzięczność stoi w części 1. Do ochrzczonych: dojrzewanie, jak Jan „dorastał i dojrzewał duchowo” (w. 80, EKU). | 15% |
 
-**Kontekst (poza udziałami części, ok. 470 słów).**
+**Uzasadnienie udziałów.** Udziały policzono z prozy po recenzji. Objaśnienie dwóch części pieśni zajmuje razem około 55%. Część 1 jest dłuższa, bo zawiera akapity użytkownika (Duch, „Benedictus”, nawiedzenie, Nain, moc zbawcza). Część 2 jest zwarta, zgodnie z poleceniem użytkownika. Część 3 niesie główną myśl i chrzest, a część 4 zastosowanie. Na te dwie części idzie zwolniony czas, tak jak chciał użytkownik.
 
-- Łukasz zbadał wszystko i pisze do Teofila, aby mógł się przekonać o wiarygodności wyłożonych mu słów (Łk 1:4). Pisze więc dla ludzi, którzy chcą wiedzieć, czy to, co usłyszeli, jest pewne. Wśród pierwszych czytelników byli zapewne i poznający wiarę, i ochrzczeni (T3, T4).
-- Za dni Heroda pobożni czekają na Boże wybawienie. Zachariasz i Elżbieta są starzy, sprawiedliwi i bezdzietni.
-- Anioł w świątyni zapowiada syna. Niewiara zamyka Zachariaszowi usta (Łk 1:20) (T5).
-- Dwie równoległe historie (5w5): Maria nosi już Syna, któremu Bóg da tron Dawida.
-- Obrzezanie objaśniam jednym zdaniem jako znak przymierza z Abrahamem. Spór o imię kończy tabliczka. Usta się otwierają, sąsiedzi się boją i pytają.
-- Pieśni wokół narodzin to modlitwy, które słyszą wszyscy wokół. W tym Adwencie zbór je rozważa; to informacja od użytkownika, bez odwołań do wcześniejszych kazań cyklu (T6).
-- Akapit z główną myślą tekstu (z GMF, bez etykiety). Napełniony Duchem Zachariasz ogłasza, że jego syn pójdzie przed zapowiedzianym od wieków Mesjaszem i da ludowi poznanie zbawienia w odpuszczeniu grzechów. W Mesjaszu Bóg dotrzymuje słowa danego Dawidowi i Abrahamowi. W Nim lud ma powód do ufności i otrzymuje odpuszczenie i ratunek.
+**Domknięcie „Czas nawiedzenia”.**
 
-| Część | Wersety | Wkład w główną myśl | Potrzebne objaśnienie | Kierunek zastosowania | Udział | Uzasadnienie udziału |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1. „Nawiedził swój lud” | 67–75 | Bóg dotrzymał słowa. W Mesjaszu z domu Dawida nawiedził swój lud i dokonał odkupienia, aby lud bez lęku Mu służył. To podstawa ufności. | Bóg otworzył usta Zachariasza przy napisaniu imienia (w. 64). Teraz napełnia go Duchem i Zachariasz prorokuje (w. 67) (T5). Pierwsze słowo to błogosławieństwo Boga, modlitwa i świadectwo (T6). Jedną frazą: Bóg działa w historii, a Łukasz pisze jak historyk (T41). „Nawiedził”: obraz władcy, a przy w. 68 tylko łaska (T8). Nain (T39). Odkupienie z zastrzeżeniem (T10). Czas przeszły jednym zdaniem (T9). Róg (T11) i Łk 2:11, słowa anioła (T36). Bóg dotrzymuje słowa (T12). W. 71: „z ręki” (T16). Przysięga na samego siebie (T40). „Przymierze” w Łk 22:20, z zastrzeżeniem: „odkupienie” przywołuje wykup, a przy kielichu Łukasz pokazuje jego cenę (T10, T13). Przysięga z parafrazą Hbr 6:13, 16 (T40). Cel: służba (T15). Lęk jednym zdaniem (T17). Wymiar społeczny jednym zdaniem (T16). | Boże Narodzenie to dotrzymana obietnica. Czy twoja wdzięczność ma taki fundament? Czy ufasz Bogu, który dotrzymuje słowa? Jaki lęk odbiera ci wolność? Służba w pracy, w domu i w decyzjach. Przejście z tekstu: jak ludzie grzeszni mają służyć Bogu „w sprawiedliwości przed Nim” po wszystkie dni (T47)? | 35% | Dłuższa strofa (9 wersetów) daje podstawę: co Bóg uczynił i po co. Szczyt leży w drugiej strofie (Nolland, Explanation), więc ta część ma mniejszy udział niż część 2. |
-| 2. „Jutrzenka z wysokości” | 76–79 | Rdzeń głównej myśli. Jan poprzedza Pana i daje poznanie zbawienia w odpuszczeniu grzechów. Z miłosierdzia Boga Mesjasz jak jutrzenka świeci siedzącym w ciemności i prowadzi ich na drogę pokoju. | „A ty, dziecko”: prorok Najwyższego, a nie Syn Najwyższego (T18). „Pan” to Bóg przychodzący w Panu Jezusie (Ml 3:1; 1:43 jako parafraza) (T19). Drogę przygotowuje nawrócenie (T20). „Poznanie” przez słowo Jana, przyjęte wiarą i doświadczone (T21). Odpuszczenie jest sercem zbawienia (T22). Łk 7:36–50 (T42). Lud pobożny potrzebuje odpuszczenia (T23). Litość miłosierdzia (T24). Jutrzenka to najpewniej Mesjasz (T25). Zła nowina z perykopy, czyli grzechy (w. 77) i cień śmierci (w. 79), a Ps 107:10–11 jako ilustracja (T26). Przykazania w parafrazie (Wj 20:3, 14, 16; Łk 10:27). Odpuszczenie jako otwarcie celi, obraz z Ps 107:14 (T26). „Nasze nogi” (T23). Droga pokoju (T27). Krzyż i zmartwychwstanie: krew „za was”, Sprawiedliwy poniósł karę, wierzyciel sam ponosi stratę darowanego długu, zmartwychwstanie potwierdza Syna i jedynego Zbawiciela (T28, T44). Wszystkim narodom (T37). Adwent (T35). | Zła nowina: grzechy, bunt przeciw słowom Boga, cień śmierci. Nikt nie stoi ponad tym: „ani kapłan, ani ksiądz, ani pastor, ani ja” (decyzja użytkownika). Dobra nowina: serce Boga, krew „za was”, zmartwychwstanie, przebaczenie także w Warszawie. Pytanie sumienia: czy przyjąłeś odpuszczenie? | 43% | Kulminacja pieśni (Nolland, Explanation; Form/Structure/Setting). GMF skupia się na Janie, Mesjaszu i odpuszczeniu. Tu leży ewangelizacyjny rdzeń zamówienia. |
-| 3a. „Aż do dnia swego wystąpienia” | 80 | Jan wzrasta jak Pan Jezus i dojrzewa na pustkowiu do dnia, w którym ogłosi „chrzest opamiętania dla odpuszczenia grzechów”, czyli to, co zapowiedział jego ojciec. | Refren wzrostu i pustkowie (T29). Wystąpienie z Łk 3:2–3 spełnia w. 77 (T30). Opamiętanie wobec Łk 3:8 zestawionego z w. 73, w parafrazie (T31). Owoce opamiętania jednym zdaniem (T45). | Do gości: wierząca rodzina i chrzest w dzieciństwie mogą być dobrym dziedzictwem, ale nie zastąpią nawrócenia (decyzja użytkownika). | 8% | Werset-pomost do Łk 3. |
-| 3b. Natura chrztu (synteza) | — | Chrzest wierzących jest publicznym wyznaniem przyjętego przebaczenia. | Zdanie przejścia poza perykopę: „Pieśń Zachariasza nie mówi o chrzcie. Chrzest, który dziś widzieliśmy, nie jest już chrztem Jana, tylko chrztem w imię Pana Jezusa (por. Dz 19:3–5). Ma jednak swoje korzenie w tym dniu nad Jordanem”. Wyjaśnienie praktyki zboru jednym zdaniem i bez polemiki: chrzci się tu tych, którzy sami wyznają wiarę. Chrzest opamiętania: odpuszczenie dla tych, którzy zawrócili, a woda jako znak; Jan wskazuje wiarę w Jezusa (Dz 19:4, w parafrazie) (T32). Kolejność i wspólnota: Dz 2:41–42 (T32, T46). Chrzest nie daje przebaczenia, tylko je wyznaje, a zanurzenie to pogrzebanie i nowe życie (Rz 6:4) (T33). Bez greckiego słowa. Cytuję tylko Łk 3:3, Dz 2:41 i Rz 6:4. | Do nowo ochrzczonych: podobnie jak Zachariasz pobłogosławiliście Boga; rośnijcie jak Jan, służcie bez lęku. Do zboru jedno zdanie: mówcie ludziom, że w Panu Jezusie jest przebaczenie. | 14% | Okazja (kazanie po chrzcie) i zamówienie użytkownika. Synteza, a nie egzegeza perykopy (§4, luka w wyciągu). Kulminacja (43%) pozostaje najsilniejsza, więc nacisk tekstu się nie przesuwa. |
+- Pytanie z Łk 1:66 i odpowiedź pieśni słowami EKU.
+- Łk 19:44 jako analogia nazwana wprost.
+- Jedno wezwanie: „nawróć się i zaufaj Panu Jezusowi”. Wschodzące Słońce przychodzi do tych, którzy siedzą w mroku. Bez odkładania na później.
+- Na końcu Łk 1:68 i „Amen”.
 
-**Suma udziałów:** 35% + 43% + 8% + 14% = 100% czasu objaśnienia, czyli ok. 2860 słów (ok. 990, 1240, 230 i 400).
+**Szacunek długości.** Według bramki ok. 3230 słów z czytaniem, czyli ok. 22 minuty przy 145 słowach na minutę i ok. 25 minut z pauzami. To mniej niż pierwotne 30 minut. Kaznodzieja może dodać własne świadectwo albo historię. Objaśnienia nie wydłużam, żeby nie wrócić do rozdrobnienia.
 
-**Domknięcie „Czas nawiedzenia” (poza udziałami części, ok. 280 słów).**
+**Co wypadło z wersji 1.** Opowieść o Szymonie i grzesznicy (T42), loch z Ps 107 (T26 jako ilustracja), Łk 24:46–47, Łk 4:18, Dz 2:41–42 i Dz 19:4, osobny akapit o owocach opamiętania, przysięga „na samego siebie”, wymiar społeczny wrogów oraz osobne zwroty do rodziców i do zboru. Tezy zostają w rejestrze jako tło.
 
-- Powrót do pytania ze wstępu: „Kim więc będzie to dziecko?” (Łk 1:66). Co się stało z twoim bliskim? Odpowiada pieśń: Bóg go nawiedził, dał mu poznanie zbawienia w odpuszczeniu grzechów i wyprowadził go z ciemności na drogę pokoju.
-- „A ty?”. Pan Jezus płacze nad Jerozolimą, która nie poznała, co służy pokojowi (parafraza Łk 19:42). Zapowiada zagładę, „ponieważ zabrakło ci poznania czasu twojego nawiedzenia” (Łk 19:44). Wracają te same słowa (T34). Wyrok dotyczy miasta, a do słuchacza trafia na zasadzie analogii, wprost nazwanej.
-- Wezwanie zebrane w jedno: „nawróć się i zaufaj Panu Jezusowi”, z objaśnieniem obu słów. Przykład kobiety z Łk 7 i więźniów z Ps 107, którzy zawołali do Pana. Bez odkładania na później.
-- Ostatnie zdanie: wtedy i ty powiesz z Zachariaszem: „Niech będzie błogosławiony Pan, Bóg Izraela, że nawiedził swój lud i dokonał (jego) odkupienia” (Łk 1:68). Na końcu „Amen”.
-- Bez streszczenia kazania, bez wyliczanki napomnień i bez dodatkowych zaproszeń.
-
-**Szacunek długości.** Proza ma ok. 3870 słów (wprowadzenie 250, kontekst 470, części 2860, domknięcie 280). Z czytaniem (172 słowa) to ok. 4040 słów, czyli ok. 28 minut przy 145 słowach na minutę i około 30 minut z pauzami.
+**Dodane w wersji 2 po recenzji.** Ilustracja sędziego, który ogłasza wyrok i sam bierze na siebie karę skazanego (ze wzoru użytkownika „Zła i dobra nowina”, T44). Akapit o drodze pokoju (T27). Wezwanie do wierzących, którzy jeszcze nie przyjęli chrztu, jednym zdaniem w części 3 (T51).
 
 ## 8. Rejestr tez
 
@@ -293,74 +294,61 @@ Cel z ORPS, czyli pewność, przyjęcie odpuszczenia i ufność, staje się wezw
 | T45 | Opamiętanie u Jana jest konkretne: dzielenie się, uczciwość w pracy, rezygnacja z wyzysku (3:10–14). W prozie to jedno zdanie bez cytatu. | 1:76–77 | Łk 3:10–14 (`Bible.json`); Fitzmyer, Notes 77 (*a summary way of referring to the kinds of preaching in which he engages, in 3:7–18*) | wysoka | część 3a |
 | T46 | Chrzest włącza do wspólnoty. Ochrzczonych „dodanych zostało”, a potem „trwali” w nauce apostołów, we wspólnocie, w łamaniu chleba i w modlitwach (Dz 2:41–42). Wzór użytkownika „Zrodzeni z Ducha” mówi: „Chrzest jest aktem publicznym, wejściem do wspólnoty wierzących” (sesja główna odczytała to zdanie ze strony kosciol-jezusa.pl/nauczanie/145 w Podglądzie). | (poza perykopą: Dz 2:41–42) | Dz 2:41–42; wzór użytkownika | synteza kanoniczna, wysoka | część 3b |
 | T47 | Przejście z części 1 do części 2: odpuszczenie (w. 77) przygotowuje lud do wybawienia i dożywotniej służby z w. 74–75. Pytanie „jak ludzie grzeszni mają służyć Bogu w sprawiedliwości przed Nim po wszystkie dni” wynika więc z toku pieśni. | 1:75, 77 | Nolland, Comment 77 (*fits the People of God for the rescue from their enemies of v 71 and lifelong worship of vv 74–75*) | wysoka | przejście część 1 → 2 |
+| T48 | Nieprzyjaciele z w. 71 i 74 to przede wszystkim grzech, a za nim szatan i śmierć, nie wrogowie polityczni (decyzja użytkownika z drugiej tury). Racja z tekstu: w. 77 określa zbawienie jako odpuszczenie grzechów, a odpuszczenie przygotowuje lud do wybawienia z w. 71 i służby z w. 74–75. Tło: Dz 26:18 (z 5w5) łączy ciemność, władzę szatana i odpuszczenie grzechów. Wymiar społeczny, na który kładzie nacisk Tiede, nie wchodzi do prozy. | 1:71, 74, 77 | Fitzmyer, Notes 77 (*a more spiritual meaning*); Fitzmyer, Notes 71 (*scarcely refers to the Roman occupiers*); Bock, OM (*sin and Satan will lead the enemy lines*); Just, Commentary (*bondage to sin, sickness, Satan, and death*); Nolland, Comment 77 (*fits the People of God for the rescue from their enemies of v 71*); Dz 26:18 | wysoka; decyzja użytkownika | część 1, 2 |
+| T49 | Odkupienie z w. 68 to przede wszystkim odpuszczenie grzechów, co odsłania w. 77. Przymierze z w. 72 łączy się z nowym przymierzem z Jr 31:34, które obiecuje odpuszczenie winy (z 5w5). Ceną jest krew przelana „za was” (Łk 22:20, z 5w5). | 1:68, 72, 77 | Just, Commentary (*The new covenant will be one of forgiveness*; Lk 1:72 i 22:20); Nolland, Comment 68 (*Deliverance … comes in the person of the deliverer*); Jr 31:34; Łk 22:20 | wysoka; decyzja użytkownika | część 1 |
+| T50 | W w. 76–79 Jan zostaje zaanonsowany jako poprzednik, ale pieśń skupia się na Tym, na którego Jan wskaże, czyli na Panu Jezusie. | 1:76–79 | Bock, OM (*Zechariah’s hymn focuses on the person to whom John will point*); Fitzmyer, Notes 76 (Jezus jako róg, jutrzenka i Pan); Nolland, Explanation (*this will be the task of Jesus*) | wysoka | część 2 |
+| T51 | Chrzest ma kluczowe znaczenie na drodze wychodzenia z mroku i cienia śmierci (polecenie użytkownika). Jan ogłasza chrzest opamiętania dla odpuszczenia grzechów (Łk 3:3). Piotr wzywa: opamiętajcie się i niech każdy z was da się ochrzcić (Dz 2:38). Zanurzenie przedstawia pogrzeb starego życia i wyjście do nowego (Rz 6:4). Chrzest jest posłuszeństwem i publicznym wyznaniem człowieka, któremu Bóg przebaczył. Sama woda nie zmywa grzechów. Synteza kanoniczna zgodna ze wzorem użytkownika 145 (wyciąg nie obejmuje tych miejsc, §4). | 1:77, 79, 80 | Łk 3:3; Dz 2:38; Rz 6:4; wzór użytkownika „Zrodzeni z Ducha”; T30, T33 | synteza kanoniczna; decyzja użytkownika | część 3 |
+| T52 | Czytanie pochodzi z przekładu EKU (ręczna zmiana użytkownika w DOCX). Cytaty z perykopy w prozie dopisanej w drugiej turze idą za EKU i nie mają odnośników. Akapity użytkownika zachowują jego brzmienie: EIB w w. 67–68 i EKU w w. 69 (odnośnik usunięty, żeby bramka nie porównywała EKU z EIB). | 1:67–80 | decyzja użytkownika | — | całe kazanie |
 
-## 9. Bank cytatów
+## 9. Bank cytatów (wersja 2)
 
-**Z perykopy** (w prozie z odnośnikiem, jak w poprzednim kazaniu użytkownika):
+**Z perykopy.** W prozie dopisanej w drugiej turze cytaty idą za czytaniem EKU z DOCX użytkownika, bez odnośników (T52). Bramka nie porównuje cytatów bez odnośnika z `Bible.json`.
 
-- „A Zachariasz, jego ojciec, został napełniony przez Ducha Świętego i tak prorokował” (Łk 1:67)
-- „Niech będzie błogosławiony Pan, Bóg Izraela, że nawiedził swój lud i dokonał (jego) odkupienia” (Łk 1:68)
-- „i wzniósł nam Róg Zbawienia w domu swego sługi Dawida” (Łk 1:69)
-- „tak jak zapowiedział przed wiekami przez usta swoich świętych proroków” (Łk 1:70)
-- „zbawienie od naszych wrogów i z ręki wszystkich, którzy nas nienawidzą” (Łk 1:71)
-- „dla okazania miłosierdzia naszym ojcom i z uwagi na swoje święte przymierze” (Łk 1:72)
-- „przysięgę, którą złożył naszemu ojcu Abrahamowi” (Łk 1:73)
-- „bez lęku służyć Mu z poświęceniem i w sprawiedliwości przed Nim po wszystkie nasze dni” (Łk 1:74–75)
-- „A ty, dziecko, będziesz nazwane prorokiem Najwyższego” (Łk 1:76)
-- „pójdziesz przed Panem, aby przygotować Jego drogi” (Łk 1:76)
-- „dać Jego ludowi poznanie zbawienia w odpuszczeniu ich grzechów” (Łk 1:77)
-- „przez litość miłosierdzia naszego Boga” (Łk 1:78)
-- „nawiedzi nas jutrzenka z wysokości” (Łk 1:78)
-- „by ukazać się tym, którzy siedzą w ciemności i w cieniu śmierci” (Łk 1:79)
-- „i skierować nasze nogi na drogę pokoju” (Łk 1:79)
-- „A dziecko rosło, wzmacniało się w duchu i przebywało na pustkowiach aż do dnia swego wystąpienia wobec Izraela” (Łk 1:80)
+- „jak zapowiedział z dawien dawna przez usta swych świętych proroków”
+- „że nas wybawi od nieprzyjaciół i z rąk wszystkich prześladowców”
+- „przez odpuszczenie grzechów”
+- „będzie pamiętał o swoim świętym Przymierzu”
+- „że da nam, wyrwanym z mocy nieprzyjaciół, służyć Mu bez lęku, w pobożności i sprawiedliwości przed Nim, aż do końca dni naszych”
+- „A ty, dziecko, zostaniesz nazwane prorokiem Najwyższego, bo będziesz poprzedzać Pana, torując Mu drogi”
+- „Jego ludowi dasz poznać zbawienie przez odpuszczenie grzechów”
+- „nawiedzi nas z wysoka Wschodzące Słońce”
+- „by oświecić tych, którzy pozostają w mroku i cieniu śmierci”
+- „skierować nasze kroki na drogę pokoju”
+- „Chłopiec dorastał i dojrzewał duchowo. Przebywał na pustkowiu aż do dnia wystąpienia przed Izraelem”
 
-**Spoza perykopy.** W prozie pada 13 cytatów z 12 miejsc. Większość pochodzi z Ewangelii Łukasza i pokazuje, jak jej opowieść wypełnia słowa pieśni:
+W akapitach użytkownika zostają jego cytaty EIB z odnośnikiem: „A Zachariasz, jego ojciec, został napełniony przez Ducha Świętego i tak prorokował” (Łk 1:67), „Niech będzie błogosławiony Pan, Bóg Izraela” (Łk 1:68) oraz „nawiedził swój lud i dokonał (jego) odkupienia” (Łk 1:68). Jest tam też cytat w. 69 według EKU, bez odnośnika. Domknięcie kończy się cytatem EIB „Niech będzie błogosławiony Pan, Bóg Izraela, że nawiedził swój lud i dokonał (jego) odkupienia” (Łk 1:68). Nawiązuje on do nazwy „Benedictus”, którą objaśnia akapit użytkownika.
 
-- nawiedzenie — 7:16 i 19:44;
-- odpuszczenie — 7:48 i 24:47;
-- pokój — 7:50;
-- Róg Zbawienia — 2:11;
-- przymierze — 22:20.
+**Spoza perykopy (EIB, z odnośnikiem).** 11 miejsc, w większości z Teologii biblijnej 5w5:
 
-Uzasadnieniem są słowa Bocka: „In a real sense, the application of this text is found in the entirety of this Gospel’s message” (Bock, CS). Just pisze: „the entire Gospel has been encapsulated in Mary’s Magnificat and Zechariah’s Benedictus” (Just, Commentary). W części 3 padają tylko trzy cytaty, co odpowiada uwadze R0. Lista:
+- „Kim więc będzie to dziecko?” (Łk 1:66) — wstęp i domknięcie.
+- „Bóg nawiedził swój lud!” (Łk 7:16) — część 1, akapit użytkownika.
+- „dziś urodził się wam Zbawca, którym jest Chrystus Pan, w mieście Dawida” (Łk 2:11) — część 1, akapit użytkownika.
+- „aby otworzyć ich oczy, odwrócić od ciemności do światła i od władzy szatana do Boga, aby otrzymali oni odpuszczenie grzechów” (Dz 26:18) — część 1, z 5w5 (T48).
+- „odpuszczę ich winę, a ich grzechu już nie wspomnę” (Jr 31:34) — część 1, z 5w5 (T49).
+- „Ten kielich to nowe przymierze w mojej krwi za was przelewanej” (Łk 22:20) — część 1, z 5w5 (T49).
+- „Lud chodzący w ciemności ujrzał wielkie światło, mieszkańcy ziemi cienia śmierci – światło zabłysło nad nimi” (Iz 9:1) — część 2, z 5w5.
+- „Przemierzał więc całą okolicę Jordanu, ogłaszając chrzest opamiętania dla odpuszczenia grzechów” (Łk 3:3) — część 3 (T30).
+- „Opamiętajcie się – mówi – i niech każdy z was da się ochrzcić w imię Jezusa Chrystusa dla odpuszczenia waszych grzechów” (Dz 2:38) — część 3, jak we wzorze użytkownika 145 (T51).
+- „przez chrzest zostaliśmy pogrzebani wraz z Nim w śmierć, abyśmy jak Chrystus wskrzeszony został z martwych przez chwałę Ojca, tak byśmy i my prowadzili nowe życie” (Rz 6:4) — część 3 (T51).
+- „ponieważ zabrakło ci poznania czasu twojego nawiedzenia” (Łk 19:44) — domknięcie, z 5w5 (T34).
 
-- „Kim więc będzie to dziecko?” (Łk 1:66) — wprowadzenie i domknięcie (T1).
-- „tak byś mógł się przekonać o wiarygodności wyłożonych ci słów” (Łk 1:4) — kontekst (T3).
-- „Bóg nawiedził swój lud!” (Łk 7:16) — część 1 (T39).
-- „dziś urodził się wam Zbawca, którym jest Chrystus Pan, w mieście Dawida” (Łk 2:11) — część 1 (T36).
-- „Ten kielich to nowe przymierze w mojej krwi za was przelewanej” (Łk 22:20) — część 1 (T13).
-- „Odpuszczone są ci twoje grzechy” (Łk 7:48) i „Twoja wiara ocaliła cię, idź w pokoju” (Łk 7:50) — część 2 (T42).
-- „Siedzących w ciemności i w cieniu śmierci, Więźniów nędzy i żelaza – Ponieważ zbuntowali się przeciwko słowom Boga I pogardzili radą Najwyższego” (Ps 107:10–11) — część 2, jako ilustracja (T26).
-- „Tak zostało napisane: Chrystus będzie cierpiał, trzeciego dnia zmartwychwstanie i w Jego imię głoszone będzie wszystkim narodom – poczynając od Jerozolimy – opamiętanie dla odpuszczenia grzechów” (Łk 24:46–47) — część 2 (T28).
-- „Przemierzał więc całą okolicę Jordanu, ogłaszając chrzest opamiętania dla odpuszczenia grzechów” (Łk 3:3) — część 3a (T30).
-- „Ci więc, którzy przyjęli jego słowo, zostali ochrzczeni i dodanych zostało tego dnia około trzech tysięcy dusz” (Dz 2:41) — część 3b (T32, T46).
-- „przez chrzest zostaliśmy pogrzebani wraz z Nim w śmierć, abyśmy jak Chrystus wskrzeszony został z martwych przez chwałę Ojca, tak byśmy i my prowadzili nowe życie” (Rz 6:4) — część 3b (T33).
-- „ponieważ zabrakło ci poznania czasu twojego nawiedzenia” (Łk 19:44) — domknięcie (T34).
+**Parafrazy bez cudzysłowu:**
 
-**Parafrazy i aluzje bez cudzysłowu:**
-
-- w kontekście: Łk 1:6 (sprawiedliwi i nienaganni), 1:20 (niemota za niewiarę), 1:32 (tron Dawida);
-- w części 1: Rdz 22:16 i Hbr 6:13, 16 (ludzie przysięgają na kogoś większego, Bóg przysiągł na samego siebie), Wj 4:31 (nawiedzenie w Egipcie), Łk 7:12–15 (Nain, przed cytatem 7:16);
-- w części 2: Łk 1:43 („matka mojego Pana”), Iz 40:3–4 przez Łk 3:4–5 (budowa drogi), Łk 7:36–47 (opowieść o kobiecie i dłużnikach), Wj 20:3, 14, 16 i Łk 10:27 (przykazania), Ps 107:14 (otwarcie celi i zdjęcie kajdan), Iz 53:5 i Łk 23:47 (kara spadła na Niego, Sprawiedliwego), Rdz 22:18 (wszystkie narody);
-- w części 3: Łk 3:8 (Abraham), 3:10–14 (owoce opamiętania), Dz 19:3–5 (chrzest Jana i chrzest w imię Pana Jezusa), Dz 2:42 (wspólnota);
-- w domknięciu: Łk 19:41–42 (płacz nad miastem, które nie poznało, co służy pokojowi), Ps 107:13–14 (wołanie i wyprowadzenie).
-
-Bez Łk 3:16, Łk 2:8–10, Łk 4:18 ani Łk 19:9–10. Wypadły po przeglądzie, żeby nie budować łańcucha odsyłaczy.
+- w kontekście: Łk 1:4, w brzmieniu użytkownika;
+- w części 1: Wj 4:31, w akapicie użytkownika;
+- w części 2: Ml 3:1 (posłaniec), Łk 1:43 („matka mojego Pana”), przykazania (Wj 20:14, 16; Łk 10:27), Iz 53:5 i Łk 23:47 (kara spadła na Niego, Sprawiedliwego);
+- w części 3: Łk 3:8 (Abraham), Łk 2:14 (pokój ogłoszony przez aniołów), Rz 6:5, 8 (złączeni w śmierci i w zmartwychwstaniu);
+- w domknięciu: Łk 19:41–42.
 
 **Trudne słowa i obrazy — jak je objaśnię:**
 
-- *Kapłan, świątynia* — Zachariasz należał do kapłanów, którzy na zmianę służyli w świątyni w Jerozolimie i składali tam kadzidło.
-- *Obrzezanie* — znak przymierza Boga z Abrahamem, wykonywany na chłopcu ósmego dnia. Bez paraleli z chrztem (T38).
-- *Nawiedzić* — przyjście władcy do prowincji, które może przynieść łaskę albo sąd. Przy w. 68 tylko łaska (T8).
-- *Odkupienie* — słowo przywołuje wykupienie niewolnika lub jeńca na wolność (T10).
-- *Róg* — rogi dzikiego byka, jego siła i obrona. „Róg Zbawienia” to mocny Wybawiciel (T11).
-- *Przymierze, przysięga* — Bóg zobowiązał się słowem i przysięgą na samego siebie (T14, T40).
-- *Jutrzenka* — pierwsze światło przed wschodem słońca, koniec nocy. „Z wysokości”, czyli od Boga (T25).
-- *Cień śmierci* — w Psalmie ciemny loch więźniów. Śmierć rzuca cień na całe życie (T26).
-- *Pustkowie* — miejsce samotności i przygotowania (T29).
-- *„Chrzest opamiętania dla odpuszczenia grzechów”* (Łk 3:3) — chrzest wyrażał zwrot do Boga. Odpuszczenie wiąże się z opamiętaniem (Łk 24:47, bez wzmianki o chrzcie) i z wiarą w Jezusa (Dz 19:4; Dz 10:43). Woda jest znakiem i wyznaniem, a nie sposobem zdobycia przebaczenia (T32, T33).
-- *Zanurzenie* — chrzest wierzących przez zanurzenie przedstawia pogrzebanie i nowe życie (Rz 6:4). Bez greckiego słowa (T33).
+- *Nawiedzenie* — przyjazd władcy, który przynosi łaskę albo sąd; przy w. 68 tylko łaska (akapit użytkownika).
+- *Moc zbawcza z domu Dawida* (EKU) — Mesjasz z rodu Dawida, Zbawca z Łk 2:11 (akapit użytkownika).
+- *Przymierze* — uroczyste zobowiązanie Boga. Nowe przymierze obiecuje odpuszczenie winy (Jr 31:34).
+- *Wschodzące Słońce* (EKU) — najpewniej sam Mesjasz, światło po długiej nocy (Iz 9:1).
+- *Mrok i cień śmierci* — położenie grzesznika: bunt przeciw Bogu, który kończy się śmiercią.
+- *Chrzest opamiętania* (Łk 3:3) — zwrot do Boga wyrażony w wodzie. Odpuszczenie przyjmuje się przez opamiętanie i wiarę, a woda go nie sprawia.
+- *Zanurzenie* — pogrzeb starego życia i wyjście do nowego (Rz 6:4).
 
 ## 10. Kwerendy Study Assistant
 
