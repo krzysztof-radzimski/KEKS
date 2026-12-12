@@ -45,9 +45,9 @@ python3 tools/qa_5w5.py "5w5/<KSIĘGA>/<FRAGMENT>" --phase outline \
   --document "<TEMP>/outline.md"
 ```
 
-W trybie korekty opcja `--document` sprawdza mechanicznie kompletny plan tymczasowy, więc istniejący twardy błąd w nienaruszonym pliku docelowym nie blokuje zatwierdzenia jego poprawki. Następnie, w obu trybach, zleć recenzentowi wyłącznie odczytową ocenę tego samego szkieletu wobec `Bible.md`, lokalnego `Commentary.md`, pełnych sekcji wykorzystanych komentarzy z Logos i `tools/styl_5w5.md`. Gdy nie ma drugiego agenta, wykonaj oddzielny przebieg recenzji. Stosuj protokół, pytania, kody i werdykt z sekcji 7 wspólnego standardu. Raport ma najwyżej 10 pozycji.
+W trybie korekty opcja `--document` sprawdza mechanicznie kompletny plan tymczasowy, więc istniejący twardy błąd w nienaruszonym pliku docelowym nie blokuje zatwierdzenia jego poprawki. Następnie wykonaj test rozpoznawalności GMF z `tools/styl_5w5.md`, sekcja 3. Zakryj odnośnik i porównaj GMF z sąsiednimi perykopami oraz tekstami paralelnymi lub podobnymi tematycznie. Fragmenty użyte do porównania zapisz w notatkach roboczych, bo sekcja 3 szkieletu mieści wyłącznie pola GMF i ORPS. Potem, w obu trybach, zleć recenzentowi wyłącznie odczytową ocenę tego samego szkieletu wobec `Bible.md`, lokalnego `Commentary.md`, pełnych sekcji wykorzystanych komentarzy z Logos i `tools/styl_5w5.md`. Gdy nie ma drugiego agenta, wykonaj oddzielny przebieg recenzji. Stosuj protokół, pytania, kody i werdykt z sekcji 7 wspólnego standardu. Raport ma najwyżej 10 pozycji.
 
-Nie pisz ani nie zmieniaj prozy, dopóki szkielet nie obejmuje całego fragmentu, GMF i ORPS nie wynikają ze struktury, a recenzent nie zwróci `WERDYKT: PRZESZEDŁ`. Po dwóch nieudanych korektach wróć do źródeł zamiast dopisywać kolejną rundę uwag.
+Nie pisz ani nie zmieniaj prozy, dopóki szkielet nie obejmuje całego fragmentu, GMF i ORPS nie wynikają ze struktury, GMF nie przejdzie testu rozpoznawalności, a recenzent nie zwróci `WERDYKT: PRZESZEDŁ`. Po dwóch nieudanych korektach wróć do źródeł zamiast dopisywać kolejną rundę uwag.
 
 Po werdykcie `PRZESZEDŁ` zachowaj zatwierdzony szkielet w przygotowanym katalogu roboczym poza repozytorium. Użyj migawki do porównania w fazie 3.
 
@@ -76,15 +76,15 @@ Przeczytaj skill PDF pakietu ABC Office przed przygotowaniem pliku. W katalogu r
 
 #study-outline("2Tm 2:20–26", (
   background: [Punkt o całej księdze (autor, czas, adresaci, ton), potem bliższy kontekst],
-  structure: [Zakresy wersetów, przy każdym jedno zdanie o sensie części],
-  main-point: [Jedno zdanie, które z elementów struktury składa sens całego fragmentu],
+  structure: [Zakresy wersetów, przy każdym jedno zdanie: kto w tej części mówi lub działa i z jakim sensem],
+  main-point: [Jedno swoiste zdanie z elementów struktury, po którym bez odnośnika rozpoznasz fragment],
   expected-response: [Jednozdaniowa reakcja pierwotnych odbiorców],
   biblical-theology: [Punkty „odnośnik — jedno zdanie” w kolejności ksiąg],
-  application: [Jasne pytania konfrontujące bez wstępu],
+  application: [Jasne pytania konfrontujące bez wstępu, każda sprawa w osobnym punkcie],
 ))
 ```
 
-W polach opisowych użyj list Typst. Pierwszy punkt Kontekstu prosto i bardzo zwięźle opisuje całą księgę: kto ją napisał, kiedy, do kogo i jakim tonem. Dalsze punkty podają bliższy kontekst przed fragmentem i po nim. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Główne przesłanie wyprowadź z tych zdań: jedno dobre zdanie o sensie całego fragmentu. W Teologii biblijnej każdy punkt zaczyna pogrubiony odnośnik (np. **Rdz 22:16–17**), po nim półpauza i jedno zdanie bez cytatów. Punkty idą w kolejności ksiąg biblijnych, a kolejność sprawdzisz polem `bnumber` w `Bible.json`. Zastosowanie to same jasne pytania konfrontujące, bez zdań wprowadzających kontekst. Te same zasady obowiązują w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
+Pierwszy argument to odnośnik w tytule konspektu. Gdy fragment ma utrwaloną nazwę, dopisz ją w nawiasie, np. `#study-outline("Łk 1:67–80 (Benedictus)", …)`. Tak samo zatytułuj konspekt DOCX. W polach opisowych użyj list Typst. Pierwszy punkt Kontekstu prosto i bardzo zwięźle opisuje całą księgę: kto ją napisał, kiedy, do kogo i jakim tonem. Dalsze punkty podają bliższy kontekst przed fragmentem i po nim. W polu struktury wyróżnij zakresy wersetów. Przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia i bez cytatów. Podmiotem zdania jest ten, kto w tej części mówi albo działa, a werset wprowadzający mowę lub pieśń należy do części, którą otwiera (`tools/styl_5w5.md`, sekcja 3). Tak samo wypełnij wiersz STRUKTURA w konspekcie DOCX. Główne przesłanie wyprowadź z tych zdań: jedno dobre zdanie o sensie całego fragmentu, które nazywa mówiącego lub działającego i twierdzenie właściwe temu tekstowi, tak że po nim samym rozpoznasz fragment. W Teologii biblijnej każdy punkt zaczyna pogrubiony odnośnik (np. **Rdz 22:16–17**), po nim półpauza i jedno zdanie bez cytatów. Punkty idą w kolejności ksiąg biblijnych, a kolejność sprawdzisz polem `bnumber` w `Bible.json`. Zastosowanie to same jasne pytania konfrontujące, bez zdań wprowadzających kontekst. Każdą sprawę zapisz w osobnym punkcie. Te same zasady obowiązują w konspekcie DOCX. Uruchom poniższe polecenia w katalogu roboczym.
 
 ```bash
 office="/Applications/code-architect.app/Contents/Resources/backend/plugins/abc-office/scripts/office.mjs"

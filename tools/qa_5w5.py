@@ -852,7 +852,8 @@ def validate_fragment(
             issues,
             "RECENZJA",
             "SEM002",
-            "sprawdź strukturę, GMF, ORPS, kotwice tez i granice pewności",
+            "sprawdź strukturę, GMF i jego rozpoznawalność bez odnośnika, ORPS, "
+            "kotwice tez i granice pewności",
         )
     if phase == "final":
         check_pdf(fragment_dir, issues)

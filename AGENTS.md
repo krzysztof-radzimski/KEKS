@@ -50,10 +50,10 @@ Wspólną normą treści i stylu dla autora oraz recenzenta jest [`tools/styl_5w
 Użytkownik ustalił zasady części opracowania. Obowiązują w `5w5.md`, PDF i DOCX, a szczegóły opisuje sekcja 3 standardu.
 
 - Kontekst nie ogranicza się do tego, co bezpośrednio poprzedza perykopę i po niej następuje. Zaczyna się od bardzo zwięzłego, prosto ujętego kontekstu całej księgi: kto i kiedy ją spisał, dla kogo, kto jest jej pierwszym odbiorcą i jaki ma ton.
-- Każdy element Struktury to zakres wersetów i jedno zdanie, które ujmuje sens tej części. To nie jest streszczenie.
-- Główne przesłanie wynika ze Struktury i jednym dobrym zdaniem podaje sens całego fragmentu.
+- Każdy element Struktury to zakres wersetów i jedno zdanie, które ujmuje sens tej części. Podmiotem zdania jest ten, kto w tej części mówi albo działa. To nie jest streszczenie.
+- Główne przesłanie wynika ze Struktury i jednym dobrym zdaniem podaje sens całego fragmentu. Jest swoiste: po samym zdaniu, bez odnośnika, wiadomo, o który fragment Pisma chodzi.
 - Teologia biblijna to punkty „**Księga rozdział:wersety** — myśl teologii biblijnej w jednym zdaniu”, np. **Rdz 22:16–17**, ułożone w kolejności ksiąg biblijnych.
-- Zastosowanie to jasne pytania konfrontujące, bez nakreślania kontekstu, bo odbiorca zna go już z wcześniejszych części.
+- Zastosowanie to jasne pytania konfrontujące, bez nakreślania kontekstu, bo odbiorca zna go już z wcześniejszych części. Każda sprawa ma osobny punkt.
 
 Opracowania 5w5 leżą w katalogu `5w5`, w podkatalogu księgi. Gotowe opracowanie ma cztery pliki.
 
