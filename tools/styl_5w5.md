@@ -8,7 +8,7 @@ To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde gra
 2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
 3. **GMF wynika ze struktury.** Jedno dobre zdanie składa sens elementów Struktury w sens całego fragmentu i odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
 4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.
-5. **Zastosowanie zachowuje kierunek ORPS.** Prowadź jawnie od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji; uwzględnij różnice między nimi.
+5. **Zastosowanie zachowuje kierunek ORPS.** W szkielecie poprowadź jawnie most od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji i uwzględnij różnice między nimi. W gotowym tekście z tego mostu wynikają jasne pytania konfrontujące.
 6. **Teologia biblijna wyjaśnia powiązania.** Każdy odnośnik kanoniczny objaśnij. Gdy pozwalają na to tekst i komentarz, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa.
 7. **Stopień pewności ma pozostać widoczny.** Możliwości przedstawione w komentarzu jako niejednoznaczne zachowaj jako możliwości. Nie zmieniaj „może” w „na pewno”.
 8. **Cytat i własna proza są rozdzielone.** Cytat EIB przepisuj dokładnie i oznaczaj. Cytat spoza badanego fragmentu połącz bezpośrednio z odnośnikiem; zwrot wyróżniony, który nie jest cytatem, zapisz bez cudzysłowu albo kursywą. Poza cytatem pisz naturalną polszczyzną, nie składnią przekładu ani angielskiego komentarza.
@@ -58,7 +58,7 @@ Każde powiązanie zapisz jako osobny punkt: pogrubiony odnośnik, np. **Rdz 22:
 
 Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zastosowanie ma wynikać z GMF i zachowywać kierunek ORPS, ale nie może ignorować różnicy między pierwotną a współczesną sytuacją.
 
-W konspekcie (PDF, DOCX) zapisz zastosowanie jako jasne pytania konfrontujące. Nie poprzedzaj ich zdaniami, które nakreślają kontekst, bo słuchacz zna go już z wcześniejszych wierszy. Takie pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu sekcji 4 i kodu KAZANIE.
+W `5w5.md`, PDF i DOCX zapisz zastosowanie jako jasne pytania konfrontujące. Nie poprzedzaj ich zdaniami, które nakreślają kontekst, bo odbiorca zna go już z wcześniejszych części. Takie pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu sekcji 4 i kodu KAZANIE.
 
 ## 4. Styl i miara
 
