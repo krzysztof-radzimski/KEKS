@@ -1,94 +1,106 @@
 # Standard opracowania 5w5
 
-To jest wspólny przewodnik autora i recenzenta. `AGENTS.md` określa twarde granice i trasę pracy, a ten plik definiuje jakość treści oraz styl. Nie twórz równoległych checklist; powtarzający się problem zastępuje mniej użyteczną pozycję w sekcji 5 zamiast wydłużać listę.
+Wspólny standard autora i recenzenta pięciominutówki 5w5. Nie twórz równoległych list kontrolnych.
 
-## 1. Zasady pracy z tekstem
+## 1. Szkielet
 
-1. **Najpierw źródła, potem teza.** Brzmienie tekstu EIB ustal w `Bible.json`. Egzegezę, kontekst i strukturę oprzyj na kilku zweryfikowanych komentarzach z Logos, zaczynając od serii, którym użytkownik nadał priorytet, i udokumentuj w lokalnym `Commentary.md`. Gdy komentarze się różnią, zapisz stanowiska i rację wyboru. Braku źródła nie zastępuj domysłem.
-2. **Struktura opisuje ruch autora.** Podział ma pokazać, jak kolejne części rozwijają argument, narrację albo obraz; same etykiety tematów nie wystarczą.
-3. **GMF wynika ze struktury i wskazuje fragment.** Jedno dobre zdanie składa sens elementów Struktury w sens całego fragmentu i odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi. Po samym GMF, bez odnośnika, czytelnik znający Biblię ma rozpoznać, o który fragment Pisma chodzi.
-4. **ORPS pozostaje historyczny.** Jedno zdanie określa odpowiedź pierwszych adresatów. Nie wpisuj do niego współczesnego czytelnika.
-5. **Zastosowanie zachowuje kierunek ORPS.** W szkielecie poprowadź jawnie most od sytuacji pierwszych odbiorców, przez trwałą zasadę, do dzisiejszej sytuacji i uwzględnij różnice między nimi. W gotowym tekście z tego mostu wynikają jasne pytania konfrontujące.
-6. **Teologia biblijna wyjaśnia powiązania.** Każdy odnośnik kanoniczny objaśnij. Gdy pozwalają na to tekst i komentarz, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa.
-7. **Stopień pewności ma pozostać widoczny.** Możliwości przedstawione w komentarzu jako niejednoznaczne zachowaj jako możliwości. Nie zmieniaj „może” w „na pewno”.
-8. **Cytat i własna proza są rozdzielone.** Cytat EIB przepisuj dokładnie i oznaczaj. Cytat spoza badanego fragmentu połącz bezpośrednio z odnośnikiem; zwrot wyróżniony, który nie jest cytatem, zapisz bez cudzysłowu albo kursywą. Poza cytatem pisz naturalną polszczyzną, nie składnią przekładu ani angielskiego komentarza.
+Szkielet to roboczy plik Markdown w `<TEMP>`. Konspekt DOCX powstaje dopiero z zatwierdzonego szkieletu. Szkielet ma dokładnie taką budowę:
 
-## 2. Bramka przed prozą
+```markdown
+# <ODNOŚNIK> — 5w5
 
-Przed rozwinięciem akapitów przygotuj w szkielecie `5w5.md`:
+## 1. Kontekst
 
-- zwięzły kontekst całej księgi (autor, czas powstania, pierwsi adresaci, ton) oraz potrzebny kontekst przed fragmentem i po nim;
-- podział na części z zakresami wersetów oraz funkcją każdej części;
-- jednozdaniowe GMF, które przeszło test rozpoznawalności z sekcji 3, oraz jednozdaniowe ORPS;
-- 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami;
-- powiązania kanoniczne wraz z rodzajem związku;
-- planowane cytaty skopiowane znakowo z `Bible.json` i połączone z odnośnikami;
-- most zastosowania: pierwotni odbiorcy → trwały kierunek → współczesny odbiorca;
-- niejasności, których źródła nie pozwalają rozstrzygnąć.
+## 2. Struktura
 
-Obserwację tekstową można zakotwiczyć w konkretnym wersecie. Wniosek o znaczeniu, kontekście albo stopniu pewności musi mieć również kotwicę w stabilnej sekcji lokalnego `Commentary.md`, która rzeczywiście uzasadnia całe twierdzenie. Każdy kandydacki tekst kanoniczny przeczytaj wraz z kontekstem w `Bible.json`; nie dobieraj go wyłącznie z pamięci. Podobne słowo lub luźne skojarzenie nie jest kotwicą. Oznaczenia robocze usuń podczas redakcji finalnej.
+## 3. GMF + ORPS
 
-Roboczy zapis mieści się w pięciu docelowych częściach: w Kontekście oznacz `KSIĘGA`, `TOK` i `SYTUACJA`; w Strukturze podaj zakres, jednozdaniowy sens i względną wagę każdej części; w Teologii biblijnej zapisuj `TEZA — KOTWICA — RODZAJ ZWIĄZKU`; w Zastosowaniu zapisz trzy ogniwa mostu. Niejasność umieść przy tezie, której dotyczy. Sekcja GMF + ORPS zawiera już wtedy wyłącznie dwa wymagane pola.
+**GMF:** Jedno pełne zdanie.
 
-Orientacyjna waga tekstu to: Kontekst 15%, Struktura 10%, GMF + ORPS 10%, Teologia biblijna 35% i Zastosowanie 30%. To narzędzie planowania, nie kwoty do sztucznego wypełnienia; proporcje zmień, gdy charakter fragmentu tego wymaga.
+**ORPS:** Jedno pełne zdanie.
 
-## 3. Pięć części
+## 4. Teologia biblijna
+
+## 5. Zastosowanie
+```
+
+Między tytułem a sekcją 1 nie ma żadnego tekstu. Sekcja 3 zawiera wyłącznie pola GMF i ORPS w ich docelowym brzmieniu. Sekcje 1, 2, 4 i 5 zaczynają się od punktów w docelowej postaci z §2, w wierszach zaczynających się od `- `. Pod punktami stoją notatki robocze, każda w wierszu zaczynającym się od `> `:
+
+- w Kontekście oznaczenia `KSIĘGA` (autor, czas powstania, adresaci, ton), `TOK` (miejsce w księdze, co poprzedza fragment i do czego prowadzi) i `SYTUACJA` (dane historyczno-literackie potrzebne do odczytania);
+- w Strukturze względna waga każdej części;
+- w Teologii biblijnej wiersze `TEZA — KOTWICA — RODZAJ ZWIĄZKU`;
+- w Zastosowaniu most w trzech ogniwach: pierwotni odbiorcy → trwały kierunek → współczesny odbiorca;
+- w sekcji, której dotyczą, 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami, planowane cytaty z odnośnikami i niejasności, których źródła nie rozstrzygają.
+
+Do konspektu trafiają wyłącznie punkty oraz pola GMF i ORPS. Notatki zostają w szkielecie.
+
+Obserwację tekstową kotwiczy werset. Wniosek o znaczeniu, kontekście albo stopniu pewności wymaga też kotwicy w konkretnej sekcji `Commentary.md`, która uzasadnia całe twierdzenie. Kotwicę w komentarzu zapisuj w odwróconych apostrofach, np. `` `Commentary.md › Mounce › Comment (2 Tim 4:1–2)` ``; bramka nie traktuje jej treści jak odnośnika EIB. Każdy kandydacki tekst kanoniczny przeczytaj z kontekstem w `Bible.json`, a nie dobieraj go z pamięci. Podobne słowo ani luźne skojarzenie nie jest kotwicą.
+
+Orientacyjna waga treści: Kontekst 15%, Struktura 10%, GMF i ORPS 10%, Teologia biblijna 35%, Zastosowanie 30%. To narzędzie planowania, a nie kwoty do wypełnienia. Zmień proporcje, gdy wymaga tego fragment.
+
+## 2. Sześć wierszy konspektu
 
 ### Kontekst
 
-Zacznij od bardzo zwięzłego, prosto ujętego kontekstu całej księgi. Odpowiedz w kilku krótkich zdaniach, kto ją napisał, kiedy powstała, do kogo była skierowana (pierwszy adresat i szerszy krąg odbiorców) i jaki ma ton. Oprzyj te dane na wstępach komentarzy zapisanych w `Commentary.md`. Gdy komentarze się różnią, np. w datowaniu, pokaż rozrzut jednym prostym zdaniem zamiast wybierać jedną datę.
+Pierwszy punkt bardzo zwięźle i prosto ujmuje kontekst całej księgi: kto ją napisał, kiedy powstała, do kogo była skierowana (pierwszy adresat i szerszy krąg odbiorców) oraz jaki ma ton. Oprzyj te dane na wstępach komentarzy z `Commentary.md`. Gdy komentarze się różnią, np. w datowaniu, pokaż rozrzut jednym prostym zdaniem zamiast wybierać jedną datę.
 
-Potem podaj tylko dane potrzebne do zrozumienia fragmentu: miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst i do czego on prowadzi. Tło bez wpływu na odczytanie fragmentu pomiń.
+Dalsze punkty podają tylko dane potrzebne do zrozumienia fragmentu: gatunek, miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst, i to, do czego on prowadzi. Tło bez wpływu na odczytanie pomiń.
 
 ### Struktura
 
-Przedstaw syntetyczny podział z zakresami wersetów na kilka głównych ruchów tekstu. Werset, który tylko wprowadza mowę, pieśń albo scenę, dołącz do części, którą otwiera, np. Łk 1:67 do pierwszej strofy pieśni Zachariasza. Każdy element struktury to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu.
+Przedstaw kilka głównych ruchów tekstu z zakresami wersetów, tak by pokazać, jak kolejne części rozwijają argument, narrację albo obraz. W narracji śledź sceny, napięcie i rozwiązanie, a w dyskursie twierdzenia, uzasadnienia, wnioski i wezwania. Werset, który tylko wprowadza mowę, pieśń albo scenę, dołącz do części, którą otwiera, np. Łk 1:67 do pierwszej strofy pieśni Zachariasza.
 
-Podmiotem tego zdania jest ten, kto w tej części mówi albo działa, np. „W pierwszej strofie Zachariasz w mocy Ducha Świętego zapowiada, że…”, „Paweł nakazuje Tymoteuszowi…”, „Bóg odpowiada…”. Nie czyń podmiotem części tekstu ani jej funkcji literackiej, jak w zdaniach „strofa błogosławi Boga” albo „wzrost Jana zamyka opowieść”. Zdanie mówi prosto, co ta osoba głosi albo czyni i po co, np. zapowiada, uzasadnia polecenie, ostrzega albo wzywa do odpowiedzi. Nie streszcza treści wersetów. Nie dopisuj do elementu kolejnych zdań ani cytatów. Szczegóły przenieś do innych części, a spory i zastrzeżenia zostaw w szkielecie. Nie twórz komentarza werset po wersecie.
+Każdy punkt to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu: „ww. 3–4 — …” albo „w. 5 — …”. Podmiotem zdania jest ten, kto w tej części mówi albo działa, np. „W pierwszej strofie Zachariasz w mocy Ducha Świętego zapowiada, że…”, „Paweł nakazuje Tymoteuszowi…”, „Bóg odpowiada…”. Podmiotem nie jest część tekstu ani jej funkcja literacka, jak w zdaniach „strofa błogosławi Boga” albo „wzrost Jana zamyka opowieść”. Zdanie mówi prosto, co ta osoba głosi albo czyni i po co, np. zapowiada, uzasadnia polecenie, ostrzega albo wzywa do odpowiedzi. Nie streszcza wersetów, nie ma drugiego zdania ani cytatów. Szczegóły przenieś do innych wierszy, a spory i zastrzeżenia zostaw w szkielecie.
 
-### GMF + ORPS
+### Główne przesłanie (GMF)
 
-GMF ma być kompletne, konkretne i swoiste dla badanego tekstu. Po samym zdaniu, bez odnośnika, czytelnik znający Biblię ma rozpoznać, o który fragment Pisma chodzi. Dlatego GMF wyraża myśl w kategoriach tego tekstu. W mowie, pieśni albo liście nazywa tego, kto mówi, a w razie potrzeby także adresata. W narracji nazywa tego, kto działa, i wydarzenie. Twierdzenie tekstu wyraża przez osoby, wydarzenia lub obrazy właściwe temu fragmentowi. Ogólna prawda o Bogu, która pasuje do wielu tekstów, nie jest GMF. Ponadczasową zasadę wyprowadź dopiero w moście zastosowania. Swoistość dają osoby i twierdzenie właściwe tylko temu tekstowi, a nie dokładanie kolejnych szczegółów.
+Jedno dobre zdanie, zbudowane ze zdań Struktury, ujmuje ich wspólny sens, zamiast skleić je w listę. Odpowiada na dwa pytania: co jest głównym przedmiotem fragmentu i co autor o nim twierdzi.
 
-Zbuduj GMF ze zdań o sensie elementów Struktury, tak by ujęło ich wspólny sens, zamiast skleić je w listę. Potem wykonaj test rozpoznawalności. Zakryj odnośnik i sprawdź, czy GMF nie pasuje równie dobrze do sąsiedniej perykopy, tekstu paralelnego albo fragmentu o podobnym temacie. Dla Łk 1:67–80 są to zwłaszcza pieśń Marii (Łk 1:46–55) i słowa Symeona (Łk 2:29–35). GMF przechodzi test, gdy wskazuje wyłącznie badany fragment. Wzory użytkownika:
+GMF jest swoiste: po samym zdaniu, bez odnośnika, czytelnik znający Biblię rozpoznaje, o który fragment Pisma chodzi. Dlatego wyraża myśl w kategoriach tego tekstu. W mowie, pieśni albo liście nazywa tego, kto mówi, a w razie potrzeby adresata. W narracji nazywa tego, kto działa, i wydarzenie. Twierdzenie tekstu oddaje przez osoby, wydarzenia lub obrazy właściwe temu fragmentowi. Ogólna prawda o Bogu, która pasuje do wielu tekstów, nie jest GMF, a ponadczasowa zasada należy do mostu zastosowania. Swoistość dają osoby i twierdzenie właściwe temu tekstowi, a nie kolejne szczegóły.
+
+Test rozpoznawalności: zakryj odnośnik i sprawdź, czy GMF nie pasuje równie dobrze do sąsiedniej perykopy, tekstu paralelnego albo fragmentu o podobnym temacie. Dla Łk 1:67–80 są to zwłaszcza pieśń Marii (Łk 1:46–55) i słowa Symeona (Łk 2:29–35). GMF przechodzi test, gdy wskazuje wyłącznie badany fragment. Wzory użytkownika:
 
 - **Jo 3:1–10** — „Upamiętanie Niniwijczyków wskutek zwiastowania Jonasza prowadzi do okazania Bożego miłosierdzia”.
 - **Łk 1:67–80** — „Zachariasz prorokuje w mocy Ducha, że jego syn Jan poprzedzi zapowiedzianego w ST Mesjasza, źródło ufności, niosąc odpuszczenie grzechów i ratunek swemu ludowi”.
 
-ORPS opisuje zamysł autora wobec pierwszych adresatów i nie powtarza GMF innymi słowami. Prostymi słowami nazywa konkretne reakcje, np. pewność, przyjęcie przebaczenia, ufność albo służbę, bez wtrąceń i zastrzeżeń.
+### Oczekiwana reakcja odbiorców (ORPS)
+
+Jedno zdanie opisuje zamysł autora wobec pierwszych adresatów, a nie współczesnego czytelnika. Nie powtarza GMF innymi słowami. Prostymi słowami nazywa konkretne reakcje, np. pewność, przyjęcie przebaczenia, ufność albo służbę, bez wtrąceń i zastrzeżeń. W opowiadaniu odróżnij reakcję postaci od odpowiedzi, o którą autor zabiega u czytelników.
 
 ### Teologia biblijna
 
-Pokaż miejsce fragmentu w rozwoju przesłania Biblii. Wyjaśnij kierunek związku z innymi tekstami: wcześniejsza obietnica, rozwinięcie tematu, kontrast, wypełnienie albo skutek dzieła Chrystusa. Nie buduj argumentu sprzecznego z lokalnym komentarzem.
+Pokaż miejsce fragmentu w rozwoju przesłania Biblii. Każde powiązanie wyjaśnia kierunek związku z fragmentem: wcześniejsza obietnica, rozwinięcie tematu, kontrast, wypełnienie albo skutek dzieła Chrystusa. Gdy pozwalają na to tekst i komentarze, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa. Nie buduj argumentu sprzecznego z wyciągiem komentarza.
 
-Każde powiązanie zapisz jako osobny punkt: pogrubiony odnośnik, np. **Rdz 22:16–17**, półpauza i jedno zdanie z myślą teologii biblijnej, bez cytatów. Punkty ułóż w kolejności ksiąg biblijnych, a w obrębie księgi według rozdziałów i wersetów.
+Każde powiązanie to osobny punkt: odnośnik, spacja, pauza (—), spacja i jedno zdanie z myślą teologii biblijnej, bez cytatów, np. „Rdz 22:16–17 — Bóg przysiągł Abrahamowi…”. Punkty idą w kolejności ksiąg biblijnych, a w obrębie księgi według rozdziałów i wersetów.
 
 ### Zastosowanie
 
-Wyprowadź konkretną odpowiedź w przekonaniach, postawie lub działaniu. Zastosowanie ma wynikać z GMF i zachowywać kierunek ORPS, ale nie może ignorować różnicy między pierwotną a współczesną sytuacją.
+Zastosowanie wynika z GMF, zachowuje kierunek ORPS i nie pomija różnicy między pierwotną a współczesną sytuacją. Most od pierwszych odbiorców do dzisiejszych zostaje w szkielecie.
 
-W `5w5.md`, PDF i DOCX zapisz zastosowanie jako jasne pytania konfrontujące. Nie poprzedzaj ich zdaniami, które nakreślają kontekst, bo odbiorca zna go już z wcześniejszych części. Takie pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu sekcji 4 i kodu KAZANIE.
+W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakreślających kontekst, bo odbiorca zna go z wcześniejszych wierszy. Każda sprawa ma osobny punkt. Rozdziel pytania, które wzywają do różnych odpowiedzi, np. o wdzięczność za to, co Bóg już uczynił, i o ufność, że dopełni swoje obietnice. Drugie pytanie zostaje w tym samym punkcie tylko wtedy, gdy pogłębia pierwsze. Pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu kodu KAZANIE.
 
-Każdą sprawę zapisz w osobnym punkcie. Rozdziel pytania, które wzywają do różnych odpowiedzi, np. o wdzięczność za to, co Bóg już uczynił, i o ufność, że dopełni swoje obietnice. W jednym punkcie zostaw drugie pytanie tylko wtedy, gdy pogłębia pierwsze.
+## 3. Styl i miara
 
-## 4. Styl i miara
+- Pisz zwartą, naturalną i precyzyjną polszczyzną analityczną, a nie kaznodziejską.
+- Pisz o Bogu z czcią. We własnej prozie używaj formy „Pan Jezus”. Samo imię zostaw w cytacie EIB i w zdaniu, które orzeka o Nim tytuł, np. „Jezus jest Mesjaszem i Panem”. O działaniu Boga pisz słowami odpowiedniej wagi, np. „uczynił”, a nie „zrobił”.
+- Wyjaśniaj termin przy pierwszym użyciu. Nie eksponuj żargonu ani języków oryginalnych bez potrzeby.
+- Oddzielaj obserwację tekstu od wniosku interpretacyjnego słowami, które oddają poziom pewności. Możliwość przedstawioną w komentarzu jako niejednoznaczną zachowaj jako możliwość: „może” nie staje się „na pewno”.
+- Cytat EIB ujmij w cudzysłów „…”. Cytat spoza badanego fragmentu ma bezpośrednio po sobie odnośnik, np. „…” (2Tm 4:9). Zwrot wyróżniony, który nie jest cytatem, zapisz bez cudzysłowu. Poza cytatem pisz naturalną polszczyzną, nie składnią przekładu ani angielskiego komentarza.
+- Nie przywołuj komentatora jako autorytetu. Udokumentowany wniosek wtapiaj w wywód.
+- Nie powtarzaj obszernie `Bible.md` ani `Commentary.md`.
+- Nie dodawaj anegdot, modlitwy, apelu, serii pytań retorycznych, wstępu ani zakończenia.
+- Treść konspektu (bez tytułu i etykiet wierszy) ma 650–850 słów. Ponad 900 słów wymaga wyraźnego polecenia użytkownika.
 
-- Pisz zwartą, naturalną i precyzyjną polszczyzną analityczną, nie kaznodziejską.
-- Pisz o Bogu z czcią. W prozie własnej używaj formy „Pan Jezus”. Samo imię zostaw w cytacie EIB oraz w zdaniu, które orzeka o Nim tytuł, np. „Jezus jest Mesjaszem i Panem”. O działaniu Boga pisz słowami odpowiedniej wagi, np. „uczynił”, a nie „zrobił”.
-- Wyjaśniaj termin przy pierwszym użyciu; nie eksponuj żargonu ani języków oryginalnych bez potrzeby.
-- Oddzielaj obserwację tekstu od wniosku interpretacyjnego słowami odpowiadającymi poziomowi pewności.
-- Nie przywołuj komentatora jako autorytetu w finalnym `5w5.md`; wtapiaj udokumentowany wniosek w wywód.
-- Nie powtarzaj obszernie `Bible.md` ani lokalnego `Commentary.md`.
-- Nie dodawaj anegdot, modlitwy, apelu, serii pytań retorycznych, osobnego wstępu ani zakończenia.
-- Cel to 650–850 słów bez nagłówków. Przekroczenie 900 wymaga wyraźnego polecenia użytkownika.
-- W treści używaj odnośników `2Tm 2:20–26`; przecinek i zwykły łącznik pozostają wyłącznie w nazwie katalogu `2Tm 2,20-26`.
+## 4. Postać DOCX
 
-W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. Tytuł konspektu PDF i DOCX brzmi „Konspekt studium biblijnego – <odnośnik>”. Gdy fragment ma utrwaloną nazwę, np. Benedictus, Magnificat albo Nunc dimittis, dopisz ją w nawiasie po odnośniku: „Łk 1:67–80 (Benedictus)”. Tytuł `5w5.md` pozostaje bez nazwy. W lewej kolumnie podaj kolejno Kontekst, Strukturę, Główne przesłanie, Oczekiwaną reakcję odbiorców, Teologię biblijną i Zastosowanie. W prawej użyj krótkich punktów. W strukturze przy każdym zakresie podaj jedno zdanie o sensie części, bez streszczenia. Wiersze GMF, ORPS, Teologii biblijnej i Zastosowania zapisz według sekcji 3: GMF i ORPS po jednym pełnym zdaniu, Teologię biblijną jako punkty „odnośnik — jedno zdanie” w kolejności ksiąg, a Zastosowanie jako same pytania konfrontujące. Zachowaj kierunek argumentu, uzasadnione związki z innymi miejscami Biblii i stopień pewności tez. Konspekt ma się zmieścić na czytelnej stronie A4 i wspierać prezentację trwającą 3–5 minut.
+- Tytuł brzmi „Konspekt studium biblijnego – <odnośnik>”. Gdy fragment ma utrwaloną nazwę, np. Benedictus, Magnificat albo Nunc dimittis, dopisz ją w nawiasie: „Konspekt studium biblijnego – Łk 1:67–80 (Benedictus)”.
+- Pod tytułem stoi tylko tabela o dwóch kolumnach i sześciu wierszach z etykietami KONTEKST, STRUKTURA, GŁÓWNE PRZESŁANIE, OCZEKIWANA REAKCJA ODBIORCÓW, TEOLOGIA BIBLIJNA i ZASTOSOWANIE.
+- Wiersze Kontekst, Struktura, Teologia biblijna i Zastosowanie to listy punktowane, jeden punkt w akapicie. Zakres w Strukturze i odnośnik w Teologii biblijnej są pogrubione. GMF i ORPS to pojedyncze akapity bez listy.
 
 ## 5. Dziesięć błędów, które blokują jakość
 
-1. **TEMATY:** struktura jest listą tematów albo streszczeniem treści, a nie ruchem tekstu ujętym w jednym zdaniu o sensie każdej części.
-2. **GMF-OGÓLNE:** po samym GMF nie da się rozpoznać fragmentu, bo podaje ogólną prawdę bez mówiącego, osób, wydarzenia lub obrazu tego tekstu, albo GMF pomija główną część badanego tekstu.
+1. **TEMATY:** Struktura jest listą tematów albo streszczeniem treści, a nie ruchem tekstu ujętym w jednym zdaniu o sensie każdej części.
+2. **GMF-OGÓLNE:** po samym GMF nie da się rozpoznać fragmentu, bo GMF podaje ogólną prawdę bez mówiącego, osób, wydarzenia lub obrazu tego tekstu, albo pomija główną część tekstu.
 3. **GMF-LISTA:** GMF skleja szczegóły bez nadrzędnego twierdzenia.
 4. **ORPS-APLIKACJA:** ORPS mówi już o współczesnym czytelniku.
 5. **BRAK-KOTWICY:** teza egzegetyczna nie ma oparcia w wersecie ani komentarzu.
@@ -100,7 +112,7 @@ W `5w5.pdf` streść gotowe opracowanie w dwóch kolumnach. Tytuł konspektu PDF
 
 Pięć wzorców korekty:
 
-- `GMF-OGÓLNE` — źle: „Wierny obietnicom Bóg już nawiedził swój lud w Zbawcy z domu Dawida…”, czyli ogólna prawda bez mówiącego, która pasuje też do pieśni Marii i słów Symeona; dobrze: wzór dla Łk 1:67–80 z sekcji 3, który nazywa Zachariasza, Jana i Mesjasza.
+- `GMF-OGÓLNE` — źle: „Wierny obietnicom Bóg już nawiedził swój lud w Zbawcy z domu Dawida…”, czyli ogólna prawda bez mówiącego, która pasuje też do pieśni Marii i słów Symeona; dobrze: wzór dla Łk 1:67–80 z sekcji 2, który nazywa Zachariasza, Jana i Mesjasza.
 - `KALKA` — źle: „Paweł mówi Tymoteuszowi oczyszczać siebie”; dobrze: „Paweł nakazuje Tymoteuszowi dbać o czystość życia”.
 - `NADINTERPRETACJA` — źle: „drewniane naczynia to fałszywi nauczyciele”; dobrze: „tekst nie rozstrzyga tożsamości naczyń niezaszczytnych”.
 - `KANON-LISTA` — źle: „por. Rz 9:21; 2 Kor 4:7”; dobrze: „Rz 9:21 używa podobnego obrazu dla innego celu, dlatego nie narzuca znaczenia temu fragmentowi”.
@@ -112,24 +124,27 @@ Pięć wzorców korekty:
 2. Czy każde twierdzenie o znaczeniu tekstu ma kotwicę i zachowuje stopień pewności źródła?
 3. Czy ta część wykonuje własne zadanie, zamiast przejmować rolę innej części albo powtarzać jej treść?
 
-## 7. Protokół niezależnej recenzji
+## 7. Recenzja
 
-Recenzent nie edytuje plików. Najpierw odpowiada na pięć pytań:
+Recenzent najpierw odpowiada na pięć pytań:
 
-1. Czy podział obejmuje każdy werset, a każdy element jednym zdaniem ujmuje sens części w ruchu tekstu, z mówiącym lub działającym jako podmiotem, bez streszczania?
+1. Czy podział obejmuje każdy werset, a każdy punkt jednym zdaniem ujmuje sens części w ruchu tekstu, z mówiącym lub działającym jako podmiotem, bez streszczania?
 2. Czy GMF wynika ze Struktury, jednym dobrym zdaniem wyraża sens całego fragmentu, a nie listę szczegółów, i czy po samym GMF, bez odnośnika, rozpoznasz badany fragment?
 3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
 4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
 5. Czy powiązania kanoniczne oraz most zastosowania wynikają z GMF?
 
-Zgłasza najwyżej ustalony dla fazy limit problemów, po jednym w wierszu:
+Recenzja ma dwa rodzaje:
+
+- **Recenzja szkieletu** ocenia szkielet wobec `Bible.md`, `Commentary.md` i tego standardu. Zgłasza najwyżej 10 problemów.
+- **Przegląd dryfu** porównuje eksport gotowego konspektu z punktami zatwierdzonego szkieletu i źródłami, a przy korekcie także ze stanem bazowym. Tezę spoza szkieletu wiąże z kotwicą albo zgłasza jako `BRAK-KOTWICY`. Zmianę sensu, zakresu lub pewności GMF zgłasza kodem `DRYF-GMF`. Zgłasza najwyżej 12 problemów.
+
+Problemy wypisuje po jednym w wierszu. Używa kodów z sekcji 5, kodu `DRYF-GMF` i kodu `ZASADA` dla naruszenia reguły z §2–4, którego nie obejmuje żaden inny kod. Nie dopisuje uwag dla wypełnienia limitu.
 
 ```text
 [miejsce] KOD | problem | kotwica albo BRAK | konieczna korekta
 ```
 
-Używa wyłącznie kodów z sekcji 5 oraz kodów fazowych jawnie podanych w skillu. Kończy dokładnie jedną linią: `WERDYKT: PRZESZEDŁ`, gdy nie pozostał problem wymagający zmiany, albo `WERDYKT: WYMAGA POPRAWEK`. Pusty raport nie zastępuje werdyktu.
-
 ## 8. Utrzymanie standardu
 
-Lista w sekcji 5 ma zawsze dziesięć pozycji. Nowy błąd trafia do niej dopiero po wystąpieniu w co najmniej dwóch opracowaniach i zastępuje pozycję najmniej użyteczną. Jednorazową korektę napraw w tekście, nie rozbudowuj przez nią workflow.
+Lista w sekcji 5 ma zawsze dziesięć pozycji. Nowy błąd trafia do niej dopiero po wystąpieniu w co najmniej dwóch opracowaniach i zastępuje pozycję najmniej użyteczną. Jednorazową korektę napraw w tekście, a nie przez rozbudowę standardu.

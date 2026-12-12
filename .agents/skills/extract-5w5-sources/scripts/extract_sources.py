@@ -13,7 +13,7 @@ from typing import Any
 
 
 # Domyślny katalog nadrzędny opracowań 5w5 (względem katalogu roboczego).
-# Kazania zapisuje się z opcją --output-root kazania.
+# Kazanie korzysta ze źródeł katalogu 5w5 tego samego fragmentu.
 DEFAULT_OUTPUT_ROOT = Path("5w5")
 
 BOOK_ALIASES: dict[str, tuple[str, ...]] = {
@@ -444,7 +444,7 @@ def parse_args() -> argparse.Namespace:
         "--output-root",
         type=Path,
         default=DEFAULT_OUTPUT_ROOT,
-        help="Katalog nadrzędny katalogów ksiąg: domyślnie 5w5, dla kazań kazania.",
+        help="Katalog nadrzędny katalogów ksiąg (domyślnie 5w5).",
     )
     parser.add_argument(
         "--commentary-alias",

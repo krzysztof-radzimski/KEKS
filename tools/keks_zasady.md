@@ -2,38 +2,70 @@
 
 Kazanie przekazuje słuchaczom to, co Bóg mówi przez daną perykopę. Słuchacz ma zrozumieć główne przesłanie tekstu i mieć podstawę do odpowiedzi. Sam tekst koryguje przekonania kaznodziei, wyznacza tok kazania i nadaje wagę jego częściom.
 
-## 1. Przeczytaj tekst z myślą o pierwszych odbiorcach
+## 1. Podstawa: dopracowane 5w5
 
-Zacznij od własnych obserwacji w EIB. Zobacz, kto mówi, do kogo, w jakiej sytuacji i co się zmienia. Zwróć uwagę na powtórzenia, spójniki, kontrasty, zmiany mówiącego i punkt kulminacyjny. Następnie zapytaj, dlaczego autor użył właśnie tej formy, umieścił tę część właśnie tutaj i dokąd prowadzi odbiorcę. Rozstrzygnięcia konfrontuj z kilkoma komentarzami w Logos, zaczynając od serii, którym użytkownik nadał priorytet. Pytania trudne lub sporne zadaj w Study Assistant w trybie Research, a jego tropy sprawdź w komentarzach. Gdy świadectwa pozwalają na kilka odczytań, przedstaw rację wybranego odczytania i zaznacz jego pewność.
+Kazanie powstaje z dopracowanego konspektu 5w5 tej samej perykopy. Jego sześć wierszy to pięć elementów przygotowania z sesji KEKS, opisanych w §2 `tools/styl_5w5.md`. Kazanie przejmuje je i rozwija do mówienia:
 
-| Pięć elementów przygotowania z sesji KEKS | Co ustalić w szkielecie |
+| Wiersz 5w5 | Co z niego wynika dla kazania |
 | --- | --- |
-| Kontekst | Granice perykopy, gatunek, poprzedni i następny fragment, miejsce w księdze oraz te dane historyczne, które wyjaśniają jej sens. Inaczej czyta się list, inaczej opowiadanie z wplecioną modlitwą. |
-| Struktura | Zakresy wersetów, główna myśl i funkcja każdej części oraz ich związek. W narracji śledź sceny, napięcie i rozwiązanie. W dyskursie śledź twierdzenia, uzasadnienia, wnioski i wezwania. |
-| Główne przesłanie i oczekiwana reakcja | Jedno konkretne zdanie o tym, co autor mówi w całym fragmencie, oraz osobne zdanie o tym, do jakiej odpowiedzi prowadzi pierwszych odbiorców. W opowiadaniu odróżnij reakcję postaci od odpowiedzi, o którą autor zabiega u czytelników. |
-| Teologia biblijna | Miejsce perykopy w historii zbawienia oraz wynikający z niej związek z osobą i dziełem Pana Jezusa. Wskaż teksty, które ten związek uzasadniają. |
-| Zastosowanie | Co stanowi odpowiednik pierwotnej odpowiedzi u dzisiejszych słuchaczy. Nazwij wspólną potrzebę lub sytuację, istotną różnicę między odbiorcami oraz oczekiwany krok wiary, przemiany myślenia lub działania. |
+| Kontekst | Kontekst podany po czytaniu w takim zakresie, w jakim pozwala zobaczyć scenę i jej stawkę. |
+| Struktura | Kolejne części kazania, ich zakresy wersetów i wagi. |
+| Główne przesłanie | Główna myśl tekstu podana po kontekście oraz główna myśl kazania dla dzisiejszych słuchaczy. |
+| Oczekiwana reakcja odbiorców | Kierunek odpowiedzi, o którą kazanie zabiega u słuchaczy. |
+| Teologia biblijna | Droga do Chrystusa i nieliczne miejsca Pisma, które pogłębiają tok perykopy. |
+| Zastosowanie | Wspólna potrzeba albo sytuacja, istotna różnica między odbiorcami i oczekiwany krok wiary, zmiany myślenia lub działania. |
+
+Przed szkieletem przeczytaj perykopę w EIB z myślą o pierwszych odbiorcach. Zobacz, kto mówi, do kogo, w jakiej sytuacji i co się zmienia. Zwróć uwagę na powtórzenia, spójniki, kontrasty, zmiany mówiącego i punkt kulminacyjny. Zapytaj, dlaczego autor użył właśnie tej formy, umieścił tę część właśnie tutaj i dokąd prowadzi odbiorcę. Konfrontuj spostrzeżenia z wyciągami w `Commentary.md`.
+
+Kazanie rozwija 5w5, ale go nie zmienia. Gdy tekst albo komentarze podważają któryś wiersz konspektu, nie odchodź od niego po cichu ani w szkielecie, ani w kazaniu. Opisz rozbieżność ze źródłem i uzyskaj decyzję użytkownika.
 
 „Podróż w czasie” prowadzi od fragmentu do jego pierwszych odbiorców i dopiero potem do obecnych. Zapisz, dlaczego ten sam zamysł autora uzasadnia współczesne zastosowanie. Zwróć uwagę, czy przyjście Chrystusa zmienia sposób zastosowania, zwłaszcza gdy tekst mówi o obrzędzie, prawie lub obietnicy w konkretnym przymierzu.
 
 Gdy perykopa mówi wprost o Chrystusie, objaśnij jej własny obraz Jego osoby i dzieła. W pozostałych tekstach prześledź uzasadnioną drogę, np. obietnicę i wypełnienie, wątek rozwijany w kanonie albo typ potwierdzony przez kontekst biblijny. Wyjaśnij przejście jednym czytelnym krokiem lub krótkim łańcuchem kroków. Związek może być pośredni. Granicę typologii wyznaczają wskazane teksty.
 
-## 2. Zbuduj szkielet kazania
+## 2. Szkielet kazania
 
-1. Zapisz w `szkielet.md` odnośnik, wyniki pięciu elementów przygotowania oraz jednozdaniową **główną myśl kazania** dla dzisiejszych słuchaczy. To mówione sformułowanie głównej myśli tekstu, które zachowuje jego sens i cel.
-2. Przełóż strukturę perykopy na kolejne części kazania. Dla każdej zapisz wersety, wkład w główną myśl, potrzebne objaśnienie i kierunek zastosowania. Podaj orientacyjny udział części w czasie objaśnienia tekstu i jego uzasadnienie. Udziały sumują się do 100%; wprowadzenie, czytanie i domknięcie liczysz osobno. Rolę w tekście, zwłaszcza przygotowanie i kulminację, traktuj jako ważniejszą niż liczbę wersetów. Zaplanuj też wprowadzenie: pytanie, sytuację albo obraz otwarcia oraz pytania, które poprowadzą do czytania.
-3. Do istotnych twierdzeń egzegetycznych, historycznych i teologicznych dopisz kotwice. Użyj krótkiego rejestru z polami **teza, werset, komentarze z sekcją, poziom pewności i część kazania**. Ważną tezę opieraj na więcej niż jednym komentarzu, jeśli biblioteka na to pozwala. Gdy komentarze się różnią, zapisz stanowiska i rację wyboru. Dla syntezy dopisz krok rozumowania. Dla hipotezy nazwij, co jest przypuszczeniem.
-4. Zapisz planowane cytaty biblijne spoza czytania z odnośnikami w formie `„treść cytatu” (Jo 3:10)`. Przy trudnym słowie lub obrazie zapisz, jak objaśnisz go słuchaczom, jeśli bez objaśnienia by się zgubili. Przytoczenia EIB pobieraj znakowo z `Bible.json`.
+`szkielet.md` zawiera:
 
-## 3. Napisz do wygłoszenia
+1. Odnośnik, zamówienie (okazja, czas wygłoszenia, słuchacze) i przyjęte założenia.
+2. Pięć elementów przejętych z 5w5 wraz z uzupełnieniami z lektury i rozstrzygniętymi rozbieżnościami.
+3. Jednozdaniową **główną myśl kazania** dla dzisiejszych słuchaczy, czyli mówione sformułowanie GMF, które zachowuje jego sens i cel, oraz planowaną odpowiedź słuchaczy.
+4. Plan części kazania. Dla każdej zapisz wersety, wkład w główną myśl, potrzebne objaśnienie, kierunek zastosowania i orientacyjny udział w czasie objaśnienia z uzasadnieniem. Udziały sumują się do 100%. Wprowadzenie, czytanie, kontekst po czytaniu i domknięcie liczysz osobno. Rola części w tekście, zwłaszcza przygotowanie i kulminacja, waży więcej niż liczba wersetów. Zaplanuj też wprowadzenie: pytanie, sytuację albo obraz otwarcia i pytania, które poprowadzą do czytania.
+5. Rejestr tez z polami **teza, werset, komentarze z sekcją, poziom pewności i część kazania**, a przy rozbieżności komentarzy także z ich stanowiskami i racją wyboru. Ważną tezę opieraj na więcej niż jednym komentarzu, jeśli biblioteka na to pozwala. Dla syntezy dopisz krok rozumowania, a dla hipotezy nazwij, co jest przypuszczeniem.
+6. Planowane cytaty spoza czytania w postaci `„treść cytatu” (Jo 3:10)`. Przy trudnym słowie lub obrazie zapisz, jak objaśnisz go słuchaczom, jeśli bez objaśnienia by się zgubili.
+7. Kwerendy Study Assistant: pytanie, tryb, zakres i link do rozmowy.
 
-Podaj tytuł, wprowadzenie, całą perykopę pod nagłówkiem `## Czytanie`, objaśnienie tekstu według szkieletu i krótkie domknięcie. Treść czytania skopiuj z `Bible.md` od pierwszego wersetu lub nagłówka rozdziału. Przed każdą niepustą linią postaw `> `. Zachowaj numery wersetów i nagłówki `## Rozdział …` przy zakresie przekraczającym rozdział. Zapowiedź czytania umieść przed nagłówkiem.
+## 3. Kazanie do wygłoszenia
 
-**Wprowadzenie.** Od pierwszego zdania wprowadź słuchacza w sprawę, o której mówi perykopa. Użyj pytania, sytuacji albo obrazu, który dotyka tej samej potrzeby. Nie zaczynaj od formułki powitalnej ani od zapowiedzi, o czym będzie kazanie. Kontekst historyczny podaj w takim zakresie, w jakim pozwala zobaczyć scenę i jej stawkę. Pytania mają obudzić głód usłyszenia tekstu. Przed czytaniem nie streszczaj toku kazania i nie podawaj jego głównej myśli. Niech wyrośnie z objaśnienia.
+### Układ DOCX
 
-**Objaśnienie i zastosowanie.** Objaśniaj tylko to, co pomaga słuchaczowi usłyszeć tok i konsekwencje tekstu. Słuchacz ma wiedzieć, kiedy mówi tekst, a kiedy kaznodzieja wyciąga wniosek, parafrazuje albo ilustruje. Pokazuj to konstrukcją zdania: cytatem z odnośnikiem, opisem tego, co robi autor, a potem zwrotem do słuchacza. Etykiety w rodzaju „to mój wniosek” są zbędne. Cytaty EIB poza czytaniem oznacz cudzysłowem i pełnym odnośnikiem bezpośrednio po nim. Inne miejsca Pisma przywołuj oszczędnie. Wybierz kilka, które pogłębiają tok perykopy, zamiast budować łańcuch dowodów. Przeplataj objaśnienie i zastosowanie tam, gdzie pomaga to śledzić tekst. Jeśli potrzebna jest ilustracja, niech objaśnia konkretną myśl i nie pomniejsza powagi tekstu. Spory i stopnie pewności zostają w szkielecie. W prozie oznacz niepewność jednym słowem i racją z tekstu. Drugie odczytanie podaj tylko wtedy, gdy zmienia sens dla słuchacza. W razie braku innych wskazań pisz dla słuchaczy polskiego zboru baptystycznego, zgodnie z kontekstem projektu „Mt”.
+Kazanie ma kolejno:
 
-**Rejestr.** Kazanie mówi o sprawach ostatecznych i ma ich ciężar. Pisz do dorosłych, którzy myślą, a nie do dzieci prowadzonych za rękę. Zwykła polszczyzna nie znaczy uproszczona. Używaj konkretnych rzeczowników, mocnych czasowników i obrazów z samego tekstu i jego świata. Mieszaj długość zdań. Krótkie niech uderzają, dłuższe niech prowadzą tok myśli. Tam, gdzie tekst stawia wymaganie, mów wprost do sumienia słuchacza. Siła ma pochodzić z tekstu, z jego słów, powtórzeń i napięć, a nie z przymiotników i wykrzykników. Unikaj wzorców, które zamieniają kazanie w pogadankę:
+1. Tytuł kazania w stylu Title.
+2. Fragment w stylu Subtitle: pełna nazwa księgi z pola `bname` w `Bible.json` i odnośnik, np. „Dzieje Apostolskie 20:17–38”.
+3. Wprowadzenie w akapitach stylu Normal, bez nagłówka. Ostatnie zdanie zapowiada czytanie.
+4. Nagłówek „Czytanie” w stylu Heading 2, a pod nim całą perykopę z `Bible.md`: akapit na werset w stylu Quote, z pogrubionym numerem wersetu, spacją i tekstem wersetu. Przy perykopie z kilku rozdziałów przed wersetami rozdziału stoi akapit „Rozdział N” w tym samym stylu. W tym bloku nie ma nic innego: cudzysłowu, odnośnika ani komentarza.
+5. Nagłówek „Kontekst” (Heading 2) i część z kontekstem oraz główną myślą tekstu.
+6. Części objaśnienia według planu, każda pod własnym nagłówkiem w stylu Heading 2. Nagłówkiem może być krótkie słowo z tekstu.
+7. Krótkie domknięcie pod własnym nagłówkiem.
+
+### Wprowadzenie
+
+Od pierwszego zdania wprowadź słuchacza w sprawę, o której mówi perykopa. Użyj pytania, sytuacji albo obrazu, który dotyka tej samej potrzeby. Nie zaczynaj od formułki powitalnej ani od zapowiedzi, o czym będzie kazanie. Pytania mają obudzić głód usłyszenia tekstu. Przed czytaniem podaj najwyżej jedno zdanie o tym, kto stoi w scenie. Nie podawaj tła historycznego, toku kazania ani jego głównej myśli.
+
+### Kontekst i główna myśl
+
+Po czytaniu podaj kontekst historyczny potrzebny, by zobaczyć scenę i jej stawkę. Zamknij tę część jednym akapitem, który zgrabnie podaje główną myśl tekstu na podstawie GMF z 5w5, bez etykiety w rodzaju „główna myśl brzmi” i bez refrenu.
+
+### Objaśnienie i zastosowanie
+
+Objaśniaj tylko to, co pomaga słuchaczowi usłyszeć tok i konsekwencje tekstu. Słuchacz ma wiedzieć, kiedy mówi tekst, a kiedy kaznodzieja wyciąga wniosek, parafrazuje albo ilustruje. Pokazuj to konstrukcją zdania: cytatem z odnośnikiem, opisem tego, co robi autor, a potem zwrotem do słuchacza. Cytat EIB spoza czytania ujmij w cudzysłów „…” i bezpośrednio po nim podaj pełny odnośnik. Inne miejsca Pisma przywołuj oszczędnie. Wybierz kilka, które pogłębiają tok perykopy, zamiast budować łańcuch dowodów.
+
+Przeplataj objaśnienie i zastosowanie tam, gdzie pomaga to śledzić tekst. Ilustracja ma objaśniać konkretną myśl i nie pomniejszać powagi tekstu. Spory i stopnie pewności zostają w szkielecie. W prozie oznacz niepewność jednym słowem i racją z tekstu. Drugie odczytanie podaj tylko wtedy, gdy zmienia sens dla słuchacza. W razie braku innych wskazań pisz dla słuchaczy polskiego zboru baptystycznego, zgodnie z kontekstem projektu „Mt”.
+
+### Rejestr
+
+Kazanie mówi o sprawach ostatecznych i ma ich ciężar. Pisz do dorosłych, którzy myślą, a nie do dzieci prowadzonych za rękę. Zwykła polszczyzna nie znaczy uproszczona. Używaj konkretnych rzeczowników, mocnych czasowników i obrazów z samego tekstu i jego świata. Mieszaj długość zdań: krótkie niech uderzają, a dłuższe prowadzą tok myśli. Tam, gdzie tekst stawia wymaganie, mów wprost do sumienia słuchacza. Siła ma pochodzić z tekstu, z jego słów, powtórzeń i napięć, a nie z przymiotników i wykrzykników. Unikaj wzorców, które zamieniają kazanie w pogadankę:
 
 - formułek na otwarcie i zapowiedzi typu „zobaczmy”, „spójrzmy”, „zauważcie”, „teraz dochodzimy do…”;
 - etykiet nad własnymi zdaniami, np. „to mój wniosek”, „pójdę krok dalej”, „uwaga, żeby nie przesadzić”;
@@ -42,16 +74,18 @@ Podaj tytuł, wprowadzenie, całą perykopę pod nagłówkiem `## Czytanie`, obj
 - tłumaczenia oczywistości i protekcjonalnego tonu;
 - streszczenia całego kazania i wyliczanki napomnień w zakończeniu.
 
-Kazanie ekspozycyjne objaśnia tekst, a nie referuje literatury. Nie jest wykładem ani midraszem i nie mówi tak o sobie. W prozie nie wymieniaj komentatorów ani tytułów komentarzy. Nie powołuj się też na „komentatorów”, „egzegetów” czy „badaczy”. Wniosek z komentarzy wyraź jako objaśnienie tekstu, oparte na tym, co słuchacz może sprawdzić w Biblii: w słowach perykopy, w jej kontekście i w miejscach paralelnych. Źródło takiego wniosku zostaje w rejestrze tez i w `Commentary.md`. Gdy tekst dopuszcza kilka odczytań, powiedz to własnymi słowami, bez nazwisk. Dosłowny cytat pozabiblijny innego rodzaju, np. z pieśni lub wyznania wiary, przypisz krótko autorowi albo dokumentowi.
+### Źródła w prozie
 
-Przy lekturze na głos sprawdź, czy po jednym usłyszeniu wiadomo, kto mówi i jak kolejna myśl wynika z poprzedniej. Przejścia mają wynikać z ruchu tekstu, a nie z zapowiedzi. Zachowaj celowy rytm, stopniowanie i puentę. Dopasuj długość do perykopy i zleconego czasu. Orientacyjny pomiar 145 słów na minutę z czytaniem służy planowaniu. Tempo z pauzami najlepiej sprawdzić próbą wygłoszenia.
+Kazanie ekspozycyjne objaśnia tekst, a nie referuje literatury. Nie jest wykładem ani midraszem i nie mówi tak o sobie. Nie wymieniaj komentatorów ani tytułów komentarzy i nie powołuj się na „komentatorów”, „egzegetów” czy „badaczy”. Wniosek z komentarzy wyraź jako objaśnienie tekstu, które słuchacz może sprawdzić w Biblii: w słowach perykopy, w jej kontekście i w miejscach paralelnych. Źródło wniosku zostaje w rejestrze tez i w `Commentary.md`. Gdy tekst dopuszcza kilka odczytań, powiedz to własnymi słowami, bez nazwisk. Dosłowny cytat pozabiblijny innego rodzaju, np. z pieśni lub wyznania wiary, przypisz krótko autorowi albo dokumentowi.
 
-## 4. Przejrzyj plan i gotową prozę
+### Próba wygłoszenia
 
-- **Przed prozą (R0).** Porównaj plan z EIB i lokalnymi wyciągami. Sprawdź każdy składnik głównego przesłania i reakcji pierwszych odbiorców. Oceń zakresy i proporcje, podstawę ważnych tez, przejście do Chrystusa i współczesnej odpowiedzi. Sprawdź, czy ważne tezy opierają się na komentarzach z priorytetowych serii i czy rozbieżności między nimi zostały rozstrzygnięte z podaniem racji. Zwróć krótki werdykt „przeszedł” lub „wymaga poprawek” z konkretnymi miejscami i podstawą uwag.
-- **Po prozie.** Porównaj `Kazanie.md` ze szkieletem poddanym recenzji. Zbadaj, czy nie zmieniły się sens, stopień pewności ani nacisk w głównej myśli i kolejnych częściach. Zmianę udziału części o ponad 10 punktów procentowych potraktuj jako sygnał do uzasadnienia. Nowe lub zmienione tezy powiąż ze źródłami. Oceń też wierność teologiczną, zastosowanie i naturalność mowy. Sprawdź, czy proza nie powołuje się na komentatorów i nie brzmi jak wykład. Oceń rejestr i siłę według sekcji 3. Wskaż zdania, które brzmią jak pogadanka, szkolna lekcja albo tekst generowany. Wskaż też wstęp, który streszcza, zamiast budzić głód tekstu. Przy istotnym braku wróć do odpowiedniego miejsca w szkielecie albo prozie i ponów kontrolę.
+Przy lekturze na głos sprawdź, czy po jednym usłyszeniu wiadomo, kto mówi i jak kolejna myśl wynika z poprzedniej. Przejścia mają wynikać z ruchu tekstu, a nie z zapowiedzi. Zachowaj celowy rytm, stopniowanie i puentę. Dopasuj długość do perykopy i zleconego czasu. Orientacyjne 145 słów na minutę z czytaniem służy planowaniu, a tempo z pauzami najlepiej sprawdzić próbą wygłoszenia.
 
-Mechaniczna bramka sprawdza katalog, lokalne źródła, pełne czytanie i oznaczone cytaty. W prozie wykrywa też nazwiska autorów wyciągu oraz słowa „komentator”, „komentarz”, „egzegeta” i „wykład”. Ostrzega przed formułką na otwarcie, typowymi zapowiedziami, etykietami nad własnymi zdaniami i pytaniami z gotową odpowiedzią. Siły prozy nie da się sprawdzić mechanicznie, dlatego ocenia ją recenzja. Recenzja obejmuje również inne przytoczenia, rolę ilustracji, zasadność wniosków oraz wierność wobec tekstu i komentarzy.
+## 4. Recenzja planu i prozy
+
+- **Przed prozą (R0).** Porównaj szkielet z konspektem 5w5, EIB i wyciągami. Sprawdź, czy pięć elementów odpowiada konspektowi, a każda różnica ma decyzję użytkownika. Sprawdź każdy składnik głównego przesłania i reakcji pierwszych odbiorców. Oceń zakresy i proporcje, podstawę ważnych tez, przejście do Chrystusa i współczesnej odpowiedzi. Sprawdź, czy ważne tezy opierają się na komentarzach z priorytetowych serii i czy rozbieżności między nimi zostały rozstrzygnięte z podaniem racji. Przy każdej uwadze podaj konkretne miejsce i jej podstawę.
+- **Po prozie.** Porównaj eksport tekstu kazania z zatwierdzonym szkieletem. Zbadaj, czy nie zmieniły się sens, stopień pewności ani nacisk w głównej myśli i kolejnych częściach. Zmianę udziału części o ponad 10 punktów procentowych potraktuj jako sygnał do uzasadnienia. Nowe lub zmienione tezy powiąż ze źródłami. Sprawdź kolejność części z §3, inne przytoczenia, rolę ilustracji, wierność teologiczną, zastosowanie i naturalność mowy. Sprawdź, czy proza nie powołuje się na komentatorów i nie brzmi jak wykład. Oceń rejestr i siłę według §3 i wskaż konkretne zdania, które brzmią jak pogadanka, szkolna lekcja albo tekst generowany, oraz wstęp, który streszcza, zamiast budzić głód tekstu.
 
 ## Pochodzenie metody
 

@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from docx_builder import STUDY_LABELS, paragraph, table, write_docx, write_study
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +28,16 @@ def load_module():
 
 qa = load_module()
 
+TITLE = "Konspekt studium biblijnego – 2Tm 2:1–2"
+VALID_ROWS = {
+    "KONTEKST": ["Krótki kontekst fragmentu."],
+    "STRUKTURA": ["ww. 1–2 — Autor przekazuje Tymoteuszowi polecenie."],
+    "GŁÓWNE PRZESŁANIE": ["Autor przekazuje główną myśl fragmentu."],
+    "OCZEKIWANA REAKCJA ODBIORCÓW": ["Pierwotni odbiorcy mieli odpowiedzieć wiernością."],
+    "TEOLOGIA BIBLIJNA": ["Dz 1:1 — Fragment wpisuje się w przesłanie Biblii."],
+    "ZASTOSOWANIE": ["Czy zachowujesz kierunek pierwotnej odpowiedzi?"],
+}
+
 
 class QaFixture:
     def __init__(self, base: Path):
@@ -33,9 +47,10 @@ class QaFixture:
         bible = {
             "books": {
                 "2Tm": {
-                    "chapters": {"2": {"1": "Pierwszy werset.", "2": "Drugi werset."}}
+                    "bnumber": 55,
+                    "chapters": {"2": {"1": "Pierwszy werset.", "2": "Drugi werset."}},
                 },
-                "Dz": {"chapters": {"1": {"1": "Tekst z Dziejów."}}},
+                "Dz": {"bnumber": 44, "chapters": {"1": {"1": "Tekst z Dziejów."}}},
             }
         }
         (base / "Bible.json").write_text(
@@ -69,10 +84,12 @@ class QaFixture:
         (self.fragment / "Commentary.md").write_text(
             local_commentary, encoding="utf-8"
         )
-        (self.fragment / "5w5.pdf").write_bytes(b"%PDF-1.7\n")
-        self.write_document()
+        self.outline = base / "szkielet.md"
+        self.study = self.fragment / "2Tm 2,1-2 - 5w5.docx"
+        self.write_outline()
+        self.write_study()
 
-    def write_document(self, extra: str = "") -> None:
+    def write_outline(self, extra: str = "") -> None:
         document = f"""# 2Tm 2:1–2 — 5w5
 
 ## 1. Kontekst
@@ -97,11 +114,30 @@ Fragment wpisuje się w przesłanie Biblii.
 
 Współczesny czytelnik zachowuje kierunek pierwotnej odpowiedzi. {extra}
 """
-        (self.fragment / "5w5.md").write_text(document, encoding="utf-8")
+        self.outline.write_text(document, encoding="utf-8")
+
+    def replace_outline(self, old: str, new: str) -> None:
+        text = self.outline.read_text(encoding="utf-8")
+        assert old in text, old
+        self.outline.write_text(text.replace(old, new), encoding="utf-8")
+
+    def write_study(self, title: str = TITLE, **changes: list[str]) -> None:
+        """Zmiany wierszy podaje się nazwami: context, structure, gmf, orps, theology, application."""
+        keys = dict(zip(
+            ("context", "structure", "gmf", "orps", "theology", "application"), STUDY_LABELS
+        ))
+        rows = dict(VALID_ROWS)
+        for key, items in changes.items():
+            rows[keys[key]] = items
+        write_study(self.study, title, rows)
 
 
 def errors(issues):
     return [issue for issue in issues if issue.level == "BŁĄD"]
+
+
+def codes(issues):
+    return [issue.code for issue in issues]
 
 
 class QaTests(unittest.TestCase):
@@ -112,30 +148,31 @@ class QaTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def validate(self, phase: str = "final"):
+    def validate(self, phase: str = "final", **options):
+        if phase == "outline":
+            options.setdefault("document_path", self.fixture.outline)
         return qa.validate_fragment(
             self.fixture.root,
             self.fixture.fragment,
             phase=phase,
             commentary_path=self.fixture.commentary_source,
+            **options,
         )
 
+    def outline_errors(self, extra: str):
+        self.fixture.write_outline(extra)
+        return codes(errors(self.validate("outline")))
+
+    # ------------------------------------------------------------ źródła
+
     def test_valid_fixture_has_no_hard_errors(self):
-        self.assertEqual(errors(self.validate()), [])
+        for phase in ("sources", "outline", "final"):
+            with self.subTest(phase=phase):
+                self.assertEqual(errors(self.validate(phase)), [])
 
     def test_sources_phase_does_not_require_document(self):
-        (self.fixture.fragment / "5w5.md").unlink()
-        (self.fixture.fragment / "5w5.pdf").unlink()
+        self.fixture.study.unlink()
         self.assertEqual(errors(self.validate("sources")), [])
-
-    def test_final_phase_requires_a_pdf(self):
-        path = self.fixture.fragment / "5w5.pdf"
-        path.unlink()
-        self.assertIn("PDF001", [issue.code for issue in errors(self.validate())])
-        self.assertEqual(errors(self.validate("outline")), [])
-
-        path.write_text("# 5w5", encoding="utf-8")
-        self.assertIn("PDF002", [issue.code for issue in errors(self.validate())])
 
     def test_default_validation_uses_attributed_local_commentary(self):
         path = self.fixture.fragment / "Commentary.md"
@@ -157,57 +194,17 @@ class QaTests(unittest.TestCase):
                 issues = qa.validate_fragment(
                     self.fixture.root, self.fixture.fragment, phase="sources"
                 )
-                self.assertEqual([issue.code for issue in errors(issues)], expected_codes)
-
-    def test_outline_can_validate_external_correction_plan(self):
-        target = self.fixture.fragment / "5w5.md"
-        original = target.read_text(encoding="utf-8")
-        plan = Path(self.temp.name) / "outline.md"
-        plan.write_text(original, encoding="utf-8")
-
-        target.write_text(
-            original.replace("## 5. Zastosowanie", "### Zastosowanie"),
-            encoding="utf-8",
-        )
-        issues = qa.validate_fragment(
-            self.fixture.root,
-            self.fixture.fragment,
-            phase="outline",
-            document_path=plan,
-            commentary_path=self.fixture.commentary_source,
-        )
-
-        self.assertEqual(errors(issues), [])
-        self.assertIn("### Zastosowanie", target.read_text(encoding="utf-8"))
-
-    def test_external_correction_plan_is_really_validated(self):
-        plan = Path(self.temp.name) / "outline.md"
-        plan.write_text(
-            (self.fixture.fragment / "5w5.md")
-            .read_text(encoding="utf-8")
-            .replace("## 5. Zastosowanie", "### Zastosowanie"),
-            encoding="utf-8",
-        )
-
-        issues = qa.validate_fragment(
-            self.fixture.root,
-            self.fixture.fragment,
-            phase="outline",
-            document_path=plan,
-            commentary_path=self.fixture.commentary_source,
-        )
-
-        self.assertIn("DOC001", [issue.code for issue in errors(issues)])
+                self.assertEqual(codes(errors(issues)), expected_codes)
 
     def test_changed_bible_text_is_rejected(self):
         path = self.fixture.fragment / "Bible.md"
         path.write_text(path.read_text(encoding="utf-8").replace("Pierwszy", "Zmieniony"), encoding="utf-8")
-        self.assertIn("BIB001", [issue.code for issue in errors(self.validate())])
+        self.assertIn("BIB001", codes(errors(self.validate())))
 
     def test_changed_commentary_text_is_rejected(self):
         path = self.fixture.fragment / "Commentary.md"
         path.write_text(path.read_text(encoding="utf-8").replace("Trzecia", "Zmieniona"), encoding="utf-8")
-        self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM002", codes(errors(self.validate())))
 
     def test_unmarked_terminal_commentary_cut_is_rejected(self):
         path = self.fixture.commentary_source
@@ -215,83 +212,7 @@ class QaTests(unittest.TestCase):
             path.read_text(encoding="utf-8") + "\nNieoznaczony dalszy materiał.\n",
             encoding="utf-8",
         )
-        self.assertIn("COM003", [issue.code for issue in errors(self.validate())])
-
-    def test_missing_section_is_rejected(self):
-        path = self.fixture.fragment / "5w5.md"
-        path.write_text(path.read_text(encoding="utf-8").replace("## 5. Zastosowanie", "### Zastosowanie"), encoding="utf-8")
-        self.assertIn("DOC001", [issue.code for issue in errors(self.validate())])
-
-    def test_reference_with_comma_is_rejected(self):
-        self.fixture.write_document("Porównaj 2Tm 2,1–2.")
-        self.assertIn("DOC003", [issue.code for issue in errors(self.validate())])
-
-    def test_decimal_number_is_not_treated_as_comma_reference(self):
-        self.fixture.write_document("Sytuacja trwała około 2,5 roku.")
-        self.assertNotIn("DOC003", [issue.code for issue in errors(self.validate())])
-
-    def test_nonexistent_explicit_reference_is_rejected(self):
-        self.fixture.write_document("Porównaj 2Tm 2:99.")
-        self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-    def test_nonexistent_implicit_reference_is_rejected(self):
-        self.fixture.write_document("Porównaj 2:99.")
-        self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-    def test_abbreviated_reference_inherits_last_explicit_book(self):
-        self.fixture.write_document("Porównaj Dz 1:1; 2:1.")
-        self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-    def test_typo_in_book_abbreviation_is_rejected(self):
-        self.fixture.write_document("Porównaj 2Tn 2:1.")
-        self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-    def test_unknown_book_abbreviation_is_rejected(self):
-        self.fixture.write_document("Porównaj Qq 2:1.")
-        self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-    def test_compact_verse_lists_are_fully_validated(self):
-        self.fixture.write_document("Porównaj 2Tm 2:1.2.")
-        self.assertNotIn("DOC004", [issue.code for issue in errors(self.validate())])
-        for reference in ("2Tm 2:1.99–100", "2Tm 2:1; 99–100"):
-            with self.subTest(reference=reference):
-                self.fixture.write_document(f"Porównaj {reference}.")
-                self.assertIn("DOC004", [issue.code for issue in errors(self.validate())])
-
-        self.fixture.write_document("Porównaj 2Tm 2:1.1-2.")
-        self.assertIn("DOC003", [issue.code for issue in errors(self.validate())])
-
-    def test_reference_format_rejects_wrong_dash_and_verse_suffix(self):
-        for reference in (
-            "2Tm 2:1-2",
-            "2Tm 2:1—2",
-            "2Tm 2:1a",
-            "2Tm 2:1 – 2",
-            "2Tm 2:1–2–99",
-        ):
-            with self.subTest(reference=reference):
-                self.fixture.write_document(f"Porównaj {reference}.")
-                self.assertIn("DOC003", [issue.code for issue in errors(self.validate())])
-
-    def test_exact_direct_biblical_quote_is_accepted(self):
-        self.fixture.write_document("„Pierwszy werset.” (2Tm 2:1).")
-        self.assertNotIn("BIB002", [issue.code for issue in errors(self.validate())])
-
-    def test_exact_quote_from_other_book_with_reference_is_accepted(self):
-        self.fixture.write_document("„Tekst z Dziejów.” (Dz 1:1).")
-        self.assertNotIn("BIB002", [issue.code for issue in errors(self.validate())])
-
-    def test_wrong_direct_biblical_quote_is_rejected(self):
-        self.fixture.write_document("„To nie jest ten tekst.” (2Tm 2:1).")
-        self.assertIn("BIB002", [issue.code for issue in errors(self.validate())])
-
-    def test_wrong_attributed_biblical_quote_is_rejected(self):
-        self.fixture.write_document("„To nie jest ten tekst”, jak mówi 2Tm 2:1.")
-        self.assertIn("BIB002", [issue.code for issue in errors(self.validate())])
-
-    def test_unanchored_quote_outside_passage_requires_review(self):
-        self.fixture.write_document("Fraza „To nie jest ten tekst” wymaga sprawdzenia.")
-        self.assertIn("DOC102", [issue.code for issue in self.validate()])
+        self.assertIn("COM003", codes(errors(self.validate())))
 
     def test_invented_commentary_preamble_is_rejected(self):
         path = self.fixture.fragment / "Commentary.md"
@@ -302,7 +223,7 @@ class QaTests(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-        self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM002", codes(errors(self.validate())))
 
     def test_invented_blockquote_preamble_is_rejected(self):
         path = self.fixture.fragment / "Commentary.md"
@@ -314,7 +235,7 @@ class QaTests(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-        self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM002", codes(errors(self.validate())))
 
     def test_ascii_omission_marker_is_rejected(self):
         path = self.fixture.fragment / "Commentary.md"
@@ -322,7 +243,7 @@ class QaTests(unittest.TestCase):
             path.read_text(encoding="utf-8").replace("[…]", "[...]"),
             encoding="utf-8",
         )
-        self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM002", codes(errors(self.validate())))
 
     def test_commentary_must_keep_source_content_beyond_heading(self):
         path = self.fixture.fragment / "Commentary.md"
@@ -333,7 +254,7 @@ class QaTests(unittest.TestCase):
             "### Jednostka (2 Tim 2:1–2)\n\n[…]\n",
             encoding="utf-8",
         )
-        self.assertIn("COM001", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM001", codes(errors(self.validate())))
 
     def test_separator_is_allowed_only_between_selected_commentary_sections(self):
         source = (
@@ -356,24 +277,19 @@ class QaTests(unittest.TestCase):
             local.replace("Treść pierwsza.", "Treść\n\n---\n\npierwsza."),
             encoding="utf-8",
         )
-        self.assertIn("COM002", [issue.code for issue in errors(self.validate())])
+        self.assertIn("COM002", codes(errors(self.validate())))
 
     def test_commentary_alias_is_propagated_to_validation(self):
         source_path = self.fixture.commentary_source
         local_path = self.fixture.fragment / "Commentary.md"
-        source_path.write_text(
-            source_path.read_text(encoding="utf-8").replace(
-                "2 Tim 2:1–2", "Second Timothy 2:1–2"
-            ),
-            encoding="utf-8",
-        )
-        local_path.write_text(
-            local_path.read_text(encoding="utf-8").replace(
-                "2 Tim 2:1–2", "Second Timothy 2:1–2"
-            ),
-            encoding="utf-8",
-        )
-        self.assertIn("COM001", [issue.code for issue in errors(self.validate())])
+        for path in (source_path, local_path):
+            path.write_text(
+                path.read_text(encoding="utf-8").replace(
+                    "2 Tim 2:1–2", "Second Timothy 2:1–2"
+                ),
+                encoding="utf-8",
+            )
+        self.assertIn("COM001", codes(errors(self.validate())))
         with_alias = qa.validate_fragment(
             self.fixture.root,
             self.fixture.fragment,
@@ -382,73 +298,263 @@ class QaTests(unittest.TestCase):
         )
         self.assertEqual(errors(with_alias), [])
 
-    def test_text_before_first_section_is_rejected(self):
-        path = self.fixture.fragment / "5w5.md"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "# 2Tm 2:1–2 — 5w5\n\n",
-                "# 2Tm 2:1–2 — 5w5\n\nOsobny wstęp.\n\n",
-            ),
-            encoding="utf-8",
-        )
-        self.assertIn("DOC001", [issue.code for issue in errors(self.validate())])
-
-    def test_section_three_rejects_extra_content(self):
-        path = self.fixture.fragment / "5w5.md"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "**ORPS:** Pierwotni odbiorcy mieli odpowiedzieć wiernością.\n",
-                "**ORPS:** Pierwotni odbiorcy mieli odpowiedzieć wiernością.\n\n"
-                "Dodatkowe objaśnienie.\n",
-            ),
-            encoding="utf-8",
-        )
-        self.assertIn("DOC002", [issue.code for issue in errors(self.validate())])
-
-    def test_multiline_gmf_and_abbreviation_form_one_sentence(self):
-        path = self.fixture.fragment / "5w5.md"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "**GMF:** Autor przekazuje główną myśl fragmentu.",
-                "**GMF:** Św. Paweł przekazuje główną\nmyśl fragmentu.",
-            ),
-            encoding="utf-8",
-        )
-        self.assertNotIn("DOC002", [issue.code for issue in errors(self.validate())])
-
-    def test_gmf_rejects_unfinished_appendix_and_list_item(self):
-        path = self.fixture.fragment / "5w5.md"
-        original = path.read_text(encoding="utf-8")
-        for replacement in (
-            "**GMF:** Zdanie.\nDopisek bez kropki",
-            "**GMF:** Zdanie.\n- Dopisek.",
-        ):
-            with self.subTest(replacement=replacement):
-                path.write_text(
-                    original.replace(
-                        "**GMF:** Autor przekazuje główną myśl fragmentu.", replacement
-                    ),
-                    encoding="utf-8",
-                )
-                self.assertIn("DOC002", [issue.code for issue in errors(self.validate())])
+    # ------------------------------------------------------------ katalog
 
     def test_additional_visible_directory_is_rejected(self):
         (self.fixture.fragment / "Plan").mkdir()
-        self.assertIn("REF001", [issue.code for issue in errors(self.validate())])
+        self.assertIn("REF001", codes(errors(self.validate())))
 
-    def test_more_than_900_words_is_rejected(self):
-        self.fixture.write_document(" ".join(["słowo"] * 901))
-        self.assertIn("DOC005", [issue.code for issue in errors(self.validate())])
+    def test_markdown_and_pdf_studies_are_not_part_of_the_directory(self):
+        for name in ("5w5.md", "5w5.pdf"):
+            with self.subTest(name=name):
+                extra = self.fixture.fragment / name
+                extra.write_text("dawny format", encoding="utf-8")
+                self.assertIn("REF001", codes(errors(self.validate("sources"))))
+                extra.unlink()
+
+    def test_word_lock_file_is_ignored(self):
+        (self.fixture.fragment / "~$1,1-2 - 5w5.docx").write_bytes(b"lock")
+        self.assertNotIn("REF001", codes(errors(self.validate())))
 
     def test_study_outside_study_root_is_rejected(self):
         legacy = self.fixture.root / "2Tm" / self.fixture.fragment.name
         shutil.copytree(self.fixture.fragment, legacy)
         issues = errors(qa.validate_fragment(self.fixture.root, legacy))
-        self.assertIn("REF001", [issue.code for issue in issues])
-        self.assertNotIn("REF001", [issue.code for issue in errors(self.validate())])
+        self.assertIn("REF001", codes(issues))
+        self.assertNotIn("REF001", codes(errors(self.validate())))
+
+    # ------------------------------------------------------------ szkielet Markdown
+
+    def test_outline_phase_requires_a_working_document(self):
+        issues = qa.validate_fragment(
+            self.fixture.root, self.fixture.fragment, phase="outline"
+        )
+        self.assertIn("DOC001", codes(errors(issues)))
+
+    def test_outline_does_not_read_or_change_the_study_docx(self):
+        self.fixture.study.unlink()
+        self.assertEqual(errors(self.validate("outline")), [])
+        self.assertFalse(self.fixture.study.exists())
+
+    def test_missing_section_is_rejected(self):
+        self.fixture.replace_outline("## 5. Zastosowanie", "### Zastosowanie")
+        self.assertIn("DOC001", codes(errors(self.validate("outline"))))
+
+    def test_text_before_first_section_is_rejected(self):
+        self.fixture.replace_outline(
+            "# 2Tm 2:1–2 — 5w5\n\n", "# 2Tm 2:1–2 — 5w5\n\nOsobny wstęp.\n\n"
+        )
+        self.assertIn("DOC001", codes(errors(self.validate("outline"))))
+
+    def test_section_three_rejects_extra_content(self):
+        self.fixture.replace_outline(
+            "**ORPS:** Pierwotni odbiorcy mieli odpowiedzieć wiernością.\n",
+            "**ORPS:** Pierwotni odbiorcy mieli odpowiedzieć wiernością.\n\n"
+            "Dodatkowe objaśnienie.\n",
+        )
+        self.assertIn("DOC002", codes(errors(self.validate("outline"))))
+
+    def test_multiline_gmf_and_abbreviation_form_one_sentence(self):
+        self.fixture.replace_outline(
+            "**GMF:** Autor przekazuje główną myśl fragmentu.",
+            "**GMF:** Św. Paweł przekazuje główną\nmyśl fragmentu.",
+        )
+        self.assertNotIn("DOC002", codes(errors(self.validate("outline"))))
+
+    def test_gmf_rejects_unfinished_appendix_and_list_item(self):
+        original = self.fixture.outline.read_text(encoding="utf-8")
+        for replacement in (
+            "**GMF:** Zdanie.\nDopisek bez kropki",
+            "**GMF:** Zdanie.\n- Dopisek.",
+        ):
+            with self.subTest(replacement=replacement):
+                self.fixture.outline.write_text(
+                    original.replace(
+                        "**GMF:** Autor przekazuje główną myśl fragmentu.", replacement
+                    ),
+                    encoding="utf-8",
+                )
+                self.assertIn("DOC002", codes(errors(self.validate("outline"))))
+
+    def test_reference_with_comma_is_rejected(self):
+        self.assertIn("DOC003", self.outline_errors("Porównaj 2Tm 2,1–2."))
+
+    def test_decimal_number_is_not_treated_as_comma_reference(self):
+        self.assertNotIn("DOC003", self.outline_errors("Sytuacja trwała około 2,5 roku."))
+
+    def test_nonexistent_references_and_book_abbreviations_are_rejected(self):
+        for extra in (
+            "Porównaj 2Tm 2:99.",
+            "Porównaj 2:99.",
+            "Porównaj Dz 1:1; 2:1.",
+            "Porównaj 2Tn 2:1.",
+            "Porównaj Qq 2:1.",
+        ):
+            with self.subTest(extra=extra):
+                self.assertIn("DOC004", self.outline_errors(extra))
+
+    def test_compact_verse_lists_are_fully_validated(self):
+        self.assertNotIn("DOC004", self.outline_errors("Porównaj 2Tm 2:1.2."))
+        for reference in ("2Tm 2:1.99–100", "2Tm 2:1; 99–100"):
+            with self.subTest(reference=reference):
+                self.assertIn("DOC004", self.outline_errors(f"Porównaj {reference}."))
+        self.assertIn("DOC003", self.outline_errors("Porównaj 2Tm 2:1.1-2."))
+
+    def test_reference_format_rejects_wrong_dash_and_verse_suffix(self):
+        for reference in (
+            "2Tm 2:1-2",
+            "2Tm 2:1—2",
+            "2Tm 2:1a",
+            "2Tm 2:1 – 2",
+            "2Tm 2:1–2–99",
+        ):
+            with self.subTest(reference=reference):
+                self.assertIn("DOC003", self.outline_errors(f"Porównaj {reference}."))
+
+    def test_biblical_quotes_are_checked_against_bible_json(self):
+        for extra, expected in (
+            ("„Pierwszy werset.” (2Tm 2:1).", False),
+            ("„Tekst z Dziejów.” (Dz 1:1).", False),
+            ("„To nie jest ten tekst.” (2Tm 2:1).", True),
+            ("„To nie jest ten tekst”, jak mówi 2Tm 2:1.", True),
+        ):
+            with self.subTest(extra=extra):
+                self.assertEqual("BIB002" in self.outline_errors(extra), expected)
+
+    def test_anchor_in_backticks_is_not_a_bible_reference(self):
+        anchor = "Kotwica `Commentary.md › Towner › A. Timothy (2 Tim 2:14–26)`."
+        self.assertNotIn("DOC004", self.outline_errors(anchor))
+        self.assertIn("DOC004", self.outline_errors(anchor.replace("`", "")))
+
+    def test_unanchored_quote_outside_passage_requires_review(self):
+        self.fixture.write_outline("Fraza „To nie jest ten tekst” wymaga sprawdzenia.")
+        self.assertIn("DOC102", codes(self.validate("outline")))
+
+    # ------------------------------------------------------------ konspekt DOCX
+
+    def test_final_phase_requires_a_readable_study_docx(self):
+        self.fixture.study.unlink()
+        self.assertIn("DOC001", codes(errors(self.validate())))
+        self.assertEqual(errors(self.validate("outline")), [])
+
+        self.fixture.study.write_text("# 5w5", encoding="utf-8")
+        self.assertIn("DOC001", codes(errors(self.validate())))
+
+    def test_title_names_the_passage_and_may_add_its_traditional_name(self):
+        for title, expected in (
+            (TITLE, False),
+            (TITLE + " (Benedictus)", False),
+            ("Konspekt studium biblijnego – 2Tm 2:1", True),
+            ("2Tm 2:1–2 — 5w5", True),
+        ):
+            with self.subTest(title=title):
+                self.fixture.write_study(title=title)
+                self.assertEqual("REF002" in codes(errors(self.validate())), expected)
+
+    def test_table_needs_six_labelled_rows_in_order(self):
+        rows = dict(VALID_ROWS)
+        del rows["OCZEKIWANA REAKCJA ODBIORCÓW"]
+        write_study(self.fixture.study, TITLE, rows)
+        self.assertIn("DOC001", codes(errors(self.validate())))
+
+        swapped = dict(reversed(list(VALID_ROWS.items())))
+        write_study(self.fixture.study, TITLE, swapped)
+        self.assertIn("DOC001", codes(errors(self.validate())))
+
+    def test_text_outside_title_and_table_is_rejected(self):
+        write_docx(
+            self.fixture.study,
+            [
+                paragraph(TITLE),
+                paragraph("Osobny wstęp."),
+                table(list(VALID_ROWS.items())),
+            ],
+        )
+        self.assertIn("DOC001", codes(errors(self.validate())))
+
+    def test_template_markers_and_empty_rows_are_rejected(self):
+        self.fixture.write_study(
+            title="Konspekt studium biblijnego – [[ODNOŚNIK]]", theology=[]
+        )
+        messages = [issue.message for issue in errors(self.validate())]
+        self.assertTrue(any("[[" in message for message in messages), messages)
+        self.assertTrue(any("TEOLOGIA BIBLIJNA jest pusty" in message for message in messages))
+
+    def test_gmf_and_orps_rows_are_single_sentences(self):
+        for change in (
+            {"gmf": ["Pierwsze zdanie.", "Drugi akapit."]},
+            {"gmf": ["Pierwsze zdanie. Drugie zdanie."]},
+            {"orps": ["Reakcja bez kropki"]},
+        ):
+            with self.subTest(change=change):
+                self.fixture.write_study(**change)
+                self.assertIn("DOC002", codes(errors(self.validate())))
+
+    def test_docx_references_and_quotes_are_checked(self):
+        self.fixture.write_study(context=["Porównaj 2Tm 2,1–2."])
+        self.assertIn("DOC003", codes(errors(self.validate())))
+        self.fixture.write_study(context=["Paweł pisze: „To nie jest ten tekst.” (2Tm 2:1)."])
+        self.assertIn("BIB002", codes(errors(self.validate())))
+
+    def test_structure_range_uses_en_dash(self):
+        self.fixture.write_study(structure=["ww. 1-2 — Autor przekazuje polecenie."])
+        self.assertIn("DOC003", codes(errors(self.validate())))
+
+    def test_theology_points_follow_canonical_order(self):
+        self.fixture.write_study(
+            theology=[
+                "2Tm 2:1 — Pierwszy punkt mówi o nadziei.",
+                "Dz 1:1 — Drugi punkt mówi o świadectwie.",
+            ]
+        )
+        self.assertIn("DOC006", codes(errors(self.validate())))
+        self.fixture.write_study(
+            theology=[
+                "Dz 1:1 — Pierwszy punkt mówi o świadectwie.",
+                "2Tm 2:1 — Drugi punkt mówi o nadziei.",
+            ]
+        )
+        self.assertNotIn("DOC006", codes(self.validate()))
+
+    def test_item_shapes_are_flagged_for_review(self):
+        self.fixture.write_study(
+            structure=["Autor przekazuje polecenie."],
+            theology=["Dz 1:1 Brak pauzy po odnośniku."],
+            application=["Bóg nadal wzywa. Czy odpowiadasz?"],
+        )
+        warnings = codes(self.validate())
+        for code in ("DOC105", "DOC106", "DOC107"):
+            self.assertIn(code, warnings)
+
+    def test_confronting_questions_do_not_count_as_sermon_tone(self):
+        self.fixture.write_study(
+            application=["Czy ufasz?", "Komu powiesz?", "Czego się boisz? Czy to zmienisz?"]
+        )
+        self.assertNotIn("DOC103", codes(self.validate()))
+        self.fixture.write_study(context=["Czy? Czy? Czy?"])
+        self.assertIn("DOC103", codes(self.validate()))
+
+    def test_more_than_900_words_is_rejected_without_permission(self):
+        self.fixture.write_study(context=[" ".join(["słowo"] * 901)])
+        self.assertIn("DOC005", codes(errors(self.validate())))
+        self.assertNotIn("DOC005", codes(errors(self.validate(allow_long=True))))
+
+    def test_export_outline_round_trips_through_outline_gate(self):
+        self.fixture.write_study(
+            title=TITLE + " (Nazwa)", context=["Kontekst księgi.", "Bliższy kontekst."]
+        )
+        target = Path(self.temp.name) / "baza.md"
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(qa.export_study(self.fixture.root, self.fixture.fragment, target), 0)
+            self.assertEqual(qa.export_study(self.fixture.root, self.fixture.fragment, target), 2)
+        exported = target.read_text(encoding="utf-8")
+        self.assertIn("- Bliższy kontekst.", exported)
+        self.assertIn("**GMF:** Autor przekazuje główną myśl fragmentu.", exported)
+        self.assertEqual(errors(self.validate("outline", document_path=target)), [])
+
+    # ------------------------------------------------------------ pliki repozytorium
 
     def test_repository_example_sources_pass_hard_gate(self):
-        # Próbka przechowuje opracowanie jako DOCX i PDF, więc test obejmuje jej źródła.
         real = ROOT / "5w5" / "2Tm" / "2Tm 2,20-26"
         self.assertEqual(real.parent.parent, ROOT / qa.STUDY_ROOT)
         issues = []
@@ -457,6 +563,20 @@ class QaTests(unittest.TestCase):
         qa.check_bible(real, passage, verses, issues)
         qa.check_commentary(real, passage, ordinals, issues, None, None)
         self.assertEqual(errors(issues), [])
+
+    def test_repository_study_docx_and_template_have_the_six_rows(self):
+        real = ROOT / "5w5" / "2Tm" / "2Tm 2,20-26"
+        for path in (qa.study_docx_path(real), ROOT / "tools" / "5w5.docx"):
+            with self.subTest(path=path.name):
+                issues = []
+                study = qa.read_study_docx(path, issues)
+                self.assertEqual(errors(issues), [])
+                self.assertEqual(tuple(label for label, _ in study.rows), qa.STUDY_LABELS)
+                self.assertTrue(study.title.startswith(qa.STUDY_TITLE_PREFIX))
+        template = qa.read_study_docx(ROOT / "tools" / "5w5.docx", [])
+        self.assertIn("[[", template.title)
+        self.assertTrue(all(not paragraphs for _, paragraphs in template.rows))
+
 
 
 if __name__ == "__main__":

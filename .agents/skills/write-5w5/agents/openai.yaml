@@ -1,4 +1,4 @@
 interface:
   display_name: "Tworzenie opracowania 5w5"
-  short_description: "Prowadzi fragment od źródeł do finalnego QA"
-  default_prompt: "Użyj $write-5w5, aby przygotować kompletne opracowanie wskazanego fragmentu."
+  short_description: "Prowadzi fragment od źródeł do konspektu DOCX"
+  default_prompt: "Użyj $write-5w5, aby przygotować konspekt 5w5 w DOCX dla wskazanego fragmentu."
