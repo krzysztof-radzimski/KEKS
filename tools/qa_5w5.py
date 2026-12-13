@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministyczna bramka jakości dla katalogu opracowania 5w5.
+"""Deterministyczna bramka jakości dla katalogu opracowania 5w5 fragmentu albo całej księgi.
 
 Skrypt sprawdza wyłącznie własności mechaniczne źródeł, roboczego szkieletu
 w Markdown i konspektu DOCX. Poprawność egzegezy, adekwatność wyciągu
@@ -102,6 +102,15 @@ STRUCTURE_ITEM_RE = re.compile(
     r"(?P<lead>ww?\.\s*\d+(?::\d+)?(?:\s*[–—-]\s*\d+(?::\d+)?)?)\s+—\s+(?P<body>\S.*)",
     re.S,
 )
+# Punkt Struktury 5w5 całej księgi: „1:1–2:13 — jedno zdanie”.
+BOOK_STRUCTURE_ITEM_RE = re.compile(
+    r"(?P<lead>\d+:\d+(?:\s*[–—-]\s*(?:\d+:)?\d+)?)\s+—\s+(?P<body>\S.*)", re.S
+)
+# Zakres z prowadzenia punktu Struktury w obu postaciach; brak rozdziału = rozdział bieżący.
+STRUCTURE_RANGE_RE = re.compile(
+    r"(?:ww?\.\s*)?(?:(?P<sc>\d+):)?(?P<sv>\d+)"
+    r"(?:\s*[–—-]\s*(?:(?P<ec>\d+):)?(?P<ev>\d+))?"
+)
 # Punkt Teologii biblijnej: „Rdz 22:16–17 — jedno zdanie”.
 THEOLOGY_ITEM_RE = re.compile(
     rf"(?P<lead>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\s+—\s+(?P<body>\S.*)", re.S
@@ -161,7 +170,8 @@ def load_extractor(path: Path = EXTRACTOR_PATH) -> ModuleType:
 
 
 EXTRACTOR = load_extractor()
-# Opracowania 5w5 leżą w <korzeń>/5w5/<SKRÓT>/<SKRÓT rozdział,zakres>/.
+# Opracowania 5w5 leżą w <korzeń>/5w5/<SKRÓT>/<SKRÓT rozdział,zakres>/,
+# a 5w5 całej księgi w <korzeń>/5w5/<SKRÓT>/<SKRÓT>/.
 STUDY_ROOT = EXTRACTOR.DEFAULT_OUTPUT_ROOT
 
 
@@ -171,6 +181,23 @@ def add(issues: list[Issue], level: str, code: str, message: str) -> None:
 
 def prose_reference(passage: object) -> str:
     return passage.folder_reference.replace(",", ":").replace("-", "–")
+
+
+def study_title_reference(passage: object, bible: dict) -> str:
+    """Odnośnik w tytule konspektu; cała księga ma pełną nazwę z pola bname."""
+    if passage.whole_book:
+        return bible["books"][passage.book].get("bname") or passage.book
+    return prose_reference(passage)
+
+
+def verse_label(book: str, first: tuple[int, int], last: tuple[int, int]) -> str:
+    """Zakres wersetów w zapisie konspektu, np. „2Tm 1:3–18” albo „2Tm 1:3–2:13”."""
+    start = f"{book} {first[0]}:{first[1]}"
+    if first == last:
+        return start
+    if first[0] == last[0]:
+        return f"{start}–{last[1]}"
+    return f"{start}–{last[0]}:{last[1]}"
 
 
 def one_line(text: str) -> str:
@@ -642,6 +669,14 @@ def check_commentary(
             add(issues, "BŁĄD", "COM003", "pominięcia oznaczaj znakiem […]")
         return
 
+    if passage.whole_book:
+        add(
+            issues,
+            "BŁĄD",
+            "COM001",
+            "porównanie z eksportem (--commentary) obsługuje fragment, a nie całą księgę",
+        )
+        return
     try:
         sections, source_lines = EXTRACTOR.locate_commentary_sections(
             source_path, passage, ordinals, commentary_alias
@@ -1056,19 +1091,81 @@ def is_question_item(text: str) -> bool:
     return not DECLARATIVE_END_RE.search(protected)
 
 
-def check_study_items(study: StudyDocx, bible: dict, issues: list[Issue]) -> None:
+def check_structure_coverage(
+    leads: list[str], passage: object, bible: dict, issues: list[Issue]
+) -> None:
+    """Części Struktury obejmują cały fragment albo całą księgę po kolei, bez luk i nakładek."""
+    try:
+        passage, _, ordinals = EXTRACTOR.validate_and_collect(bible, passage)
+    except EXTRACTOR.ExtractionError:
+        return
+    verse_at = {ordinal: key for key, ordinal in ordinals.items()}
+    first = ordinals[(passage.start_chapter, passage.start_verse)]
+    last = ordinals[(passage.end_chapter, passage.end_verse)]
+
+    def label(start: int, end: int) -> str:
+        return verse_label(passage.book, verse_at[start], verse_at[end])
+
+    chapter = passage.start_chapter
+    covered = first - 1
+    for lead in leads:
+        match = STRUCTURE_RANGE_RE.fullmatch(lead)
+        if match is None:
+            return
+        start_chapter = int(match.group("sc") or chapter)
+        end_chapter = int(match.group("ec") or start_chapter)
+        start_key = (start_chapter, int(match.group("sv")))
+        end_key = (end_chapter, int(match.group("ev") or match.group("sv")))
+        chapter = end_chapter
+        start, end = ordinals.get(start_key), ordinals.get(end_key)
+        if start is None or end is None or start > end or start < first or end > last:
+            add(
+                issues,
+                "OSTRZEŻENIE",
+                "DOC108",
+                f"zakres Struktury '{lead}' nie leży w granicach {label(first, last)}",
+            )
+            return
+        if start <= covered:
+            add(
+                issues,
+                "OSTRZEŻENIE",
+                "DOC108",
+                f"zakres Struktury '{lead}' nakłada się na poprzednią część albo się cofa",
+            )
+        elif start > covered + 1:
+            add(
+                issues,
+                "OSTRZEŻENIE",
+                "DOC108",
+                f"Struktura pomija {label(covered + 1, start - 1)}",
+            )
+        covered = max(covered, end)
+    if covered < last:
+        add(issues, "OSTRZEŻENIE", "DOC108", f"Struktura pomija {label(covered + 1, last)}")
+
+
+def check_study_items(
+    study: StudyDocx, bible: dict, passage: object, issues: list[Issue]
+) -> None:
     """Postać punktów Struktury, Teologii biblijnej i Zastosowania."""
+    if passage.whole_book:
+        item_re, shape = BOOK_STRUCTURE_ITEM_RE, "„1:1–2:13 — jedno zdanie”"
+    else:
+        item_re, shape = STRUCTURE_ITEM_RE, "„ww. 1–3 — jedno zdanie”"
+    leads: list[str] = []
     for paragraph in study.row("STRUKTURA"):
         text = one_line(paragraph.text)
-        match = STRUCTURE_ITEM_RE.fullmatch(text)
+        match = item_re.fullmatch(text)
         if match is None:
             add(
                 issues,
                 "OSTRZEŻENIE",
                 "DOC106",
-                f"punkt Struktury „{_excerpt(text)}” ma postać „ww. 1–3 — jedno zdanie”",
+                f"punkt Struktury „{_excerpt(text)}” ma postać {shape}",
             )
             continue
+        leads.append(match.group("lead"))
         if "-" in match.group("lead"):
             add(
                 issues,
@@ -1083,6 +1180,8 @@ def check_study_items(study: StudyDocx, bible: dict, issues: list[Issue]) -> Non
                 "DOC106",
                 f"punkt Struktury {match.group('lead')} ma ująć sens części w jednym zdaniu",
             )
+    if leads and len(leads) == len(study.row("STRUKTURA")):
+        check_structure_coverage(leads, passage, bible, issues)
 
     previous: tuple[tuple[int, int, int], str] | None = None
     for paragraph in study.row("TEOLOGIA BIBLIJNA"):
@@ -1141,7 +1240,8 @@ def check_study_docx(
     if study is None:
         return None
 
-    reference = prose_reference(passage)
+    bible = EXTRACTOR.load_bible(root / "Bible.json")
+    reference = study_title_reference(passage, bible)
     if study.title and not re.fullmatch(
         rf"{re.escape(STUDY_TITLE_PREFIX + reference)}(?: \([^()\[\]]+\))?", study.title
     ):
@@ -1170,9 +1270,8 @@ def check_study_docx(
         if paragraphs:
             check_sentence_field(field, " ".join(one_line(p.text) for p in paragraphs), issues)
 
-    bible = EXTRACTOR.load_bible(root / "Bible.json")
     check_text("\n\n".join(one_line(p.text) for p in contents), passage, bible, issues)
-    check_study_items(study, bible, issues)
+    check_study_items(study, bible, passage, issues)
 
     questions = sum(
         p.text.count("?")
@@ -1302,7 +1401,11 @@ def parse_args() -> argparse.Namespace:
             "roboczy szkielet w Markdown albo konspekt DOCX."
         )
     )
-    parser.add_argument("fragment", type=Path, help="Np. '5w5/2Tm/2Tm 2,20-26'.")
+    parser.add_argument(
+        "fragment",
+        type=Path,
+        help="Np. '5w5/2Tm/2Tm 2,20-26' albo '5w5/2Tm/2Tm' (cała księga).",
+    )
     parser.add_argument(
         "--phase",
         choices=("sources", "outline", "final"),

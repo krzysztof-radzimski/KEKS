@@ -132,6 +132,60 @@ Współczesny czytelnik zachowuje kierunek pierwotnej odpowiedzi. {extra}
         write_study(self.study, title, rows)
 
 
+BOOK_NAME = "Drugi List św. Pawła do Tymoteusza"
+BOOK_TITLE = f"Konspekt studium biblijnego – {BOOK_NAME}"
+BOOK_STRUCTURE = [
+    "1:1–3 — Paweł przypomina Tymoteuszowi o jego powołaniu.",
+    "2:1–2 — Paweł wzywa Tymoteusza do przekazania nauki wiernym ludziom.",
+]
+
+
+class BookFixture:
+    """5w5 całej księgi: katalog 5w5/2Tm/2Tm z dwoma rozdziałami w Bible.json."""
+
+    def __init__(self, base: Path):
+        self.root = base
+        self.fragment = base / "5w5" / "2Tm" / "2Tm"
+        self.fragment.mkdir(parents=True)
+        bible = {
+            "books": {
+                "2Tm": {
+                    "bnumber": 55,
+                    "bname": BOOK_NAME,
+                    "chapters": {
+                        "1": {"1": "Pierwszy.", "2": "Drugi.", "3": "Trzeci."},
+                        "2": {"1": "Czwarty.", "2": "Piąty."},
+                    },
+                },
+                "Dz": {"bnumber": 44, "chapters": {"1": {"1": "Tekst z Dziejów."}}},
+            }
+        }
+        (base / "Bible.json").write_text(
+            json.dumps(bible, ensure_ascii=False), encoding="utf-8"
+        )
+        loaded = qa.EXTRACTOR.load_bible(base / "Bible.json")
+        passage, verses, _ = qa.EXTRACTOR.validate_and_collect(
+            loaded, qa.EXTRACTOR.parse_passage("2Tm")
+        )
+        (self.fragment / "Bible.md").write_text(
+            qa.EXTRACTOR.format_bible_markdown(passage, verses), encoding="utf-8"
+        )
+        (self.fragment / "Commentary.md").write_text(
+            "# Wyciąg z komentarza — 2Tm\n\n"
+            "> Źródło — Komentarz testowy, wstęp i zarys księgi (Logos).\n"
+            "> Pominięcia oznaczono `[…]`.\n\n"
+            "### Outline\n\n1:1–3 Wezwanie.\n\n[…]\n\n2:1–2 Przekazanie nauki.\n",
+            encoding="utf-8",
+        )
+        self.study = self.fragment / "2Tm - 5w5.docx"
+        self.write_study()
+
+    def write_study(self, title: str = BOOK_TITLE, structure: list[str] | None = None) -> None:
+        rows = dict(VALID_ROWS)
+        rows["STRUKTURA"] = BOOK_STRUCTURE if structure is None else structure
+        write_study(self.study, title, rows)
+
+
 def errors(issues):
     return [issue for issue in issues if issue.level == "BŁĄD"]
 
@@ -500,6 +554,18 @@ class QaTests(unittest.TestCase):
         self.fixture.write_study(structure=["ww. 1-2 — Autor przekazuje polecenie."])
         self.assertIn("DOC003", codes(errors(self.validate())))
 
+    def test_structure_covers_the_passage_in_order(self):
+        for structure, expected in (
+            (["w. 1 — Autor przekazuje polecenie.", "w. 2 — Autor je uzasadnia."], False),
+            (["w. 1 — Autor przekazuje polecenie."], True),
+            (["ww. 1–2 — Autor przekazuje polecenie.", "w. 2 — Autor je uzasadnia."], True),
+            (["w. 2 — Autor uzasadnia polecenie.", "w. 1 — Autor je przekazuje."], True),
+            (["ww. 1–3 — Autor przekazuje polecenie."], True),
+        ):
+            with self.subTest(structure=structure):
+                self.fixture.write_study(structure=structure)
+                self.assertEqual("DOC108" in codes(self.validate()), expected)
+
     def test_theology_points_follow_canonical_order(self):
         self.fixture.write_study(
             theology=[
@@ -577,6 +643,67 @@ class QaTests(unittest.TestCase):
         self.assertIn("[[", template.title)
         self.assertTrue(all(not paragraphs for _, paragraphs in template.rows))
 
+
+
+class WholeBookQaTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.fixture = BookFixture(Path(self.temp.name))
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def validate(self, phase: str = "final", **options):
+        return qa.validate_fragment(
+            self.fixture.root, self.fixture.fragment, phase=phase, **options
+        )
+
+    def test_book_directory_names_the_whole_book(self):
+        passage, verses, _ = qa.canonical_passage(self.fixture.root, self.fixture.fragment, [])
+        self.assertTrue(passage.whole_book)
+        self.assertEqual(len(verses), 5)
+        misplaced = self.fixture.root / "5w5" / "Dz" / "2Tm"
+        misplaced.mkdir(parents=True)
+        issues = []
+        qa.canonical_passage(self.fixture.root, misplaced, issues)
+        self.assertIn("REF001", codes(errors(issues)))
+
+    def test_valid_book_study_passes_all_phases(self):
+        outline = Path(self.temp.name) / "szkielet.md"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(qa.export_study(self.fixture.root, self.fixture.fragment, outline), 0)
+        self.assertTrue(outline.read_text(encoding="utf-8").startswith("# 2Tm — 5w5\n"))
+        for phase, options in (
+            ("sources", {}),
+            ("outline", {"document_path": outline}),
+            ("final", {}),
+        ):
+            with self.subTest(phase=phase):
+                issues = self.validate(phase, **options)
+                self.assertEqual(errors(issues), [])
+                self.assertFalse({"DOC106", "DOC108"} & set(codes(issues)))
+
+    def test_book_title_uses_the_full_book_name(self):
+        self.fixture.write_study(title="Konspekt studium biblijnego – 2Tm")
+        self.assertIn("REF002", codes(errors(self.validate())))
+
+    def test_book_structure_uses_chapter_ranges_without_gaps(self):
+        for structure, code in (
+            (["ww. 1–3 — Paweł przypomina powołanie.", "2:1–2 — Paweł wzywa."], "DOC106"),
+            (["1:1-3 — Paweł przypomina powołanie.", "2:1–2 — Paweł wzywa."], "DOC003"),
+            (["1:1–2 — Paweł przypomina powołanie.", "2:1–2 — Paweł wzywa."], "DOC108"),
+            (["1:1–2:1 — Paweł przypomina powołanie.", "2:1–2 — Paweł wzywa."], "DOC108"),
+            (["1:1–3 — Paweł przypomina powołanie.", "2:1–3 — Paweł wzywa."], "DOC004"),
+        ):
+            with self.subTest(structure=structure):
+                self.fixture.write_study(structure=structure)
+                self.assertIn(code, codes(self.validate()))
+
+    def test_commentary_export_comparison_is_for_passages_only(self):
+        export = Path(self.temp.name) / "logos-export.md"
+        export.write_text("# Komentarz\n\nTreść.\n", encoding="utf-8")
+        issues = self.validate("sources", commentary_path=export)
+        self.assertIn("COM001", codes(errors(issues)))
 
 
 if __name__ == "__main__":

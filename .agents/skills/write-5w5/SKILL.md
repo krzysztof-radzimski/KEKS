@@ -1,6 +1,6 @@
 ---
 name: write-5w5
-description: "Tworzy lub poprawia pięciominutówkę 5w5, czyli polski konspekt studium fragmentu Biblii w DOCX. Prowadzi od źródeł z Bible.json i Logos przez zatwierdzony szkielet w Markdown do wypełnionego wzoru DOCX z kontrolą jakości. Używaj do nowego 5w5 i do korekty istniejącego."
+description: "Tworzy lub poprawia pięciominutówkę 5w5, czyli polski konspekt studium fragmentu Biblii albo całej księgi w DOCX. Prowadzi od źródeł z Bible.json i Logos przez zatwierdzony szkielet w Markdown do wypełnionego wzoru DOCX z kontrolą jakości. Używaj do nowego 5w5 i do korekty istniejącego."
 ---
 
 # Pięciominutówka 5w5
@@ -9,7 +9,9 @@ Przeczytaj w całości `tools/styl_5w5.md`. Pracuj z katalogu głównego repozyt
 
 - **nowe 5w5**: konspekt DOCX fragmentu jeszcze nie istnieje;
 - **korekta**: konspekt istnieje, a zmieniasz tylko zakres polecenia;
-- **korekta punktowa**: korekta, która nie zmienia Struktury, GMF ani ORPS. Pomija kroki 2.3–2.4 i nie zmienia wyciągu, chyba że poprawka wymaga nowego materiału.
+- **korekta punktowa**: korekta, która nie zmienia Struktury, GMF ani ORPS. Pomija kroki 2.1, 2.4 i 2.5 i nie zmienia wyciągu, chyba że poprawka wymaga nowego materiału.
+
+Zakres to fragment albo cała księga. W 5w5 całej księgi `<FRAGMENT>` jest samym skrótem księgi, np. `5w5/2Tm/2Tm`, a treść podlega także podsekcji „5w5 całej księgi” z §2 standardu.
 
 ## 1. Źródła
 
@@ -18,12 +20,13 @@ Przeczytaj w całości `tools/styl_5w5.md`. Pracuj z katalogu głównego repozyt
 
 ## 2. Szkielet
 
-1. Zapisz `<TEMP>/szkielet.md` według §1 standardu, a przy korekcie zacznij od kopii `baza.md`. Po każdej sekcji odpowiedz na pytania samokontroli z §6.
-2. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`.
-3. Wykonaj test rozpoznawalności GMF (§2, „Główne przesłanie”). Porównane teksty zapisz w notatkach roboczych.
-4. Zleć recenzję szkieletu (§7).
+1. Zacznij od Struktury, bo z niej wynikają GMF i ORPS. Z `Commentary.md` wypisz podziały komentarzy jako notatki `PODZIAŁ` (§1 standardu), porównaj je i sprawdź granice części w `Bible.md`. Dopiero potem pisz zdania punktów. Gotowe ujęcia przesłania i celu z komentarzy, np. `Big Idea` w Teach the Text, `Message` w Logos Research Commentaries albo `Occasion and Purpose` w Life Application, są kandydatami do sprawdzenia, a nie gotowym GMF ani ORPS. `Place within the Canon` z Logos Research Commentaries podsuwa tropy do Teologii biblijnej, które czytasz z kontekstem w `Bible.json`.
+2. Zapisz `<TEMP>/szkielet.md` według §1 standardu, a przy korekcie zacznij od kopii `baza.md`. Po każdej sekcji odpowiedz na pytania samokontroli z §6. W 5w5 całej księgi przeczytaj w `Bible.md` całą księgę, gdy ma do około 300 wersetów. W dłuższej czytaj początek i zakończenie, okolice granic bloków z zarysów oraz teksty programowe wskazane przez komentarze.
+3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`.
+4. Wykonaj test rozpoznawalności GMF (§2, „Główne przesłanie”). Porównane teksty zapisz w notatkach roboczych.
+5. Zleć recenzję szkieletu (§7).
 
-Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment, GMF przechodzi test, a recenzja zwraca `WERDYKT: PRZESZEDŁ`. Zatwierdzony szkielet skopiuj jako `<TEMP>/szkielet-zatwierdzony.md`.
+Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment albo całą księgę, GMF przechodzi test, a recenzja zwraca `WERDYKT: PRZESZEDŁ`. Zatwierdzony szkielet skopiuj jako `<TEMP>/szkielet-zatwierdzony.md`.
 
 ## 3. Konspekt DOCX
 
@@ -57,6 +60,8 @@ Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment, GMF przechodzi test,
    boldLead(fill(4, ["Lb 28:7 — …", "Ps 7:12 — …"]));
    fill(5, ["Pytanie?", "Pytanie?"]);
    ```
+
+   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`, a punkty Struktury zaczynają się od zakresu z rozdziałami, np. `boldLead(fill(1, ["1:1–2:13 — Paweł…"]))`.
 
    Przy korekcie zmieniaj tylko zatwierdzone akapity. Istniejący punkt zmienia `p.setText(tekst, { bold: false })`, a w Strukturze i Teologii biblijnej po nim `boldLead([p])`. Nowy punkt dodaje `insertAfter` z listą i formatem sąsiada jak w `fill`, w tych samych wierszach też z `boldLead`. Punkt usuwa `p.remove()`.
 3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Opcji `--allow-long` użyj tylko w przypadku opisanym w §3 standardu. W korekcie bramka przechodzi także wtedy, gdy zostały wyłącznie błędy ze stanu bazowego, które użytkownik kazał zostawić.

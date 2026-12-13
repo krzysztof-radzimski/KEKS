@@ -1,4 +1,4 @@
 interface:
   display_name: "Wydobywanie źródeł 5w5"
-  short_description: "Przygotowuje Bible.md i Commentary.md fragmentu"
-  default_prompt: "Użyj $extract-5w5-sources, aby przygotować Bible.md i Commentary.md dla wskazanego fragmentu."
+  short_description: "Przygotowuje Bible.md i Commentary.md fragmentu albo księgi"
+  default_prompt: "Użyj $extract-5w5-sources, aby przygotować Bible.md i Commentary.md dla wskazanego fragmentu albo całej księgi."

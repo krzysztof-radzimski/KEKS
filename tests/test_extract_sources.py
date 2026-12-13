@@ -77,6 +77,54 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(same.folder_reference, "2Tm 2,20-26")
         self.assertEqual(cross.folder_reference, "2Tm 1,15-2,7")
 
+    def test_book_abbreviation_selects_the_whole_book(self):
+        bible = bible_with_verses()
+        bible["books"]["2Tm"]["chapters"]["2"] = {"2": "Szósty.", "1": "Piąty."}
+        requested = extract.parse_passage("2Tm")
+        self.assertTrue(requested.whole_book)
+        passage, verses, _ = extract.validate_and_collect(bible, requested)
+        self.assertEqual(passage.folder_reference, "2Tm")
+        self.assertEqual(
+            [(passage.start_chapter, passage.start_verse), (passage.end_chapter, passage.end_verse)],
+            [(1, 1), (2, 2)],
+        )
+        self.assertEqual([(chapter, number) for chapter, number, _ in verses][-2:], [(2, 1), (2, 2)])
+        markdown = extract.format_bible_markdown(passage, verses)
+        self.assertTrue(markdown.startswith("# 2Tm\n"))
+        self.assertIn("## Rozdział 2\n\n**1** Piąty.", markdown)
+
+    def test_malformed_references_are_rejected(self):
+        for raw in ("2Tm2,20-26", "2Tm 2,", "2 Tm 2,20"):
+            with self.subTest(raw=raw), self.assertRaises(extract.ExtractionError):
+                extract.parse_passage(raw)
+
+    def test_whole_book_cli_writes_the_book_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            command = [sys.executable, str(MODULE_PATH), "2Tm", "--bible", str(ROOT / "Bible.json")]
+            dry_run = subprocess.run(
+                [*command, "--dry-run"], cwd=root, capture_output=True, text=True
+            )
+            self.assertEqual(dry_run.returncode, 0, dry_run.stderr)
+            self.assertIn("Fragment: 2Tm (cała księga)", dry_run.stdout)
+            self.assertIn("Wersety: 83", dry_run.stdout)
+
+            export = root / "logos-export.md"
+            export.write_text("# Komentarz\n", encoding="utf-8")
+            rejected = subprocess.run(
+                [*command, "--commentary", str(export)], cwd=root, capture_output=True, text=True
+            )
+            self.assertEqual(rejected.returncode, 2)
+            self.assertIn("--commentary", rejected.stderr)
+
+            result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            book = root / "5w5" / "2Tm" / "2Tm"
+            self.assertEqual([path.name for path in book.iterdir()], ["Bible.md"])
+            text = (book / "Bible.md").read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# 2Tm\n"))
+            self.assertIn("## Rozdział 4", text)
+
     def test_whole_chapter_is_normalized_and_sorted(self):
         bible = bible_with_verses({"3": "Trzeci.", "1": "Pierwszy.", "2": "Drugi."})
         passage, verses, _ = extract.validate_and_collect(

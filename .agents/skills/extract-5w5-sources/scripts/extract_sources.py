@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wydobywa zweryfikowany tekst Biblii dla fragmentu 5w5."""
+"""Wydobywa zweryfikowany tekst Biblii dla fragmentu albo całej księgi 5w5."""
 
 from __future__ import annotations
 
@@ -93,9 +93,13 @@ class Passage:
     start_verse: int | None
     end_chapter: int
     end_verse: int | None
+    # Cała księga: odnośnikiem i nazwą katalogu jest sam skrót, np. „2Tm”.
+    whole_book: bool = False
 
     @property
     def folder_reference(self) -> str:
+        if self.whole_book:
+            return self.book
         if self.start_verse is None:
             return f"{self.book} {self.start_chapter}"
         start = f"{self.start_chapter},{self.start_verse}"
@@ -122,11 +126,13 @@ class CommentarySection:
     end_ordinal: int
 
 
+# Odnośnik bez rozdziału, np. „2Tm”, oznacza całą księgę.
 PASSAGE_RE = re.compile(
-    r"^\s*(?P<book>\S+)\s+(?P<sc>\d+)"
+    r"^\s*(?P<book>[^\s,:]+)"
+    r"(?:\s+(?P<sc>\d+)"
     r"(?:[,:](?P<sv>\d+)"
     r"(?:\s*[-–—]\s*(?:(?P<ec>\d+)[,:])?(?P<ev>\d+))?"
-    r")?\s*$"
+    r")?)?\s*$"
 )
 HEADING_RE = re.compile(r"^(?P<marks>#{1,6})\s+(?P<title>.+?)\s*$")
 
@@ -139,11 +145,14 @@ def parse_passage(raw: str) -> Passage:
     match = PASSAGE_RE.match(raw)
     if not match:
         raise ExtractionError(
-            "Nieprawidłowy odnośnik. Użyj np. '2Tm 2,20-26' albo "
-            "'2Tm 1,15-2,7'."
+            "Nieprawidłowy odnośnik. Użyj np. '2Tm 2,20-26', "
+            "'2Tm 1,15-2,7' albo samego skrótu księgi, np. '2Tm'."
         )
 
     book = match.group("book")
+    if match.group("sc") is None:
+        # Zakres całej księgi uzupełnia validate_and_collect z Bible.json.
+        return Passage(book, 0, None, 0, None, whole_book=True)
     start_chapter = int(match.group("sc"))
     start_verse = int(match.group("sv")) if match.group("sv") else None
     end_chapter = int(match.group("ec")) if match.group("ec") else start_chapter
@@ -187,6 +196,28 @@ def validate_and_collect(
         raise ExtractionError(f"Księga {passage.book} nie zawiera rozdziałów.")
 
     chapter_numbers = numeric_keys(chapters, f"Rozdziały księgi {passage.book}")
+    if passage.whole_book:
+        if not chapter_numbers:
+            raise ExtractionError(f"Księga {passage.book} nie zawiera rozdziałów.")
+        first_chapter, last_chapter = chapter_numbers[0], chapter_numbers[-1]
+        first_verses = numeric_keys(
+            chapters[str(first_chapter)], f"Wersety {passage.book} {first_chapter}"
+        )
+        last_verses = numeric_keys(
+            chapters[str(last_chapter)], f"Wersety {passage.book} {last_chapter}"
+        )
+        if not first_verses or not last_verses:
+            raise ExtractionError(
+                f"Księga {passage.book} ma rozdział bez wersetów."
+            )
+        passage = Passage(
+            passage.book,
+            first_chapter,
+            first_verses[0],
+            last_chapter,
+            last_verses[-1],
+            whole_book=True,
+        )
     for chapter in range(passage.start_chapter, passage.end_chapter + 1):
         if chapter not in chapter_numbers:
             raise ExtractionError(f"Nie znaleziono {passage.book} {chapter}.")
@@ -433,7 +464,10 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Wydobądź Bible.md i opcjonalnie roboczy wyciąg z eksportu Logos."
     )
-    parser.add_argument("passage", help="Np. '2Tm 2,20-26' lub '2Tm 1,15-2,7'.")
+    parser.add_argument(
+        "passage",
+        help="Np. '2Tm 2,20-26', '2Tm 1,15-2,7' albo '2Tm' (cała księga).",
+    )
     parser.add_argument("--bible", type=Path, default=Path("Bible.json"))
     parser.add_argument(
         "--commentary",
@@ -472,9 +506,15 @@ def main() -> int:
         requested = parse_passage(args.passage)
         bible = load_bible(args.bible)
         passage, verses, ordinal_by_verse = validate_and_collect(bible, requested)
+        if passage.whole_book and args.commentary is not None:
+            raise ExtractionError(
+                "Opcja --commentary wybiera sekcje fragmentu. Dla całej księgi "
+                "przygotuj wyciąg wstępów i zarysów w Logos."
+            )
         destination = args.output_root / passage.book / passage.folder_reference
         outputs = {destination / "Bible.md": format_bible_markdown(passage, verses)}
-        print(f"Fragment: {passage.display_reference}")
+        scope = " (cała księga)" if passage.whole_book else ""
+        print(f"Fragment: {passage.display_reference}{scope}")
         print(f"Wersety: {len(verses)}")
         if args.commentary is not None:
             sections, commentary_lines = locate_commentary_sections(

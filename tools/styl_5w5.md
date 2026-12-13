@@ -26,8 +26,8 @@ Szkielet to roboczy plik Markdown w `<TEMP>`. Konspekt DOCX powstaje dopiero z z
 
 Między tytułem a sekcją 1 nie ma żadnego tekstu. Sekcja 3 zawiera wyłącznie pola GMF i ORPS w ich docelowym brzmieniu. Sekcje 1, 2, 4 i 5 zaczynają się od punktów w docelowej postaci z §2, w wierszach zaczynających się od `- `. Pod punktami stoją notatki robocze, każda w wierszu zaczynającym się od `> `:
 
-- w Kontekście oznaczenia `KSIĘGA` (autor, czas powstania, adresaci, ton), `TOK` (miejsce w księdze, co poprzedza fragment i do czego prowadzi) i `SYTUACJA` (dane historyczno-literackie potrzebne do odczytania);
-- w Strukturze względna waga każdej części;
+- w Kontekście oznaczenia `KSIĘGA` (autor, czas powstania, adresaci, ton), `TOK` (miejsce w księdze, co poprzedza fragment i do czego prowadzi) i `SYTUACJA` (dane historyczno-literackie potrzebne do odczytania); w 5w5 całej księgi `TOK` to miejsce księgi w kanonie i w dziejach zbawienia, a `SYTUACJA` to okazja i cel jej napisania;
+- w Strukturze wiersze `PODZIAŁ — <komentarz> — <zakresy części> — <kotwica>` dla każdego komentarza, który podaje podział, potem wybrany podział z uzasadnieniem i względna waga każdej części;
 - w Teologii biblijnej wiersze `TEZA — KOTWICA — RODZAJ ZWIĄZKU`;
 - w Zastosowaniu most w trzech ogniwach: pierwotni odbiorcy → trwały kierunek → współczesny odbiorca;
 - w sekcji, której dotyczą, 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami, planowane cytaty z odnośnikami i niejasności, których źródła nie rozstrzygają.
@@ -48,7 +48,9 @@ Dalsze punkty podają tylko dane potrzebne do zrozumienia fragmentu: gatunek, mi
 
 ### Struktura
 
-Przedstaw kilka głównych ruchów tekstu z zakresami wersetów, tak by pokazać, jak kolejne części rozwijają argument, narrację albo obraz. W narracji śledź sceny, napięcie i rozwiązanie, a w dyskursie twierdzenia, uzasadnienia, wnioski i wezwania. Werset, który tylko wprowadza mowę, pieśń albo scenę, dołącz do części, którą otwiera, np. Łk 1:67 do pierwszej strofy pieśni Zachariasza.
+Przedstaw kilka głównych ruchów tekstu z zakresami wersetów, tak by pokazać, jak kolejne części rozwijają argument, narrację albo obraz. Części obejmują po kolei każdy werset, bez luk i nakładek. W narracji śledź sceny, napięcie i rozwiązanie, a w dyskursie twierdzenia, uzasadnienia, wnioski i wezwania. Werset, który tylko wprowadza mowę, pieśń albo scenę, dołącz do części, którą otwiera, np. Łk 1:67 do pierwszej strofy pieśni Zachariasza.
+
+Granice części opieraj na podziałach z komentarzy i sprawdzaj je w tekście. Komentarze dzielą tekst z różną szczegółowością i bywają niezgodne, a gotowy zarys może zawierać błąd w zakresie. Odejście od ich podziałów, np. połączenie albo rozdzielenie części, uzasadnij w szkielecie sygnałem tekstu. Nagłówków z zarysu komentarza nie przepisuj, bo zwykle nazywają tematy, a punkt Struktury ujmuje ruch tekstu.
 
 Każdy punkt to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu: „ww. 3–4 — …” albo „w. 5 — …”. Podmiotem zdania jest ten, kto w tej części mówi albo działa, np. „W pierwszej strofie Zachariasz w mocy Ducha Świętego zapowiada, że…”, „Paweł nakazuje Tymoteuszowi…”, „Bóg odpowiada…”. Podmiotem nie jest część tekstu ani jej funkcja literacka, jak w zdaniach „strofa błogosławi Boga” albo „wzrost Jana zamyka opowieść”. Zdanie mówi prosto, co ta osoba głosi albo czyni i po co, np. zapowiada, uzasadnia polecenie, ostrzega albo wzywa do odpowiedzi. Nie streszcza wersetów, nie ma drugiego zdania ani cytatów. Szczegóły przenieś do innych wierszy, a spory i zastrzeżenia zostaw w szkielecie.
 
@@ -79,6 +81,17 @@ Zastosowanie wynika z GMF, zachowuje kierunek ORPS i nie pomija różnicy międz
 
 W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakreślających kontekst, bo odbiorca zna go z wcześniejszych wierszy. Każda sprawa ma osobny punkt. Rozdziel pytania, które wzywają do różnych odpowiedzi, np. o wdzięczność za to, co Bóg już uczynił, i o ufność, że dopełni swoje obietnice. Drugie pytanie zostaje w tym samym punkcie tylko wtedy, gdy pogłębia pierwsze. Pytania wzywają do osobistej odpowiedzi, więc nie są pytaniami retorycznymi w rozumieniu kodu KAZANIE.
 
+### 5w5 całej księgi
+
+5w5 całej księgi ogląda księgę z lotu ptaka. Pomija szczegóły perykop i ujmuje ruch całej księgi. Zależność wierszy jest ta sama co przy fragmencie: Struktura prowadzi do GMF, a GMF wyznacza ORPS i Zastosowanie. Miara z §3 obowiązuje bez zmian. Wiersze różnią się tak:
+
+- **Kontekst:** pierwszy punkt bez zmian ujmuje autora, czas, adresatów i ton księgi. Dalsze punkty podają okazję i cel księgi, łącznie z jej własnymi wypowiedziami o celu, np. Łk 1:1–4 albo J 20:31, oraz miejsce księgi w kanonie i w dziejach zbawienia. Nie opisują tego, co poprzedza tekst.
+- **Struktura:** 3–7 dużych bloków. Punkt ma zakres z rozdziałami i jedno zdanie, np. „1:1–2:13 — …”. Granice bloków bierz z zarysów księgi w komentarzach i sprawdzaj w sygnałach tekstu, np. zmianie adresata, gatunku albo miejsca akcji, formułach przejścia i klamrach kompozycyjnych. Podmiotem zdania jest autor albo główny działający. Nie wyliczaj perykop.
+- **GMF:** jedno zdanie o przesłaniu całej księgi, zbudowane ze zdań Struktury. Test rozpoznawalności przeprowadź wobec ksiąg o podobnym temacie, adresacie albo gatunku, np. 2Tm wobec 1Tm i Tt, a Łk wobec Mt, Mk i Dz.
+- **ORPS:** reakcja pierwszych adresatów na całą księgę, zgodna z jej celem.
+- **Teologia biblijna:** miejsce księgi w przesłaniu Biblii: na jakie wcześniejsze obietnice i tematy odpowiada, co wnosi o osobie i dziele Chrystusa i gdzie dalsze księgi rozwijają jej przesłanie.
+- **Zastosowanie:** pytania wynikające z GMF i ORPS księgi, a nie z pojedynczych perykop.
+
 ## 3. Styl i miara
 
 - Pisz zwartą, naturalną i precyzyjną polszczyzną analityczną, a nie kaznodziejską.
@@ -93,7 +106,7 @@ W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakre�
 
 ## 4. Postać DOCX
 
-- Tytuł brzmi „Konspekt studium biblijnego – <odnośnik>”. Gdy fragment ma utrwaloną nazwę, np. Benedictus, Magnificat albo Nunc dimittis, dopisz ją w nawiasie: „Konspekt studium biblijnego – Łk 1:67–80 (Benedictus)”.
+- Tytuł brzmi „Konspekt studium biblijnego – <odnośnik>”. Gdy fragment ma utrwaloną nazwę, np. Benedictus, Magnificat albo Nunc dimittis, dopisz ją w nawiasie: „Konspekt studium biblijnego – Łk 1:67–80 (Benedictus)”. W 5w5 całej księgi zamiast odnośnika stoi pełna nazwa księgi z pola `bname` w `Bible.json`, np. „Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza”.
 - Pod tytułem stoi tylko tabela o dwóch kolumnach i sześciu wierszach z etykietami KONTEKST, STRUKTURA, GŁÓWNE PRZESŁANIE, OCZEKIWANA REAKCJA ODBIORCÓW, TEOLOGIA BIBLIJNA i ZASTOSOWANIE.
 - Wiersze Kontekst, Struktura, Teologia biblijna i Zastosowanie to listy punktowane, jeden punkt w akapicie. Zakres w Strukturze i odnośnik w Teologii biblijnej są pogrubione. GMF i ORPS to pojedyncze akapity bez listy.
 
@@ -128,8 +141,8 @@ Pięć wzorców korekty:
 
 Recenzent najpierw odpowiada na pięć pytań:
 
-1. Czy podział obejmuje każdy werset, a każdy punkt jednym zdaniem ujmuje sens części w ruchu tekstu, z mówiącym lub działającym jako podmiotem, bez streszczania?
-2. Czy GMF wynika ze Struktury, jednym dobrym zdaniem wyraża sens całego fragmentu, a nie listę szczegółów, i czy po samym GMF, bez odnośnika, rozpoznasz badany fragment?
+1. Czy podział obejmuje każdy werset, ma oparcie w podziałach komentarzy albo uzasadnione odejście od nich, a każdy punkt jednym zdaniem ujmuje sens części w ruchu tekstu, z mówiącym lub działającym jako podmiotem, bez streszczania?
+2. Czy GMF wynika ze Struktury, jednym dobrym zdaniem wyraża sens całego fragmentu, a nie listę szczegółów, i czy po samym GMF, bez odnośnika, rozpoznasz badany fragment albo księgę?
 3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
 4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
 5. Czy powiązania kanoniczne oraz most zastosowania wynikają z GMF?

@@ -6,7 +6,7 @@ Projekt KEKS tworzy po polsku opracowania fragmentów Biblii i kazania ekspozycy
 
 | Zlecenie | Skill | Standard |
 | --- | --- | --- |
-| Pięciominutówka 5w5, czyli konspekt studium fragmentu | [`$write-5w5`](.agents/skills/write-5w5/SKILL.md) | [`tools/styl_5w5.md`](tools/styl_5w5.md) |
+| Pięciominutówka 5w5, czyli konspekt studium fragmentu albo całej księgi | [`$write-5w5`](.agents/skills/write-5w5/SKILL.md) | [`tools/styl_5w5.md`](tools/styl_5w5.md) |
 | Kazanie ekspozycyjne KEKS: nowe, poprawa albo recenzja | [`$write-sermon`](.agents/skills/write-sermon/SKILL.md) | [`tools/keks_zasady.md`](tools/keks_zasady.md) |
 | Same źródła fragmentu: `Bible.md` i `Commentary.md` | [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) | — |
 
@@ -23,7 +23,7 @@ Skill podaje kolejność pracy i polecenia, a standard wymagania wobec treści i
 
 ## Pliki
 
-Katalog fragmentu nazywa się odnośnikiem z przecinkiem i zwykłym łącznikiem, np. `2Tm 2,20-26` albo `2Tm 1,15-2,7`. W treści dokumentów odnośnik ma dwukropek i półpauzę, np. `2Tm 2:20–26`.
+Katalog fragmentu nazywa się odnośnikiem z przecinkiem i zwykłym łącznikiem, np. `2Tm 2,20-26` albo `2Tm 1,15-2,7`. W treści dokumentów odnośnik ma dwukropek i półpauzę, np. `2Tm 2:20–26`. Katalog 5w5 całej księgi nazywa się samym skrótem księgi, np. `5w5/2Tm/2Tm/` z konspektem `2Tm - 5w5.docx`, a ten skrót jest odnośnikiem opracowania.
 
 ```text
 5w5/<SKRÓT>/<FRAGMENT>/
