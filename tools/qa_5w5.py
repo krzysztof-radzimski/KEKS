@@ -1386,8 +1386,8 @@ def validate_fragment(
         )
         if passage.whole_book:
             review += (
-                ". W Kontekście oceń, jak otwarcie wprowadza w sytuację i ton księgi. "
-                "Jak tło historyczne pomaga zrozumieć powód pisania? "
+                ". Czy po wysłuchaniu Kontekstu wiadomo, jak sytuacja autora i odbiorców "
+                "wyjaśnia powód i cel pisania? Co wnosi przywołane tło historyczne? "
                 "Jeśli mowa o sporze, czyją ocenę słyszymy? "
                 "Sprawdź, czy Kontekst unika streszczenia, a synteza uwzględnia wszystkie partie"
             )
