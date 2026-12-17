@@ -61,7 +61,7 @@ class SermonQaTests(unittest.TestCase):
             text=True,
         )
         self.study = self.root / "5w5" / "Jo" / REFERENCE
-        self.write_commentary("> Źródło — dane testowe.\n")
+        self.write_commentary()
         write_study(
             self.study / f"{REFERENCE} - 5w5.docx",
             "Konspekt studium biblijnego – Jo 1:2–2:1",
@@ -72,22 +72,43 @@ class SermonQaTests(unittest.TestCase):
         self.outline = self.fragment / "szkielet.md"
         self.sermon = self.fragment / SERMON
 
-    def write_commentary(self, sources: str) -> None:
+    def write_commentary(self, authors: tuple[str, ...] = ("Mewa", "Kos", "Kruk")) -> None:
+        sources = "".join(
+            f"> Źródło – {author}, *Komentarz*, seria, s. 1, logosres:test{index}.\n"
+            for index, author in enumerate(authors)
+        )
+        extracts = "\n".join(
+            f"## {author}, *Komentarz* (seria)\n\nWyciąg do testu {index}.\n"
+            for index, author in enumerate(authors)
+        )
         (self.study / "Commentary.md").write_text(
-            "# Wyciąg z komentarza — Jo 1,2–2,1\n\n"
+            "# Wyciąg z komentarza – Jo 1,2–2,1\n\n"
             f"{sources}"
+            "> Priority – 3\n"
             "> Pominięcia oznaczono `[…]`.\n\n"
-            "Wyciąg do testu walidatora.\n",
+            f"{extracts}",
+            encoding="utf-8",
+        )
+
+    def write_outline(self, extra: str = "") -> None:
+        self.outline.write_text(
+            "# Jo 1:2–2:1 – szkielet kazania\n\n"
+            f"{extra}\n\n"
+            "**Główna myśl kazania:** Bóg zwraca się do nas.\n\n"
+            "**Planowana odpowiedź:** Mamy Go usłyszeć.\n\n"
+            "## Plan kazania\n\nSłowa z Jo 1:2 prowadzą do Jo 2:1.\n\n"
+            "## Rejestr tez\n\nZwiązek obu wersetów objaśnia Mewa na s. 1.\n",
             encoding="utf-8",
         )
 
     def run_phase(
-        self, phase: str, fragment: Path | None = None
+        self, phase: str, fragment: Path | None = None, *, archive_review: bool = False
     ) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [
                 sys.executable, "-B", str(SCRIPT), str(fragment or self.fragment),
                 "--root", str(self.root), "--phase", phase,
+                *(["--archive-review"] if archive_review else []),
             ],
             check=False,
             capture_output=True,
@@ -95,7 +116,7 @@ class SermonQaTests(unittest.TestCase):
         )
 
     def write_sermon(self, body: str, introduction: str = "Co zrobisz, gdy Bóg zawoła?") -> None:
-        self.outline.write_text("# Szkielet\n\nPlan testowy.\n", encoding="utf-8")
+        self.write_outline()
         write_sermon(
             self.sermon,
             [
@@ -111,9 +132,7 @@ class SermonQaTests(unittest.TestCase):
         sources = self.run_phase("sources")
         self.assertEqual(sources.returncode, 0, sources.stdout + sources.stderr)
 
-        self.outline.write_text(
-            "# Szkielet\n\nCytat kontrolny „Początek.” (Jo 1:1)\n", encoding="utf-8"
-        )
+        self.write_outline("Cytat kontrolny „Początek.” (Jo 1:1)")
         outline = self.run_phase("outline")
         self.assertEqual(outline.returncode, 0, outline.stdout + outline.stderr)
         self.assertIn(f"brak pliku {SERMON}", self.run_phase("final").stdout)
@@ -145,6 +164,132 @@ class SermonQaTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("DOC001", result.stdout)
 
+    def test_sermon_cannot_use_an_empty_or_unrelated_study(self) -> None:
+        for reference, item, code in (
+            ("Jo 1:2–2:1", "[[Kontekst]]", "DOC001"),
+            ("Jo 1:2–2:1", "", "DOC001"),
+            ("Jo 2:2", "Treść wiersza.", "REF002"),
+        ):
+            with self.subTest(reference=reference, item=item):
+                write_study(
+                    self.study / f"{REFERENCE} - 5w5.docx",
+                    f"Konspekt studium biblijnego – {reference}",
+                    {label: [item] for label in STUDY_LABELS},
+                )
+                result = self.run_phase("sources")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn(code, result.stdout)
+
+    def test_archive_review_reports_missing_priority_and_old_outline(self) -> None:
+        path = self.study / "Commentary.md"
+        path.write_text(path.read_text().replace("> Priority – 3\n", ""), encoding="utf-8")
+        self.outline.write_text("# Szkielet\n\nZastany plan.\n", encoding="utf-8")
+        current = self.run_phase("outline")
+        self.assertIn("[BŁĄD COM004]", current.stdout)
+        self.assertIn("[BŁĄD SER009]", current.stdout)
+        archive = self.run_phase("outline", archive_review=True)
+        self.assertEqual(archive.returncode, 0, archive.stdout + archive.stderr)
+        self.assertIn("[RECENZJA COM004]", archive.stdout)
+        self.assertIn("[RECENZJA SER009]", archive.stdout)
+        self.assertIn("Diagnoza archiwalna", archive.stdout)
+
+    def test_outline_checks_both_sentences_plan_and_claims(self) -> None:
+        self.write_outline()
+        original = self.outline.read_text()
+        for before, after, code in (
+            ("Jo 1:2–2:1", "Jo 1:1", "SER009"),
+            ("**Planowana odpowiedź:**", "**Inne pole:**", "SER009"),
+            ("Bóg zwraca się do nas.", "Bóg mówi. Słuchamy.", "DOC002"),
+            ("Mamy Go usłyszeć.", "<Jedno zdanie o przemianie.>", "DOC002"),
+            ("Słowa z Jo 1:2 prowadzą do Jo 2:1.", "<!-- brak planu -->", "SER009"),
+            ("Słowa z Jo 1:2 prowadzą do Jo 2:1.", "- <tok myśli>", "SER009"),
+            ("Związek obu wersetów objaśnia Mewa na s. 1.", "- TODO\n- TBD", "SER009"),
+            ("Związek obu wersetów objaśnia Mewa na s. 1.", "### Nagłówek", "SER009"),
+            ("## Rejestr tez", "## Coś innego", "SER009"),
+        ):
+            with self.subTest(before=before):
+                self.outline.write_text(original.replace(before, after), encoding="utf-8")
+                result = self.run_phase("outline")
+                self.assertIn(f"[BŁĄD {code}]", result.stdout)
+
+    def test_hidden_plan_and_fields_do_not_count(self) -> None:
+        self.write_outline()
+        title, rest = self.outline.read_text().split("\n", 1)
+        self.outline.write_text(f"{title}\nZamówienie.\n<!--\n{rest}\n-->\n", encoding="utf-8")
+        self.assertIn("[BŁĄD SER009]", self.run_phase("outline").stdout)
+
+    def test_intro_and_reading_alone_are_not_a_sermon(self) -> None:
+        self.write_outline()
+        for ending in ([], [("Objaśnienie", "Heading2"), ("TODO", None)]):
+            with self.subTest(ending=ending):
+                write_sermon(self.sermon, [("Wstęp do czytania.", None), *READING, *ending])
+                self.assertIn("[BŁĄD SER001]", self.run_phase("final").stdout)
+
+    def write_signed_reading(self, lines: list[str], body: str = "Objaśnienie tekstu.") -> None:
+        self.write_outline()
+        write_sermon(
+            self.sermon,
+            [READING[0], *((line, "Quote") for line in lines), ("Objaśnienie", "Heading2"), (body, None)],
+        )
+
+    def test_signed_reading_only_identifies_translation_in_archive_review(self) -> None:
+        for lines in (
+            ["„Pierwszy akapit. Drugi akapit.” (Jo 1:2–2:1, BW)"],
+            ["„Pierwszy akapit.", "Drugi akapit.”", "(Jo 1:2-2:1, EKU)."],
+        ):
+            with self.subTest(lines=lines):
+                self.write_signed_reading(lines)
+                self.assertIn("[BŁĄD SER002]", self.run_phase("final").stdout)
+                archive = self.run_phase("final", archive_review=True)
+                self.assertEqual(archive.returncode, 0, archive.stdout + archive.stderr)
+                self.assertEqual(archive.stdout.count("[RECENZJA SER008]"), 1)
+                self.assertIn("Nie zweryfikowano brzmienia", archive.stdout)
+                self.assertNotIn("Orientacyjna długość", archive.stdout)
+
+    def test_archive_reading_requires_correct_scope_and_version(self) -> None:
+        for line in (
+            "„Słowa.” (Jo 1:2, BW)",
+            "„Słowa.” (Jo 1:2–2:1, EIB)",
+            "„Słowa.” (Jo 1:2–2:1)",
+            "„Słowa.” (Jo 1:2–2:1, EKU) Komentarz do czytania.",
+        ):
+            with self.subTest(line=line):
+                self.write_signed_reading([line])
+                self.assertIn("[BŁĄD SER002]", self.run_phase("final", archive_review=True).stdout)
+
+    def test_reading_version_does_not_spread_to_other_quotes(self) -> None:
+        self.write_signed_reading(
+            ["„Słowa.” (Jo 1:2–2:1, BW)"],
+            "„Inne słowa.” (Jo 1:2, BW) oraz „Błąd.” (Jo 2:1) i „Błąd.” (Jo 1:1, EIB)",
+        )
+        archive = self.run_phase("final", archive_review=True)
+        self.assertEqual(archive.stdout.count("[RECENZJA SER008]"), 2, archive.stdout)
+        self.assertEqual(archive.stdout.count("[BŁĄD SER003]"), 2, archive.stdout)
+        self.write_outline("„Inne słowa.” (Jo 1:2, BW)")
+        self.assertIn("[BŁĄD SER008]", self.run_phase("outline").stdout)
+
+    def test_checks_spacing_and_reading_heading(self) -> None:
+        self.write_outline()
+        for index, replacement in (
+            (0, ("Czytanie", None)),
+            (2, ("2 Drugi  werset pierwszego rozdziału.", "Quote")),
+        ):
+            with self.subTest(index=index):
+                changed = READING.copy()
+                changed[index] = replacement
+                write_sermon(self.sermon, [*changed, ("Objaśnienie", "Heading2"), ("Treść.", None)])
+                self.assertIn("[BŁĄD SER002]", self.run_phase("final").stdout)
+        self.write_sermon("„Drugi  werset” (Jo 1:2)")
+        result = self.run_phase("final")
+        self.assertIn("[BŁĄD SER003]", result.stdout)
+        self.assertIn("tylko odstępów", result.stdout)
+        for space in ("\u00a0", "\u202f"):
+            with self.subTest(space=space):
+                self.write_sermon(f"„Błąd.”{space}(Jo 1:2)")
+                result = self.run_phase("final")
+                self.assertIn("[BŁĄD SER003]", result.stdout)
+                self.assertNotIn("tylko odstępów", result.stdout)
+
     def test_reading_does_not_inherit_changed_text_from_local_bible(self) -> None:
         bible = self.study / "Bible.md"
         bible.write_text(
@@ -171,7 +316,7 @@ class SermonQaTests(unittest.TestCase):
             READING[:3],
         ):
             with self.subTest(reading=reading):
-                self.outline.write_text("# Szkielet\n\nPlan.\n", encoding="utf-8")
+                self.write_outline()
                 write_sermon(self.sermon, [*reading, ("Objaśnienie tekstu.", None)])
                 result = self.run_phase("final")
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
@@ -179,7 +324,7 @@ class SermonQaTests(unittest.TestCase):
 
     def test_checks_quotes_against_the_stated_verse(self) -> None:
         wrong_quote = "„Drugi werset” (Jo 2:1)"
-        self.outline.write_text(f"# Szkielet\n\n{wrong_quote}\n", encoding="utf-8")
+        self.write_outline(wrong_quote)
         outline = self.run_phase("outline")
         self.assertEqual(outline.returncode, 1, outline.stdout + outline.stderr)
         self.assertIn("szkielet.md:3", outline.stdout)
@@ -194,22 +339,19 @@ class SermonQaTests(unittest.TestCase):
 
     def test_checks_a_citation_with_quotes_in_the_bible_text(self) -> None:
         quote = "„Powiedział „Amen” i odszedł.” (Jo 2:2)"
-        self.outline.write_text(f"# Szkielet\n\n{quote}\n", encoding="utf-8")
+        self.write_outline(quote)
         valid = self.run_phase("outline")
         self.assertEqual(valid.returncode, 0, valid.stdout + valid.stderr)
 
-        self.outline.write_text(
-            f"# Szkielet\n\n{quote.replace('odszedł', 'został')}\n", encoding="utf-8"
-        )
+        self.write_outline(quote.replace("odszedł", "został"))
         changed = self.run_phase("outline")
         self.assertEqual(changed.returncode, 1, changed.stdout + changed.stderr)
         self.assertIn("SER003", changed.stdout)
 
     def test_rejects_names_of_source_authors_in_sermon(self) -> None:
-        self.write_commentary(
-            "> Źródło – Jan Kowalski, *Komentarz testowy* (Warszawa, 2000), sekcja 1.\n"
-            "> Źródło — F. F. Bruce, *The Book of the Acts* (Grand Rapids, 1988), sekcja 2.\n"
-        )
+        self.write_commentary(("Jan Kowalski", "F. F. Bruce", "Mewa"))
+        path = self.study / "Commentary.md"
+        path.write_text(path.read_text().replace("– F. F.", "\u2014 F. F."), encoding="utf-8")
         self.write_sermon("Jak zauważa Kowalski, tekst jest jasny.")
         named = self.run_phase("final")
         self.assertEqual(named.returncode, 1, named.stdout + named.stderr)
@@ -226,21 +368,28 @@ class SermonQaTests(unittest.TestCase):
         self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
         self.assertNotIn("SER004", clean.stdout)
 
-    def test_warns_when_sermon_sounds_like_a_lecture_on_commentaries(self) -> None:
+    def test_leaves_literary_vocabulary_to_review(self) -> None:
         self.write_sermon("Komentatorzy różnią się w tym wykładzie, a nie o wykładzinę.")
         result = self.run_phase("final")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(result.stdout.count("[OSTRZEŻENIE SER005]"), 2)
+        self.assertEqual(result.stdout.count("[RECENZJA SER005]"), 2)
         self.assertIn(f"{SERMON}, akapit", result.stdout)
 
-    def test_warns_about_opening_formula_announcements_and_self_answers(self) -> None:
+    def test_surname_resembling_another_word_requires_review(self) -> None:
+        self.write_sermon("Według Kossaka scena wyglądała inaczej.")
+        result = self.run_phase("final")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("[RECENZJA SER004]", result.stdout)
+
+    def test_allows_addressing_listeners_and_answering_a_question(self) -> None:
         self.write_sermon(
             "Czy to sprzeczność? Nie. A teraz mój wniosek.",
             introduction="Bracia i siostry, zauważcie, co mówi tekst.",
         )
         result = self.run_phase("final")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(result.stdout.count("[OSTRZEŻENIE SER006]"), 4)
+        self.assertNotIn("SER006", result.stdout)
+        self.assertIn("[RECENZJA SEM004]", result.stdout)
 
         self.write_sermon("Paweł nie podaje tu metody. Daje miarę. Krew? Tak mówi stróż.")
         clean = self.run_phase("final")

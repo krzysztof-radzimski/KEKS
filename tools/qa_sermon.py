@@ -18,6 +18,7 @@ from qa_5w5 import (
     STUDY_ROOT,
     TEMPLATE_MARK_RE,
     WORD_RE,
+    WORDS_PER_MINUTE,
     DocxError,
     DocxParagraph,
     Issue,
@@ -25,36 +26,32 @@ from qa_5w5 import (
     canonical_passage,
     check_bible,
     check_commentary,
+    check_sentence_field,
     docx_paragraphs,
+    has_content,
+    labeled_field,
     one_line,
+    prose_reference,
     read_docx,
-    read_study_docx,
+    read_filled_study,
+    section_ranges,
+    spacing_note,
     study_docx_path,
+    visible_markdown,
 )
 
 
 SERMON_SUFFIX = " - Kazanie.docx"
 QUOTE_REFERENCE_RE = re.compile(
-    rf"[ \t]*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\)"
+    rf"[^\S\r\n]*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})(?:,\s*(?P<version>[A-Z]{{2,}}))?\)"
 )
-WORDS_PER_MINUTE = 145
-# Akapity czytania: „17 Tekst wersetu” oraz „Rozdział 21” przy perykopie z kilku rozdziałów.
-VERSE_LINE_RE = re.compile(r"\d+ \S")
-CHAPTER_LINE_RE = re.compile(r"Rozdział \d+")
+ARCHIVE_READING_RE = re.compile(
+    rf'„(?P<body>.+)”\s*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern}),\s*(?P<version>BW|EKU)\)\.?'
+)
 # Kazanie objaśnia tekst; te słowa zwykle zdradzają odwołanie do literatury albo ton wykładu.
 LITERATURE_WORD_RE = re.compile(
     r"(?<!\w)(?:komentator|komentarz|egzeget|wykład(?!zin))\w*", re.IGNORECASE
 )
-# Zapowiedzi, etykiety nad własnymi zdaniami i pytania z gotową odpowiedzią osłabiają tok kazania.
-META_COMMENTARY_RE = re.compile(
-    r"(?<!\w)(?:zauważcie|spójrzmy|zobaczmy|pomyślcie|zapytajmy siebie|teraz dochodzimy"
-    r"|mój wniosek|moim wnioskiem|wyciągam z tego wniosek|moje zastosowanie|moim zastosowaniem"
-    r"|krok dalej|żeby nie przesadzić)(?!\w)"
-    r"|\?[ \t]+(?:nie|tak)[.!]",
-    re.IGNORECASE,
-)
-# Formułka na otwarcie odkłada moment, w którym słuchacz wchodzi w sprawę tekstu.
-OPENING_FORMULA_RE = re.compile(r"(?:bracia i siostry|drodzy|kochani|umiłowani)(?!\w)", re.IGNORECASE)
 # Metryka podaje autorów przed tytułem w kursywie: „Autor, *Tytuł*, …”.
 SOURCE_AUTHORS_RE = re.compile(r"(?P<authors>[^*„”]+?),\s*\*")
 AUTHOR_SPLIT_RE = re.compile(r"\s+(?:i|oraz|and)\s+|\s*[;&]\s*")
@@ -68,18 +65,40 @@ def study_dir(root: Path, passage: object) -> Path:
     return root / STUDY_ROOT / passage.book / passage.folder_reference
 
 
-def read_outline(path: Path, issues: list[Issue]) -> str:
+def read_outline(path: Path, passage: object, issues: list[Issue], archive_review: bool) -> str:
     if not path.is_file():
         add(issues, "BŁĄD", "SER001", f"brak pliku {path.name}")
         return ""
-    markdown = path.read_text(encoding="utf-8")
-    if not WORD_RE.search(MARKDOWN_HEADING_RE.sub("", markdown)):
+    markdown = visible_markdown(path.read_text(encoding="utf-8"))
+    if not has_content(MARKDOWN_HEADING_RE.sub("", markdown)):
         add(issues, "BŁĄD", "SER001", f"brak treści w {path.name}")
         return ""
+    if archive_review:
+        add(issues, "RECENZJA", "SER009", "sprawdź plan, przesłanie, odpowiedź i źródła w zastanym układzie")
+        return markdown
+    title = f"# {prose_reference(passage)} – szkielet kazania"
+    if markdown.splitlines()[0].strip().replace(" \u2014 ", " – ") != title:
+        add(issues, "BŁĄD", "SER009", f"oczekiwany tytuł szkieletu to „{title}”")
+    for label in ("Główna myśl kazania", "Planowana odpowiedź"):
+        fields = labeled_field(markdown, label)
+        if len(fields) != 1:
+            add(issues, "BŁĄD", "SER009", f"wpisz jedno pole **{label}:** w szkielecie")
+        else:
+            check_sentence_field(label, fields[0][3], issues)
+    titles, ranges = section_ranges(markdown)
+    for label in ("Plan kazania", "Rejestr tez"):
+        if titles.count(label) != 1:
+            add(issues, "BŁĄD", "SER009", f"wpisz jedną sekcję ## {label} w szkielecie")
+            continue
+        start, end = ranges[label]
+        if not has_content(MARKDOWN_HEADING_RE.sub("", markdown[start:end])):
+            add(issues, "BŁĄD", "SER009", f"uzupełnij sekcję {label} w szkielecie")
     return markdown
 
 
-def check_tagged_quotes(locate: Locate, text: str, bible: dict, issues: list[Issue]) -> None:
+def check_tagged_quotes(
+    locate: Locate, text: str, bible: dict, issues: list[Issue], archive_review: bool
+) -> None:
     openings: list[int] = []
     for mark in re.finditer(r"[„”]", text):
         if mark.group() == "„":
@@ -100,12 +119,21 @@ def check_tagged_quotes(locate: Locate, text: str, bible: dict, issues: list[Iss
         except EXTRACTOR.ExtractionError as exc:
             add(issues, "BŁĄD", "SER003", f"{location} – {reference} – {exc}")
             continue
-        if not quote.strip() or quote not in " ".join(verse for _, _, verse in verses):
+        version = attribution.group("version")
+        if version not in (None, "EIB") and quote.strip():
+            add(
+                issues, "RECENZJA" if archive_review else "BŁĄD", "SER008",
+                f"{location} – {reference}, {version}. Nie zweryfikowano cytatu w tym przekładzie.",
+            )
+            continue
+        source = " ".join(verse for _, _, verse in verses)
+        if not quote.strip() or quote not in source:
             add(
                 issues,
                 "BŁĄD",
                 "SER003",
-                f"{location} – cytat nie jest znakowo zgodny z {reference} w Bible.json",
+                f"{location} – cytat nie jest znakowo zgodny z {reference} w Bible.json."
+                + spacing_note(quote, source),
             )
 
 
@@ -146,44 +174,24 @@ def check_sources_in_prose(
     for surname in authors:
         for match in name_pattern(surname).finditer(prose):
             location = locate(prose.count("\n", 0, match.start()) + 1)
+            # To samo nazwisko lub jego rdzeń może oznaczać też postać biblijną.
+            context = prose[max(0, match.start() - 60) : match.start()]
+            attribution = re.search(r"\b(?:według|zdaniem|jak (?:pisze|twierdzi|zauważa))\s+$", context, re.I)
+            explicit = attribution and (
+                match.group() == surname or prose[match.end():].startswith(("’", "'"))
+            )
             add(
-                issues,
-                "BŁĄD",
-                "SER004",
-                f"{location} – proza wymienia autora wyciągu ({match.group()}); "
-                "kazanie objaśnia tekst bez powoływania się na komentatorów",
+                issues, "BŁĄD" if explicit else "RECENZJA", "SER004",
+                f"{location} – sprawdź, czy „{match.group()}” to powołanie na autora wyciągu ({surname})",
             )
     for match in LITERATURE_WORD_RE.finditer(prose):
         location = locate(prose.count("\n", 0, match.start()) + 1)
         add(
             issues,
-            "OSTRZEŻENIE",
+            "RECENZJA",
             "SER005",
             f"{location} – słowo „{match.group()}”: kazanie nie referuje komentarzy "
             "i nie nazywa siebie wykładem",
-        )
-
-
-def check_spoken_style(
-    locate: Locate, prose: str, introduction: list[tuple[int, str]], issues: list[Issue]
-) -> None:
-    for number, text in introduction:
-        if OPENING_FORMULA_RE.match(text):
-            add(
-                issues,
-                "OSTRZEŻENIE",
-                "SER006",
-                f"{locate(number)} – wprowadzenie zaczyna się formułką; zdanie ma od razu "
-                "wprowadzić w sprawę tekstu",
-            )
-    for match in META_COMMENTARY_RE.finditer(prose):
-        location = locate(prose.count("\n", 0, match.start()) + 1)
-        add(
-            issues,
-            "OSTRZEŻENIE",
-            "SER006",
-            f"{location} – „{match.group().strip()}”: zapowiedź, etykieta albo pytanie "
-            "z gotową odpowiedzią; tok ma wynikać z tekstu",
         )
 
 
@@ -196,39 +204,47 @@ def expected_reading(passage: object, verses: list[tuple[int, int, str]]) -> lis
         if show_chapters and chapter != current:
             lines.append(f"Rozdział {chapter}")
             current = chapter
-        lines.append(one_line(f"{verse} {text}"))
+        lines.append(f"{verse} {text}")
     return lines
 
 
 def check_reading(
     name: str,
     texts: list[str],
+    paragraphs: list[DocxParagraph],
     passage: object,
     verses: list[tuple[int, int, str]],
     issues: list[Issue],
-) -> tuple[int | None, set[int], bool]:
-    """Zwraca indeks akapitu „Czytanie”, indeksy akapitów czytania i zgodność z Bible.json."""
+    archive_review: bool,
+) -> tuple[set[int], bool]:
+    """Zwraca indeksy akapitów czytania i informację o potwierdzeniu tekstu EIB."""
     positions = [index for index, text in enumerate(texts) if text == "Czytanie"]
-    if len(positions) != 1:
+    if len(positions) != 1 or not paragraphs[positions[0]].heading:
         add(
             issues,
             "BŁĄD",
             "SER002",
             f"{name} wymaga jednego nagłówka „Czytanie” przed tekstem perykopy",
         )
-        return None, set(), False
+        return set(), False
 
-    reading: set[int] = set()
-    actual: list[str] = []
-    for index in range(positions[0] + 1, len(texts)):
-        text = texts[index]
-        if not text:
-            continue
-        if not (VERSE_LINE_RE.match(text) or CHAPTER_LINE_RE.fullmatch(text)):
-            break
-        reading.add(index)
-        actual.append(text)
-    matches = actual == expected_reading(passage, verses)
+    start = positions[0] + 1
+    end = next((i for i in range(start, len(texts)) if paragraphs[i].heading), len(texts))
+    positions = [i for i in range(start, end) if texts[i]]
+    actual = [texts[i] for i in positions]
+    if archive_review:
+        signed = ARCHIVE_READING_RE.fullmatch(" ".join(actual))
+        if (
+            signed and has_content(signed.group("body"))
+            and signed.group("reference").replace("-", "–") == prose_reference(passage)
+        ):
+            add(
+                issues, "RECENZJA", "SER008",
+                f"czytanie {signed.group('version')} – podpis wskazuje {prose_reference(passage)}. "
+                "Nie zweryfikowano brzmienia ani kompletności w tym przekładzie.",
+            )
+            return set(positions), False
+    matches = [paragraphs[i].text for i in positions] == expected_reading(passage, verses)
     if not matches:
         add(
             issues,
@@ -238,7 +254,8 @@ def check_reading(
             "werset z numerem na początku, a przy kilku rozdziałach akapit „Rozdział N” "
             "przed wersetami rozdziału",
         )
-    return positions[0], reading, matches
+    # Błędne czytanie nie może ukryć cytatów w dalszej prozie.
+    return set(positions) if matches else set(), matches
 
 
 def check_sermon(
@@ -248,6 +265,7 @@ def check_sermon(
     bible: dict,
     authors: list[str],
     issues: list[Issue],
+    archive_review: bool,
 ) -> int | None:
     """Sprawdza DOCX kazania; zwraca liczbę słów z czytaniem albo None."""
     if not path.is_file():
@@ -268,17 +286,17 @@ def check_sermon(
     def locate(number: int) -> str:
         return f"{path.name}, akapit {number}"
 
-    start, reading, reading_ok = check_reading(path.name, texts, passage, verses, issues)
+    reading, reading_ok = check_reading(
+        path.name, texts, paragraphs, passage, verses, issues, archive_review
+    )
     # Jeden wiersz na akapit, więc numer wiersza prozy jest numerem akapitu dokumentu.
-    prose = "\n".join("" if index in reading else text for index, text in enumerate(texts))
-    introduction = [
-        (index + 1, text)
-        for index, text in enumerate(texts[: start or 0])
-        if text and not paragraphs[index].heading
-    ]
-    check_tagged_quotes(locate, prose, bible, issues)
+    prose = "\n".join(
+        "" if index in reading else paragraph.text.replace("\n", " ")
+        for index, paragraph in enumerate(paragraphs)
+    )
+    check_tagged_quotes(locate, prose, bible, issues, archive_review)
     check_sources_in_prose(locate, prose, authors, issues)
-    check_spoken_style(locate, prose, introduction, issues)
+    add(issues, "RECENZJA", "SEM004", "oceń ton, rytm mowy i cel powtórzeń w kontekście całej perykopy")
 
     spoken = "\n".join(
         text
@@ -286,7 +304,13 @@ def check_sermon(
         if index not in reading and not paragraphs[index].heading
     )
     prose_words = len(WORD_RE.findall(EXPLICIT_BIBLE_REFERENCE_RE.sub("", spoken)))
-    if not prose_words:
+    if reading:
+        after = "\n".join(
+            p.text for p in paragraphs[max(reading) + 1:] if not p.heading
+        )
+        if not has_content(EXPLICIT_BIBLE_REFERENCE_RE.sub("", after)):
+            add(issues, "BŁĄD", "SER001", "brak treści kazania po czytaniu")
+    elif not prose_words:
         add(issues, "BŁĄD", "SER001", "brak tekstu kazania poza czytaniem")
     if not reading_ok:
         return None
@@ -299,16 +323,23 @@ def validate_fragment(
     phase: str,
     commentary: Path | None,
     commentary_alias: str | None,
+    archive_review: bool = False,
 ) -> tuple[list[Issue], int | None]:
     issues: list[Issue] = []
+    if commentary is not None and (phase != "sources" or archive_review):
+        add(issues, "BŁĄD", "COM004", "pojedynczy eksport służy wyłącznie do porównania w fazie sources")
+        return issues, None
     passage, verses, ordinals = canonical_passage(root, fragment, issues)
     if passage is None:
+        return issues, None
+    if passage.whole_book:
+        add(issues, "BŁĄD", "REF001", "podstawą kazania jest 5w5 konkretnej perykopy")
         return issues, None
     base = study_dir(root, passage)
     if base.is_dir():
         check_bible(base, passage, verses, issues)
-        check_commentary(base, passage, ordinals, issues, commentary, commentary_alias)
-        read_study_docx(study_docx_path(base), issues)
+        check_commentary(base, passage, ordinals, issues, commentary, commentary_alias, archive_review)
+        read_filled_study(study_docx_path(base), prose_reference(passage), issues)
     else:
         # Recenzja dawnego kazania może przebiec bez 5w5; nowe kazanie wymaga konspektu.
         add(
@@ -322,8 +353,8 @@ def validate_fragment(
         return issues, None
 
     bible = EXTRACTOR.load_bible(root / "Bible.json")
-    outline = read_outline(fragment / "szkielet.md", issues)
-    check_tagged_quotes(lambda line: f"szkielet.md:{line}", outline, bible, issues)
+    outline = read_outline(fragment / "szkielet.md", passage, issues, archive_review)
+    check_tagged_quotes(lambda line: f"szkielet.md:{line}", outline, bible, issues, archive_review)
     if phase == "outline":
         return issues, None
 
@@ -334,6 +365,7 @@ def validate_fragment(
         bible,
         source_authors(base / "Commentary.md"),
         issues,
+        archive_review,
     )
     return issues, word_count
 
@@ -372,6 +404,10 @@ def main() -> int:
         choices=("sources", "outline", "final"),
         help="Zakres bramki: podstawa 5w5, szkielet albo DOCX kazania (domyślnie).",
     )
+    parser.add_argument(
+        "--archive-review", action="store_true",
+        help="Diagnoza zastanej metryki, planu i podpisanego czytania BW lub EKU.",
+    )
     parser.add_argument("--commentary", type=Path, help="Eksport do porównania wyciągu.")
     parser.add_argument("--commentary-alias", help="Dodatkowa nazwa księgi w eksporcie.")
     parser.add_argument(
@@ -383,7 +419,9 @@ def main() -> int:
     args = parser.parse_args()
     if args.commentary_alias and args.commentary is None:
         parser.error("--commentary-alias wymaga opcji --commentary.")
-    if args.export_text is not None and (args.phase or args.commentary):
+    if args.commentary and (args.phase != "sources" or args.archive_review):
+        parser.error("--commentary służy wyłącznie porównaniu jednego eksportu z --phase sources.")
+    if args.export_text is not None and (args.phase or args.commentary or args.archive_review):
         parser.error("--export-text nie łączy się z opcjami kontroli.")
     phase = args.phase or "final"
 
@@ -399,12 +437,14 @@ def main() -> int:
         return export_sermon(fragment, args.export_text)
     try:
         issues, word_count = validate_fragment(
-            root, fragment, phase, args.commentary, args.commentary_alias
+            root, fragment, phase, args.commentary, args.commentary_alias, args.archive_review
         )
     except (OSError, RuntimeError, UnicodeError) as exc:
         print(f"Błąd wykonania kontroli: {exc}", file=sys.stderr)
         return 2
 
+    if args.archive_review:
+        print("Diagnoza archiwalna. Nie potwierdza gotowości nowego kazania.")
     for issue in issues:
         print(f"[{issue.level} {issue.code}] {issue.message}")
     errors = sum(issue.level == "BŁĄD" for issue in issues)

@@ -48,7 +48,7 @@ STUDY_LABELS = (
 )
 STUDY_SUFFIX = " - 5w5.docx"
 STUDY_TITLE_PREFIX = "Konspekt studium biblijnego – "
-MIN_WORDS, TARGET_MAX_WORDS, HARD_MAX_WORDS = 650, 850, 900
+WORDS_PER_MINUTE = 145
 
 BOOK_TOKEN_RE = (
     r"(?:[1-3]\s*)?[A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]*"
@@ -87,10 +87,12 @@ NON_BOOK_REFERENCE_LEADS = {
     "zobacz",
 }
 QUOTE_RE = re.compile(r"„([^„”]+)”")
-MARKDOWN_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
+MARKDOWN_HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 OMISSION_RE = re.compile(r"(?m)^\s*\[…\]\s*$")
 # Nowe metryki i punkty mają półpauzę. W starszych plikach separatorem była pauza.
 SOURCE_LINE_RE = re.compile(r"> Źródło [–—] (?P<details>\s*\S.*)")
+PRIORITY_RE = re.compile(r"> Priority – (?P<count>\d+)(?: – (?P<reason>.+))?")
+SOURCE_NAME_RE = re.compile(r"(?P<name>[^*\n]+?,\s*\*[^*\n]+\*)")
 WORD_RE = re.compile(r"[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+(?:[–-][0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+)*")
 ABBREVIATION_RE = re.compile(
     r"\b(?:np|por|tj|tzn|m\.in|św|dr|ks|itd|itp|zob)\.", flags=re.I
@@ -99,7 +101,7 @@ ABBREVIATION_RE = re.compile(
 TEMPLATE_MARK_RE = re.compile(r"\[\[|\]\]")
 # Fragment w `…`, np. kotwica z nagłówkiem komentarza „(2 Tim 2:14–26)”, nie jest odnośnikiem EIB.
 CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
-# Punkt Struktury: „ww. 3–4 – jedno zdanie” albo „w. 5 – jedno zdanie”.
+# Punkty Struktury w perykopie oraz w całej księdze.
 STRUCTURE_ITEM_RE = re.compile(
     r"(?P<lead>ww?\.\s*\d+(?::\d+)?(?:\s*[–—-]\s*\d+(?::\d+)?)?)\s+[–—]\s+(?P<body>\S.*)",
     re.S,
@@ -113,13 +115,13 @@ STRUCTURE_RANGE_RE = re.compile(
     r"(?:ww?\.\s*)?(?:(?P<sc>\d+):)?(?P<sv>\d+)"
     r"(?:\s*[–—-]\s*(?:(?P<ec>\d+):)?(?P<ev>\d+))?"
 )
-# Punkt Teologii biblijnej: „Rdz 22:16–17 – jedno zdanie”.
+# Punkt Teologii biblijnej z odnośnikiem i objaśnieniem.
 THEOLOGY_ITEM_RE = re.compile(
-    rf"(?P<lead>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\s+[–—]\s+(?P<body>\S.*)", re.S
+    rf"(?P<lead>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})(?:\s+[–\u2014](?:\s+(?P<body>\S.*))?)?", re.S
 )
-# Koniec zdania oznajmującego, po którym zaczyna się następne zdanie.
-DECLARATIVE_END_RE = re.compile(
-    r"[.!…](?=[”’\"')\]]*\s+[„\"(]?[A-ZĄĆĘŁŃÓŚŹŻ])"
+PLACEHOLDER_RE = re.compile(
+    r"(?:TODO|TBD|do (?:uzupełnienia|wpisania)|tu (?:miał|miała|miało) być\b.*|<[^<>]+>|\[\[.+?\]\])[.!…]*",
+    re.I,
 )
 
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -206,16 +208,42 @@ def one_line(text: str) -> str:
     return re.sub(r"\s+", " ", text.translate(NON_BREAKING_SPACES)).strip()
 
 
+def spacing_note(quote: str, source: str) -> str:
+    """Wyjaśnia różnicę w odstępach bez zmiany wyniku porównania znakowego."""
+    normalized = one_line(quote)
+    if normalized and normalized in one_line(source):
+        return " Różnica dotyczy tylko odstępów."
+    return ""
+
+
 def count_words(text: str) -> int:
     """Liczy słowa rozdzielone odstępami; same znaki interpunkcyjne nie są słowami."""
     return sum(1 for token in text.split() if WORD_RE.search(token))
 
 
+def visible_markdown(text: str) -> str:
+    """Pomija komentarze HTML bez zmiany numeracji wierszy w komunikatach."""
+    return re.sub(r"<!--.*?(?:-->|\Z)", lambda m: "\n" * m.group().count("\n"), text, flags=re.S)
+
+
+def has_content(text: str, *, excerpt: bool = False) -> bool:
+    """Odrzuca puste pola i jawne znaczniki robocze. Sens ocenia recenzja."""
+    visible = visible_markdown(text)
+    if not excerpt and TEMPLATE_MARK_RE.search(visible):
+        return False
+    for line in visible.splitlines():
+        value = re.sub(r"^(?:[-+*>]|\d+[.)])\s+", "", line.strip())
+        if re.search(r"[^\W\d_]", value) and not PLACEHOLDER_RE.fullmatch(value):
+            return True
+    return False
+
+
 def sentence_count(text: str) -> int:
     """Ostrożna heurystyka dla krótkich pól GMF i ORPS."""
     protected = ABBREVIATION_RE.sub("", text)
+    # Pytanie przytoczone wewnątrz zdania może kończyć się przed małą literą.
     endings = re.findall(
-        r"[.!?](?=(?:[”’\"')\]]*)?(?:\s+[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]|\s*$))",
+        r"[.!?](?![”’\"]\s+[a-ząćęłńóśźż])(?=[”’\"')\]]*(?:\s+[„«\"(]?[^\W\d_]|\s*$))",
         protected,
     )
     return len(endings)
@@ -294,7 +322,7 @@ def _paragraph(element: ElementTree.Element, styles: dict[str, tuple[bool, bool]
         parts.append(text)
         if text.strip():
             bold_runs.append(_switched_on(run.find(f"{W_NS}rPr"), "b"))
-    text = "".join(parts).translate(NON_BREAKING_SPACES)
+    text = "".join(parts)
 
     properties = element.find(f"{W_NS}pPr")
     style_id, outline, numbered = "", False, False
@@ -610,6 +638,46 @@ def check_bible(
         )
 
 
+def check_priority(
+    sources: list[str], declaration: re.Match[str], body: str, issues: list[Issue]
+) -> None:
+    """Sprawdza zadeklarowaną kolejność i pokrycie. Kartę Priority sprawdza się w Logos."""
+    count = int(declaration.group("count"))
+    reason = declaration.group("reason") or ""
+    if len(sources) < 2 or count > len(sources):
+        add(issues, "BŁĄD", "COM004", "potrzeba kilku różnych komentarzy i poprawnej liczby z Priority")
+    if count < 3:
+        if not has_content(reason):
+            add(issues, "BŁĄD", "COM004", "wyjaśnij w metryce, dlaczego w Priority było mniej niż trzy komentarze")
+        else:
+            add(issues, "RECENZJA", "COM004", f"potwierdź dostępność w Logos (Priority {count}) – {reason}")
+
+    def key(name: str) -> str:
+        return re.sub(r"\s*,\s*\*", ", *", one_line(name)).casefold()
+
+    names: list[str] = []
+    for source in sources:
+        match = SOURCE_NAME_RE.match(source)
+        if not match or not has_content(source[match.end():]) or re.search(r"<[^>]+>", source):
+            add(issues, "BŁĄD", "COM002", "uzupełnij autora, *tytuł* i dane lokalizujące komentarz")
+            return
+        names.append(key(match.group("name")))
+    if len(set(names)) != len(names):
+        add(issues, "BŁĄD", "COM004", "powtórzono ten sam komentarz w metryce")
+
+    parts = re.split(r"(?m)^##[ \t]+(.+?)$", visible_markdown(body))
+    if len(parts) != 2 * len(names) + 1 or parts[0].strip():
+        add(issues, "BŁĄD", "COM005", "każdemu źródłu musi odpowiadać osobny wyciąg pod nagłówkiem ##")
+        return
+    for index, name in enumerate(names):
+        heading = SOURCE_NAME_RE.match(parts[2 * index + 1])
+        content = parts[2 * index + 2]
+        if not heading or key(heading.group("name")) != name:
+            add(issues, "BŁĄD", "COM005", f"wyciąg {index + 1} nie odpowiada metryce lub kolejności źródeł")
+        if not has_content(MARKDOWN_HEADING_RE.sub("", content), excerpt=True):
+            add(issues, "BŁĄD", "COM005", f"brak tekstu komentarza w wyciągu {index + 1}")
+
+
 def check_commentary(
     fragment_dir: Path,
     passage: object,
@@ -617,6 +685,7 @@ def check_commentary(
     issues: list[Issue],
     source_path: Path | None,
     commentary_alias: str | None,
+    archive_review: bool = False,
 ) -> None:
     local_path = fragment_dir / "Commentary.md"
     if not local_path.is_file():
@@ -638,17 +707,15 @@ def check_commentary(
         )
 
     preamble_lines = preamble.splitlines()
+    priority = PRIORITY_RE.fullmatch(preamble_lines[-2]) if len(preamble_lines) >= 2 else None
+    source_lines = preamble_lines[:-2] if priority else preamble_lines[:-1]
+    sources = [SOURCE_LINE_RE.fullmatch(line) for line in source_lines]
     has_attribution = (
         len(preamble_lines) >= 2
         and preamble_lines[-1] == "> Pominięcia oznaczono `[…]`."
-        and all(SOURCE_LINE_RE.fullmatch(line) for line in preamble_lines[:-1])
+        and bool(sources) and all(sources)
     )
-    if not any(
-        line.strip()
-        and not line.lstrip().startswith("#")
-        and line.strip() not in {"---", "[…]", "[...]"}
-        for line in body.splitlines()
-    ):
+    if not has_content(MARKDOWN_HEADING_RE.sub("", body), excerpt=True):
         add(
             issues,
             "BŁĄD",
@@ -656,6 +723,8 @@ def check_commentary(
             "lokalny Commentary.md nie zawiera treści źródłowej poza nagłówkami",
         )
 
+    if priority and has_attribution:
+        check_priority([m.group("details") for m in sources if m], priority, body, issues)
     if source_path is None:
         if not has_attribution:
             add(
@@ -664,10 +733,17 @@ def check_commentary(
                 "COM002",
                 "podaj źródło wyciągu w preambule Commentary.md",
             )
+        elif not priority:
+            add(
+                issues, "RECENZJA" if archive_review else "BŁĄD", "COM004",
+                "brak deklaracji Priority w Commentary.md. Sprawdź dobór w Logos "
+                "przed nową pracą. Do oceny archiwum służy --archive-review.",
+            )
         if any(line.strip() == "[...]" for line in body.splitlines()):
             add(issues, "BŁĄD", "COM003", "pominięcia oznaczaj znakiem […]")
         return
 
+    add(issues, "RECENZJA", "COM004", "porównanie pojedynczego eksportu nie potwierdza doboru źródeł z Priority")
     if passage.whole_book:
         add(
             issues,
@@ -802,7 +878,7 @@ def check_biblical_quotes(
     passage_verses: list[tuple[int, int, str]],
     issues: list[Issue],
 ) -> None:
-    passage_texts = [text for _, _, text in passage_verses]
+    passage_text = " ".join(text for _, _, text in passage_verses)
     for quote_match in QUOTE_RE.finditer(markdown):
         quote = quote_match.group(1)
         direct: tuple[int, int, str, re.Match[str], list[tuple[int, int, str]]] | None = None
@@ -831,16 +907,18 @@ def check_biblical_quotes(
 
         if direct is not None:
             verses = direct[4]
-            if verses and quote not in " ".join(text for _, _, text in verses):
+            source = " ".join(text for _, _, text in verses)
+            if verses and quote not in source:
                 add(
                     issues,
                     "BŁĄD",
                     "BIB002",
-                    f"cytat „{quote}” nie jest znakowo zgodny ze wskazanym tekstem Bible.json",
+                    f"cytat „{quote}” nie jest znakowo zgodny ze wskazanym tekstem Bible.json."
+                    + spacing_note(quote, source),
                 )
             continue
 
-        if quote in " ".join(passage_texts):
+        if quote in passage_text:
             continue
         if WORD_RE.search(quote):
             add(
@@ -849,7 +927,8 @@ def check_biblical_quotes(
                 "DOC102",
                 f"frazy „{quote}” nie znaleziono znakowo w opracowywanym fragmencie "
                 "ani nie powiązano jej bezpośrednio z odnośnikiem; sprawdź, czy jest "
-                "cytatem biblijnym, a jeśli nie, oznacz ją inaczej",
+                "cytatem biblijnym, a jeśli nie, oznacz ją inaczej."
+                + spacing_note(quote, passage_text),
             )
 
 
@@ -936,9 +1015,9 @@ def check_text(text: str, passage: object, bible: dict, issues: list[Issue]) -> 
 
 
 def check_sentence_field(label: str, raw_value: str, issues: list[Issue]) -> None:
-    """GMF i ORPS: jedno pełne zdanie bez listy, z ostrzeżeniem przy rozwlekłości."""
+    """GMF i ORPS: jedno pełne zdanie bez listy."""
     value = re.sub(r"\s+", " ", raw_value).strip()
-    if sentence_count(value) != 1:
+    if not has_content(value) or sentence_count(value) != 1:
         add(issues, "BŁĄD", "DOC002", f"pole {label} musi być jednym pełnym zdaniem")
     if not re.search(r"[.!?](?:[”’\"')\]]*)$", raw_value.strip()):
         add(
@@ -954,18 +1033,32 @@ def check_sentence_field(label: str, raw_value: str, issues: list[Issue]) -> Non
             "DOC002",
             f"pole {label} nie może zawierać listy ani dopisku punktowego",
         )
-    limit = 70 if label == "GMF" else 55
-    words = len(WORD_RE.findall(value))
-    if words > limit:
-        add(
-            issues,
-            "OSTRZEŻENIE",
-            "DOC104",
-            f"pole {label} ma {words} słów; sprawdź jego zwięzłość",
-        )
+
 
 
 # ---------------------------------------------------------------- szkielet Markdown
+
+
+def outline_items(
+    section: str, title: str, issues: list[Issue], archive_review: bool
+) -> list[str]:
+    """Oddziela docelowe punkty od podstawy rozstrzygnięć w notatkach."""
+    items: list[str] = []
+    notes = []
+    for line in section.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("- ") and not notes and has_content(line[2:]):
+            items.append(line[2:])
+        elif line.startswith("> ") and has_content(line[2:]):
+            notes.append(line[2:])
+        else:
+            add(issues, "BŁĄD", "DOC001", f"{title} – oczekiwano punktu '- ' albo notatki '> ' z treścią")
+    if not items:
+        add(issues, "BŁĄD", "DOC001", f"{title} – brak punktów do konspektu")
+    if not notes and not archive_review:
+        add(issues, "BŁĄD", "DOC007", f"{title} – brak roboczego uzasadnienia pod punktami")
+    return items
 
 
 def check_outline(
@@ -973,12 +1066,13 @@ def check_outline(
     passage: object,
     issues: list[Issue],
     document_path: Path,
+    archive_review: bool = False,
 ) -> None:
     """Sprawdza roboczy szkielet w Markdown, podany przez --document."""
     if not document_path.is_file():
         add(issues, "BŁĄD", "DOC001", f"brak pliku {document_path}")
         return
-    markdown = document_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    markdown = visible_markdown(document_path.read_text(encoding="utf-8"))
 
     expected_title = f"# {prose_reference(passage)} – 5w5"
     h1 = [
@@ -996,6 +1090,7 @@ def check_outline(
     elif not markdown.startswith(f"# {h1[0]}\n"):
         add(issues, "BŁĄD", "DOC001", "przed tytułem szkieletu znajduje się dodatkowy tekst")
 
+    bible = EXTRACTOR.load_bible(root / "Bible.json")
     sections, ranges = section_ranges(markdown)
     if sections != EXPECTED_SECTIONS:
         add(
@@ -1006,10 +1101,12 @@ def check_outline(
             "we właściwej kolejności",
         )
     else:
+        items = {}
         for title in EXPECTED_SECTIONS:
             start, end = ranges[title]
-            if not markdown[start:end].strip():
-                add(issues, "BŁĄD", "DOC001", f"sekcja '{title}' jest pusta")
+            if title != "3. GMF + ORPS":
+                items[title] = outline_items(markdown[start:end], title, issues, archive_review)
+        check_study_items(items["2. Struktura"], items["4. Teologia biblijna"], bible, passage, issues)
 
     heading_matches = list(MARKDOWN_HEADING_RE.finditer(markdown))
     first_h1 = next((match for match in heading_matches if match.group(1) == "#"), None)
@@ -1025,7 +1122,6 @@ def check_outline(
                 "między tytułem a sekcją 1 znajduje się niedozwolony osobny wstęp",
             )
 
-    bible = EXTRACTOR.load_bible(root / "Bible.json")
     unquoted = CODE_SPAN_RE.sub(lambda match: " " * len(match.group()), markdown)
     check_text(unquoted, passage, bible, issues)
 
@@ -1075,21 +1171,6 @@ def _excerpt(text: str, size: int = 50) -> str:
     return text if len(text) <= size else text[: size - 1] + "…"
 
 
-def _canonical_key(bible: dict, match: re.Match[str]) -> tuple[int, int, int] | None:
-    number = bible["books"].get(normalize_book(match.group("book")), {}).get("bnumber")
-    if number is None:
-        return None
-    return int(number), int(match.group("sc")), int(match.group("sv"))
-
-
-def is_question_item(text: str) -> bool:
-    """Punkt zawiera wyłącznie pytania: kończy się pytajnikiem, bez zdań oznajmujących."""
-    protected = ABBREVIATION_RE.sub("", one_line(text))
-    if not protected.rstrip("”’\"')] ").endswith("?"):
-        return False
-    return not DECLARATIVE_END_RE.search(protected)
-
-
 def check_structure_coverage(
     leads: list[str], passage: object, bible: dict, issues: list[Issue]
 ) -> None:
@@ -1120,7 +1201,7 @@ def check_structure_coverage(
         if start is None or end is None or start > end or start < first or end > last:
             add(
                 issues,
-                "OSTRZEŻENIE",
+                "BŁĄD",
                 "DOC108",
                 f"zakres Struktury '{lead}' nie leży w granicach {label(first, last)}",
             )
@@ -1128,119 +1209,56 @@ def check_structure_coverage(
         if start <= covered:
             add(
                 issues,
-                "OSTRZEŻENIE",
+                "BŁĄD",
                 "DOC108",
                 f"zakres Struktury '{lead}' nakłada się na poprzednią część albo się cofa",
             )
         elif start > covered + 1:
             add(
                 issues,
-                "OSTRZEŻENIE",
+                "BŁĄD",
                 "DOC108",
                 f"Struktura pomija {label(covered + 1, start - 1)}",
             )
         covered = max(covered, end)
     if covered < last:
-        add(issues, "OSTRZEŻENIE", "DOC108", f"Struktura pomija {label(covered + 1, last)}")
+        add(issues, "BŁĄD", "DOC108", f"Struktura pomija {label(covered + 1, last)}")
 
 
 def check_study_items(
-    study: StudyDocx, bible: dict, passage: object, issues: list[Issue]
+    structure: list[str], theology: list[str], bible: dict, passage: object, issues: list[Issue]
 ) -> None:
-    """Postać punktów Struktury, Teologii biblijnej i Zastosowania."""
-    if passage.whole_book:
-        item_re, shape = BOOK_STRUCTURE_ITEM_RE, "„1:1–2:13 – jedno zdanie”"
-    else:
-        item_re, shape = STRUCTURE_ITEM_RE, "„ww. 1–3 – jedno zdanie”"
+    """Te same zakresy i odnośniki sprawdzamy przed i po przeniesieniu do DOCX."""
+    item_re = BOOK_STRUCTURE_ITEM_RE if passage.whole_book else STRUCTURE_ITEM_RE
+    shape = "1:1–2:13 – …" if passage.whole_book else "ww. 1–3 – …"
     leads: list[str] = []
-    for paragraph in study.row("STRUKTURA"):
-        text = one_line(paragraph.text)
-        match = item_re.fullmatch(text)
-        if match is None:
-            add(
-                issues,
-                "OSTRZEŻENIE",
-                "DOC106",
-                f"punkt Struktury „{_excerpt(text)}” ma postać {shape}",
-            )
+    for text in structure:
+        match = item_re.fullmatch(one_line(text))
+        if not match or not has_content(match.group("body")):
+            add(issues, "BŁĄD", "DOC106", f"brak zakresu lub myśli w „{_excerpt(text)}”. Wzór „{shape}”")
             continue
-        leads.append(match.group("lead"))
-        if re.search(r"[-—]|\s–|–\s", match.group("lead")):
-            add(
-                issues,
-                "BŁĄD",
-                "DOC003",
-                f"zakres '{match.group('lead')}' powinien używać półpauzy bez spacji",
-            )
-        if sentence_count(match.group("body")) != 1:
-            add(
-                issues,
-                "OSTRZEŻENIE",
-                "DOC106",
-                f"punkt Struktury {match.group('lead')} ma ująć sens części w jednym zdaniu",
-            )
-    if leads and len(leads) == len(study.row("STRUKTURA")):
+        lead = match.group("lead")
+        leads.append(lead)
+        if re.search(r"[-\u2014]|\s–|–\s", lead):
+            add(issues, "BŁĄD", "DOC003", f"zakres '{lead}' powinien używać półpauzy bez spacji")
+    if leads and len(leads) == len(structure):
         check_structure_coverage(leads, passage, bible, issues)
-
-    previous: tuple[tuple[int, int, int], str] | None = None
-    for paragraph in study.row("TEOLOGIA BIBLIJNA"):
-        text = one_line(paragraph.text)
-        match = THEOLOGY_ITEM_RE.fullmatch(text)
-        if match is None:
+    for text in theology:
+        match = THEOLOGY_ITEM_RE.fullmatch(one_line(text))
+        if match and not has_content(match.group("body") or ""):
+            add(issues, "BŁĄD", "DOC107", f"brak objaśnienia po odnośniku {match.group('lead')}")
+        elif not match:
             add(
-                issues,
-                "OSTRZEŻENIE",
-                "DOC107",
-                f"punkt Teologii biblijnej „{_excerpt(text)}” ma postać "
-                "„Rdz 22:16–17 – jedno zdanie”",
-            )
-            continue
-        if sentence_count(match.group("body")) != 1:
-            add(
-                issues,
-                "OSTRZEŻENIE",
-                "DOC107",
-                f"punkt Teologii biblijnej {match.group('lead')} ma być jednym zdaniem",
-            )
-        key = _canonical_key(bible, match)
-        if key is None:
-            continue
-        if previous is not None and key < previous[0]:
-            add(
-                issues,
-                "BŁĄD",
-                "DOC006",
-                f"Teologia biblijna: {match.group('lead')} stoi po {previous[1]}; "
-                "ułóż punkty w kolejności ksiąg, rozdziałów i wersetów",
-            )
-        previous = (key, match.group("lead"))
-
-    for paragraph in study.row("ZASTOSOWANIE"):
-        if not is_question_item(paragraph.text):
-            add(
-                issues,
-                "OSTRZEŻENIE",
-                "DOC105",
-                f"punkt Zastosowania „{_excerpt(paragraph.text)}” ma zawierać same pytania, "
-                "bez zdań wprowadzających",
+                issues, "RECENZJA", "DOC107",
+                f"sprawdź odnośnik i objaśnienie związku w „{_excerpt(text)}”. Wzór „Rdz 22:16–17 – …”",
             )
 
 
-def check_study_docx(
-    root: Path,
-    fragment_dir: Path,
-    passage: object,
-    issues: list[Issue],
-    allow_long: bool,
-) -> int | None:
-    """Sprawdza gotowy konspekt DOCX; zwraca liczbę słów treści."""
-    path = study_docx_path(fragment_dir)
+def read_filled_study(path: Path, reference: str, issues: list[Issue]) -> StudyDocx | None:
+    """Sprawdza, czy plik jest wypełnionym konspektem właściwego zakresu."""
     study = read_study_docx(path, issues)
     if study is None:
         return None
-
-    bible = EXTRACTOR.load_bible(root / "Bible.json")
-    reference = study_title_reference(passage, bible)
     if study.title and not re.fullmatch(
         rf"{re.escape(STUDY_TITLE_PREFIX + reference)}(?: \([^()\[\]]+\))?", study.title
     ):
@@ -1251,14 +1269,30 @@ def check_study_docx(
             f"tytuł {path.name} powinien brzmieć: {STUDY_TITLE_PREFIX}{reference}, "
             "z utrwaloną nazwą fragmentu w nawiasie, jeśli ją ma",
         )
-    contents = [p for _, paragraphs in study.rows for p in paragraphs]
     if TEMPLATE_MARK_RE.search(study.title) or any(
-        TEMPLATE_MARK_RE.search(p.text) for p in contents
+        TEMPLATE_MARK_RE.search(p.text) for _, paragraphs in study.rows for p in paragraphs
     ):
         add(issues, "BŁĄD", "DOC001", f"{path.name} zawiera niewypełniony znacznik wzoru [[…]]")
     for label, paragraphs in study.rows:
         if not paragraphs:
             add(issues, "BŁĄD", "DOC001", f"wiersz {label} jest pusty")
+        elif any(not has_content(p.text) for p in paragraphs):
+            add(issues, "BŁĄD", "DOC001", f"wiersz {label} zawiera niewypełniony punkt")
+    return study
+
+
+def check_study_docx(
+    root: Path,
+    fragment_dir: Path,
+    passage: object,
+    issues: list[Issue],
+) -> int | None:
+    """Sprawdza gotowy konspekt DOCX i zwraca liczbę słów treści."""
+    bible = EXTRACTOR.load_bible(root / "Bible.json")
+    study = read_filled_study(study_docx_path(fragment_dir), study_title_reference(passage, bible), issues)
+    if study is None:
+        return None
+    contents = [p for _, paragraphs in study.rows for p in paragraphs]
 
     for label, field in (("GŁÓWNE PRZESŁANIE", "GMF"), ("OCZEKIWANA REAKCJA ODBIORCÓW", "ORPS")):
         paragraphs = study.row(label)
@@ -1269,52 +1303,13 @@ def check_study_docx(
         if paragraphs:
             check_sentence_field(field, " ".join(one_line(p.text) for p in paragraphs), issues)
 
-    check_text("\n\n".join(one_line(p.text) for p in contents), passage, bible, issues)
-    check_study_items(study, bible, passage, issues)
-
-    questions = sum(
-        p.text.count("?")
-        for label, paragraphs in study.rows
-        if label != "ZASTOSOWANIE"
-        for p in paragraphs
+    check_text("\n\n".join(p.text for p in contents), passage, bible, issues)
+    check_study_items(
+        [p.text for p in study.row("STRUKTURA")],
+        [p.text for p in study.row("TEOLOGIA BIBLIJNA")],
+        bible, passage, issues,
     )
-    if questions >= 3:
-        add(
-            issues,
-            "OSTRZEŻENIE",
-            "DOC103",
-            "poza Zastosowaniem tekst zawiera co najmniej trzy pytania; sprawdź, "
-            "czy nie przyjmuje tonu kazania",
-        )
-    for label, paragraphs in study.rows:
-        for paragraph in paragraphs:
-            paragraph_words = len(WORD_RE.findall(paragraph.text))
-            if paragraph_words > 180:
-                add(
-                    issues,
-                    "OSTRZEŻENIE",
-                    "DOC104",
-                    f"akapit „{_excerpt(paragraph.text)}” w wierszu {label} ma "
-                    f"{paragraph_words} słów; sprawdź czytelność",
-                )
-
-    words = sum(count_words(p.text) for p in contents)
-    if words > HARD_MAX_WORDS and not allow_long:
-        add(
-            issues,
-            "BŁĄD",
-            "DOC005",
-            f"{path.name} ma {words} słów treści; maksimum bez polecenia użytkownika "
-            f"to {HARD_MAX_WORDS}",
-        )
-    elif words < MIN_WORDS or words > TARGET_MAX_WORDS:
-        add(
-            issues,
-            "OSTRZEŻENIE",
-            "DOC101",
-            f"{path.name} ma {words} słów treści; cel to {MIN_WORDS}–{TARGET_MAX_WORDS}",
-        )
-    return words
+    return sum(count_words(p.text) for p in contents)
 
 
 def validate_fragment(
@@ -1325,9 +1320,17 @@ def validate_fragment(
     commentary_alias: str | None = None,
     document_path: Path | None = None,
     commentary_path: Path | None = None,
+    archive_review: bool = False,
 ) -> list[Issue]:
     issues: list[Issue] = []
+    if commentary_path is not None and (phase != "sources" or archive_review):
+        add(issues, "BŁĄD", "COM004", "pojedynczy eksport służy wyłącznie do porównania w fazie sources")
+        return issues
     allowed_files = {"Bible.md", "Commentary.md", study_docx_path(fragment_dir).name}
+    # Dawną kopię PDF tego samego opracowania pozostaw w spokoju.
+    archive = study_docx_path(fragment_dir).with_suffix(".pdf")
+    if archive.is_file() and study_docx_path(fragment_dir).is_file():
+        allowed_files.add(archive.name)
     unexpected = sorted(
         item.name
         for item in fragment_dir.iterdir()
@@ -1341,7 +1344,8 @@ def validate_fragment(
             "REF001",
             "katalog fragmentu zawiera dodatkowe elementy: " + ", ".join(unexpected),
         )
-    if fragment_dir.resolve().parent.parent != root.resolve() / STUDY_ROOT:
+    comparing_export = commentary_path is not None and phase == "sources"
+    if not comparing_export and fragment_dir.resolve().parent.parent != root.resolve() / STUDY_ROOT:
         add(
             issues,
             "BŁĄD",
@@ -1354,7 +1358,7 @@ def validate_fragment(
 
     check_bible(fragment_dir, passage, verses, issues)
     check_commentary(
-        fragment_dir, passage, ordinals, issues, commentary_path, commentary_alias
+        fragment_dir, passage, ordinals, issues, commentary_path, commentary_alias, archive_review
     )
     if phase == "outline":
         if document_path is None:
@@ -1365,25 +1369,25 @@ def validate_fragment(
                 "faza outline sprawdza roboczy szkielet podany przez --document",
             )
         else:
-            check_outline(root, passage, issues, document_path)
+            check_outline(root, passage, issues, document_path, archive_review)
     elif phase == "final":
-        check_study_docx(root, fragment_dir, passage, issues, allow_long)
+        check_study_docx(root, fragment_dir, passage, issues)
 
     add(
         issues,
         "RECENZJA",
         "SEM001",
-        "porównaj wyciąg z podanym źródłem i oceń wystarczalność materiału",
+        "zweryfikuj wyciągi, kolejność Priority, podstawę wniosków i wystarczalność materiału",
     )
     if phase != "sources":
         review = (
-            "sprawdź strukturę, GMF i jego rozpoznawalność bez odnośnika, ORPS, "
-            "kotwice tez i granice pewności"
+            "oceń gatunek, związek części, ton i nastrój, GMF oraz ORPS po rewizji "
+            "w świetle teologii biblijnej i przekonań. Sprawdź podstawy tez i granice pewności"
         )
         if passage.whole_book:
             review += (
                 ". Sprawdź, czy Kontekst opisuje okoliczności powstania księgi "
-                "bez streszczania jej treści"
+                "bez streszczania jej treści i czy synteza uwzględnia wszystkie partie"
             )
         add(issues, "RECENZJA", "SEM002", review)
     if phase == "final":
@@ -1391,7 +1395,7 @@ def validate_fragment(
             issues,
             "RECENZJA",
             "SEM003",
-            "sprawdź teologię biblijną, przejście do zastosowania i naturalność polszczyzny",
+            "oceń drogę do Chrystusa, zastosowanie, język i możliwość prezentacji w pięć minut",
         )
     return issues
 
@@ -1416,7 +1420,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--allow-long",
         action="store_true",
-        help="Zmień przekroczenie 900 słów w ostrzeżenie (tylko na polecenie użytkownika).",
+        help=argparse.SUPPRESS,  # Dawna opcja pozostaje zgodna ze starszymi poleceniami.
+    )
+    parser.add_argument(
+        "--archive-review", action="store_true",
+        help="Diagnoza archiwum lub eksportu bez deklaracji Priority i notatek roboczych.",
     )
     parser.add_argument(
         "--commentary",
@@ -1450,9 +1458,11 @@ def parse_args() -> argparse.Namespace:
     if args.commentary_alias and args.commentary is None:
         parser.error("--commentary-alias wymaga opcji --commentary.")
     if args.export_outline is not None and (
-        args.phase or args.document or args.commentary or args.allow_long
+        args.phase or args.document or args.commentary or args.allow_long or args.archive_review
     ):
         parser.error("--export-outline nie łączy się z opcjami kontroli.")
+    if args.commentary and (args.phase != "sources" or args.archive_review):
+        parser.error("--commentary porównuje pojedynczy wyciąg tylko z --phase sources.")
     return args
 
 
@@ -1516,16 +1526,20 @@ def main() -> int:
             commentary_alias=args.commentary_alias,
             document_path=document,
             commentary_path=args.commentary,
+            archive_review=args.archive_review,
         )
     except (OSError, RuntimeError) as exc:
         print(f"Błąd użycia: {exc}", file=sys.stderr)
         return 2
 
+    if args.archive_review:
+        print("Diagnoza archiwalna. Nie potwierdza gotowości nowego opracowania.")
     if phase == "final":
         study = read_study_docx(study_docx_path(fragment), [])
         if study is not None:
             words = sum(count_words(p.text) for _, ps in study.rows for p in ps)
-            print(f"Długość: {words} słów treści konspektu.")
+            minutes = f"{words / WORDS_PER_MINUTE:.1f}".replace(".", ",")
+            print(f"Długość: {words} słów treści, około {minutes} min przy czytaniu całości bez pauz.")
     for issue in issues:
         print(f"[{issue.level} {issue.code}] {issue.message}")
     errors = sum(issue.level == "BŁĄD" for issue in issues)

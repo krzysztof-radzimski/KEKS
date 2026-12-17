@@ -5,33 +5,27 @@ description: "Tworzy lub poprawia pięciominutówkę 5w5, czyli polski konspekt 
 
 # Pięciominutówka 5w5
 
-Przeczytaj w całości `tools/styl_5w5.md`. Pracuj z katalogu głównego repozytorium. Ustal tryb:
+Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj z katalogu głównego repozytorium. Ustal zakres i wybierz jedną z dróg.
 
-- **nowe 5w5**: konspekt DOCX fragmentu jeszcze nie istnieje;
-- **korekta**: konspekt istnieje, a zmieniasz tylko zakres polecenia;
-- **korekta punktowa**: korekta, która nie zmienia Struktury, GMF ani ORPS. Pomija kroki 2.1, 2.4 i 2.5 i nie zmienia wyciągu, chyba że poprawka wymaga nowego materiału.
+- **Nowe 5w5 lub korekta merytoryczna** obejmuje kroki 1–3. Przy korekcie zachowaj tekst poza zamówionym zakresem. Zmiana sensu, tonu, układu części, GMF, ORPS albo podstawy zastosowania wymaga ponownego sprawdzenia powiązanych wierszy.
+- **Korekta punktowa** dotyczy np. literówki lub pogrubienia bez wpływu na sens. Zapisz stan bazowy z kroku 1.1, sprawdź potrzebne źródło, potem przejdź wprost do kroku 3. Zamiast zatwierdzonego szkieletu porównaj eksport po poprawce z bazą oraz poleceniem. Zleć recenzję różnicy. Nie twórz na nowo notatek, nie uzupełniaj wyciągu i nie powtarzaj całej egzegezy.
 
-Zakres to fragment albo cała księga. W 5w5 całej księgi `<FRAGMENT>` jest samym skrótem księgi, np. `5w5/2Tm/2Tm`. Stosuj §2 „5w5 całej księgi” standardu. W Kontekście wyjaśnij, w jakich okolicznościach i po co powstała księga. Nie omawiaj w tym wierszu jej treści, toku argumentacji ani nauczania.
+## 1. Podstawa
 
-## 1. Źródła
+1. Przy korekcie najpierw uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"` i zachowaj wynik w `<TEMP>`. Błędy bazowe odnotuj. Wyeksportuj stan wyjściowy przez `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/baza.md"`. Dla dawnego materiału bez deklaracji Priority możesz dodatkowo przeprowadzić diagnozę z `--archive-review`. Za każdym razem porównuj wyniki tego samego trybu.
+2. Przygotuj lub sprawdź `Bible.md` i `Commentary.md` według `$extract-5w5-sources`. Zachowaj pierwsze obserwacje z lektury przed komentarzami. Dalej przejdź po kodzie 0 bramki źródeł i sprawdzeniu, że wyciąg wystarcza do rzetelnej interpretacji.
 
-1. Przygotuj albo sprawdź `Bible.md` i `Commentary.md` według `$extract-5w5-sources`. Dalej przechodzisz po kodzie 0 bramki źródłowej i tylko wtedy, gdy komentarze wystarczają do rzetelnej interpretacji.
-2. Przy korekcie zapisz stan bazowy: `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" > "<TEMP>/baza-qa.txt"` (kod 1 jest tu dopuszczalny) i `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/baza.md"`. Błąd spoza zamówionego zakresu poprawiasz tylko za zgodą użytkownika.
+## 2. Od lektury do szkieletu
 
-## 2. Szkielet
-
-1. Zacznij od Struktury, bo z niej wynikają GMF i ORPS. Z `Commentary.md` wypisz podziały komentarzy jako notatki `PODZIAŁ` (§1 standardu), porównaj je i sprawdź granice części w `Bible.md`. Dopiero potem pisz zdania punktów. Gotowe ujęcia przesłania i celu z komentarzy, np. `Big Idea` w Teach the Text, `Message` w Logos Research Commentaries albo `Occasion and Purpose` w Life Application, są kandydatami do sprawdzenia, a nie gotowym GMF ani ORPS. `Place within the Canon` z Logos Research Commentaries podsuwa tropy do Teologii biblijnej, które czytasz z kontekstem w `Bible.json`.
-2. Zapisz `<TEMP>/szkielet.md` według §1 standardu, a przy korekcie zacznij od kopii `baza.md`. Po każdej sekcji odpowiedz na pytania samokontroli z §6. W 5w5 całej księgi przeczytaj w `Bible.md` całą księgę, gdy ma do około 300 wersetów. W dłuższej czytaj początek i zakończenie, okolice granic bloków z zarysów oraz teksty programowe wskazane przez komentarze.
-3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`.
-4. Wykonaj test rozpoznawalności GMF (§2, „Główne przesłanie”). Porównane teksty zapisz w notatkach roboczych.
-5. Zleć recenzję szkieletu (§7).
-
-Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment albo całą księgę, GMF przechodzi test, a recenzja zwraca `WERDYKT: PRZESZEDŁ`. Zatwierdzony szkielet skopiuj jako `<TEMP>/szkielet-zatwierdzony.md`.
+1. **Perykopa.** Przeczytaj ją z sąsiedztwem. Sprawdź granice, gatunek wewnątrz księgi i wpływ sytuacji adresatów. Odkryj, jak autor prowadzi od pierwszych do ostatnich słów. **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. W Kontekście wyjaśnij okoliczności i cel powstania. Odrzuć streszczenie księgi, jej argumentacji lub nauczania.
+2. Zestaw własny podział z komentarzami. Wyprowadź z tekstu ton, zamierzony nastrój i dwa robocze zdania. Wróć do nich po rewizji w świetle teologii biblijnej oraz po sprawdzeniu przekonań. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowanie. Wybierz, co zmieści się w pięciu minutach bez zgubienia sensu.
+3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Uzupełnij notatki na podstawie lektury. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
+4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.
 
 ## 3. Konspekt DOCX
 
 1. Nowe 5w5: `cp -n tools/5w5.docx "5w5/<SKRÓT>/<FRAGMENT>/<FRAGMENT> - 5w5.docx"`. Korekta: pracuj na istniejącym pliku.
-2. Otwórz plik przez `document_open`. Nowe 5w5 wypełnij jednym programem `document_program`, który przenosi ze szkieletu punkty oraz pola GMF i ORPS, bez notatek `>`. Wiersze tabeli mają indeksy 0–5 w kolejności z §4 standardu:
+2. Otwórz plik przez `document_open`. Nowe 5w5 wypełnij jednym programem `document_program`, który przenosi ze szkieletu punkty oraz pola GMF i ORPS, bez notatek `>`. Wiersze tabeli mają indeksy 0–5 w kolejności z §4 standardu. Poniżej przykład techniczny. Podstaw zatwierdzone treści i rzeczywistą liczbę punktów.
 
    ```js
    const t = doc.tables[0];
@@ -56,28 +50,24 @@ Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment albo całą księgę,
      });
    }
    doc.paragraphs[0].setText("Konspekt studium biblijnego – 2Tm 4:1–8");
-   fill(0, ["Autor, czas, adresaci i ton.", "Bliższy kontekst fragmentu."]);
-   boldLead(fill(1, ["ww. 1–2 – Paweł zobowiązuje Tymoteusza…"]));
-   t.cell(2, 1).paragraphs[0].setText("GMF.");
-   t.cell(3, 1).paragraphs[0].setText("ORPS.");
-   boldLead(fill(4, ["Lb 28:7 – …", "Ps 7:12 – …"]));
-   fill(5, ["Pytanie?", "Pytanie?"]);
+   fill(0, ["[[Okoliczności i ton]]", "[[Bliższy kontekst fragmentu]]"]);
+   boldLead(fill(1, ["ww. 1–5 – [[Myśl części]]", "ww. 6–8 – [[Jak rozwija się myśl]]"]));
+   t.cell(2, 1).paragraphs[0].setText("[[GMF]]");
+   t.cell(3, 1).paragraphs[0].setText("[[ORPS]]");
+   boldLead(fill(4, ["[[Odnośnik]] – [[Objaśnienie związku]]"]));
+   fill(5, ["[[Zastosowanie wynikające z ORPS]]"]);
    ```
 
-   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`, a punkty Struktury zaczynają się od zakresu z rozdziałami, np. `boldLead(fill(1, ["1:1–2:13 – Paweł…"]))`.
+   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`. W każdym punkcie Struktury podaj zakres z rozdziałami, np. `1:1–2:13 – [[Myśl części]]`. Lista ma objąć całą księgę.
 
-   Przy korekcie zmieniaj tylko zatwierdzone akapity. Istniejący punkt zmienia `p.setText(tekst, { bold: false })`, a w Strukturze i Teologii biblijnej po nim `boldLead([p])`. Nowy punkt dodaje `insertAfter` z listą i formatem sąsiada jak w `fill`, w tych samych wierszach też z `boldLead`. Punkt usuwa `p.remove()`.
-3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Opcji `--allow-long` użyj tylko w przypadku opisanym w §3 standardu. W korekcie bramka przechodzi także wtedy, gdy zostały wyłącznie błędy ze stanu bazowego, które użytkownik kazał zostawić.
-4. Wyeksportuj konspekt: `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/konspekt-1.md"`, w kolejnych rundach `konspekt-2.md` i dalej. Zleć przegląd dryfu (§7) eksportu wobec `szkielet-zatwierdzony.md`, a przy korekcie także wobec `baza.md`.
-5. Uzasadnione poprawki wprowadź kolejnym programem i powtarzaj kroki 3–4 do `WERDYKT: PRZESZEDŁ`.
+   Przy korekcie zmieniaj tylko zatwierdzone akapity. Istniejący punkt zmienia `p.setText(text, { bold: false })`, a w Strukturze i Teologii biblijnej po nim `boldLead([p])`. Nowy punkt dodaje `insertAfter` z listą i formatem sąsiada jak w `fill`, w tych samych wierszach też z `boldLead`. Punkt usuwa `p.remove()`.
+3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Przy korekcie oddziel błędy zastane od nowych. Nie zmieniaj innych miejsc bez polecenia. Jeśli pozostały błędy, podaj je, a pełną kontrolę oznacz jako niezaliczoną.
+4. Wyeksportuj konspekt przez `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/konspekt-1.md"`. W kolejnych rundach używaj nowych nazw. Zleć recenzję eksportu według §5 wobec zatwierdzonego szkieletu, a przy korekcie również wobec bazy. Przy korekcie punktowej obowiązuje skrócony zakres opisany na początku.
+5. Uzasadnione poprawki wprowadź kolejnym programem, powtórz kroki 3–4 i stosuj reguły recenzji z `AGENTS.md`.
 6. Przeczytaj cały konspekt w zakładce (`document_view`). Sprawdź spójność argumentu, powtórzenia, naturalność polszczyzny oraz wygląd z §4 standardu: listy, pogrubienia i brak pustych punktów.
 
 ## Raport
 
-Podaj:
+Wymień zmienione pliki, podaj wyniki kontroli i uzasadnij pozostawione ostrzeżenia. Przy pełnym opracowaniu podaj liczbę słów i oceń, czy da się je przedstawić w pięć minut.
 
-- zmienione pliki i wyniki bramek z uzasadnieniem pozostawionych ostrzeżeń;
-- liczbę słów;
-- najważniejsze rozstrzygnięcia interpretacyjne ze stanowiskami komentarzy;
-- pytania do Study Assistant z trybem i linkami do rozmów;
-- każdą kwestię, której źródła nie pozwoliły rozstrzygnąć.
+Przy pracy nad treścią przedstaw najważniejsze rozstrzygnięcia, racje obu rewizji i stanowiska komentarzy. Wymień faktycznie zadane pytania do Study Assistant z trybem i linkami do rozmów. Wskaż sprawy, których źródła nie pozwoliły rozstrzygnąć.

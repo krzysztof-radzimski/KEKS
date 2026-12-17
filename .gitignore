@@ -6,6 +6,10 @@
 # macOS metadata
 .DS_Store
 
+# Skany robocze pozostają lokalne. W repozytorium jest połączony assets/KEKS.pdf.
+/assets/Keks01.pdf
+/assets/Keks02.pdf
+
 # User-specific files
 *.rsuser
 *.suo

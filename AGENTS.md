@@ -10,12 +10,12 @@ Projekt KEKS tworzy po polsku opracowania fragmentów Biblii i kazania ekspozycy
 | Kazanie ekspozycyjne KEKS: nowe, poprawa albo recenzja | [`$write-sermon`](.agents/skills/write-sermon/SKILL.md) | [`tools/keks_zasady.md`](tools/keks_zasady.md) |
 | Same źródła fragmentu albo całej księgi: `Bible.md` i `Commentary.md` | [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) | Format w skillu |
 
-Skill podaje kolejność pracy i polecenia, a standard wymagania wobec treści i recenzji.
+Przed pisaniem i recenzją przeczytaj [wspólną metodę KEKS](tools/keks_method.md) i standard właściwy dla danego zlecenia. Skill prowadzi przez etapy pracy. Podstawą metody jest [Warsztat kaznodziei](assets/KEKS.pdf), zwłaszcza schemat na ostatniej stronie. Prowadź czytelnika za zamysłem autora biblijnego. Zachowaj jego ton i oczekiwaną przemianę. Układ dokumentu służy prezentacji wyników, nie wyznacza sposobu myślenia.
 
 ## Reguły wspólne
 
 1. `Bible.json` jest jedynym źródłem brzmienia tekstu biblijnego EIB. Cytaty kopiuj znakowo, bez poprawiania, uwspółcześniania ani parafrazy. Tekst wersetu leży pod `.books[SKRÓT].chapters[ROZDZIAŁ][WERSET]`. Skrót księgi bierz z klucza `.books` albo pola `bsname`, pełną nazwę z pola `bname`, a kolejność ksiąg z pola `bnumber`.
-2. Egzegezę, kontekst, strukturę i wnioski teologiczne opieraj na kilku komentarzach z biblioteki Logos, a nie na jednym. W Passage Guide, w sekcji Commentaries na karcie Priority, weź od góry co najmniej trzy komentarze obejmujące fragment, jeśli biblioteka je zawiera. Są to serie, którym użytkownik nadał priorytet (Library → Prioritize Books). Komentarz spoza tych serii może je uzupełnić, ale ich nie zastępuje. Gdy komentarze się różnią, zapisz ich stanowiska i rację wybranego odczytania.
+2. Najpierw przeczytaj tekst biblijny i zapisz własne obserwacje. Sprawdź egzegezę, kontekst, strukturę i wnioski teologiczne w kilku komentarzach z biblioteki Logos. W Passage Guide, w sekcji Commentaries na karcie Priority, weź od góry co najmniej trzy komentarze obejmujące zakres, jeśli biblioteka je zawiera. Są to serie, którym użytkownik nadał priorytet (Library → Prioritize Books). Przy mniejszej dostępności uwzględnij wszystkie pasujące i udokumentuj ograniczenie zgodnie z `$extract-5w5-sources`. Komentarze pomocnicze nie liczą się do Priority. Gdy komentarze się różnią, zapisz ich stanowiska i rację wybranego odczytania.
 3. Logos obsługuj w aplikacji desktopowej według skilla `logos-research`. Pytania trudne lub sporne, np. o warianty tekstu, spory interpretacyjne, tok argumentacji, główne przesłanie i reakcję pierwszych odbiorców, zadawaj w Study Assistant w trybie Research (`logos4:StudyAssistant;Mode=research`). Podaj dokładny zakres, wymień komentarze z priorytetowych serii i proś przy każdym stanowisku o komentarz oraz stronę lub sekcję. Zadaj kilka przemyślanych pytań, bo tryb zużywa miesięczny limit AI. Odpowiedź asystenta jest tropem, a nie źródłem. Sprawdź ją w `Bible.json` i w otwartych komentarzach, a do `Commentary.md` przenieś tekst komentarza. Zapisz pytania, tryb i link do rozmowy.
 4. Źródeł internetowych i spoza biblioteki Logos używaj wyłącznie na wyraźne polecenie użytkownika.
 5. Gdy komentarze nie obejmują fragmentu albo nie wystarczają do rzetelnego wniosku, nie uzupełniaj luki domysłem. Wskaż dokładnie brakujący materiał.
@@ -42,7 +42,7 @@ kazania/<SKRÓT>/<FRAGMENT>/
 
 Konspekt 5w5 i kazanie oddajesz wyłącznie jako DOCX. Nie twórz ich w Markdown ani w PDF.
 
-1. Nowy dokument powstaje z kopii wzoru z `tools/`. Polecenie kopiowania i program wypełnienia podaje skill. Znaczniki `[[…]]` we wzorze oznaczają miejsca do wypełnienia.
+1. Nowy dokument powstaje z kopii wzoru z `tools/`. Polecenie kopiowania i program wypełnienia podaje skill. Znaczniki `[[…]]` we wzorze oznaczają miejsca do wypełnienia. Przed kopiowaniem upewnij się, że plik docelowy nie istnieje. Po otwarciu sprawdź ścieżkę i obecność znaczników wzoru. Programu dla nowego dokumentu użyj wyłącznie na właśnie utworzonej kopii. Gdy plik już istniał, zachowaj go i pracuj w trybie korekty tylko w granicach zlecenia.
 2. Dokument otwierasz w zakładce „Dokument” (`document_open`) i zmieniasz wyłącznie programami `document_program`. Nie twórz ani nie zmieniaj DOCX skryptami lub narzędziem zapisu plików.
 3. Zakładka nie widzi zmian wprowadzonych poza nią, a otwarty w niej dokument zapisuje się po każdym programie i przy otwarciu innego pliku. Przed każdym programem i przed otwarciem innego pliku sprawdź `git status`. Gdy dokument z zakładki zmienił się na dysku bez Twojego udziału, nie zapisuj go i poproś użytkownika o decyzję. Tak samo postąp, gdy edytor pyta, czy nadpisać plik, czy wczytać go z dysku.
 4. Nie zmieniaj stylów, pisma, odstępów ani marginesów wzoru. Nie skracaj zatwierdzonej treści, żeby zmieścić dokument na określonej liczbie stron.
@@ -55,6 +55,6 @@ Szkielet 5w5, notatki, eksporty i migawki piszesz w Markdown w katalogu utworzon
 ## Kontrola jakości
 
 - Bramki `tools/qa_5w5.py` i `tools/qa_sermon.py` sprawdzają mechanicznie źródła, szkielet i DOCX. Bramka przechodzi przy kodzie wyjścia 0. Każde `OSTRZEŻENIE` usuń albo uzasadnij, a uzasadnienie podaj w raporcie. Pozycje `RECENZJA` sprawdza recenzja.
-- Kod 0 nie zastępuje recenzji. Treść i wierność źródłom ocenia recenzja według standardu.
+- Kod 0 nie zastępuje recenzji. Sens, ton, wierność źródłom i zasadność zastosowania ocenia recenzent. Wariant `--archive-review` służy diagnozie dawnych materiałów. Wyniku tego trybu ani porównania z pojedynczym eksportem nie przedstawiaj jako zaliczenia pełnej kontroli nowej pracy. Przy korekcie punktowej odróżnij wynik zmiany od zastanych problemów całego pliku.
 - Recenzję zleć drugiemu agentowi, który tylko czyta pliki, nie używa pulpitu ani `ask_user` i zwraca uwagi do sesji głównej. Przekaż mu ścieżki standardu, źródeł i plików z `<TEMP>`. Bez drugiego agenta wykonaj osobny przebieg recenzji i zaznacz to w raporcie. Decyzje użytkownika zapadają w sesji głównej.
 - Recenzja kończy się dokładnie jedną linią: `WERDYKT: PRZESZEDŁ`, gdy nie pozostał problem wymagający zmiany, albo `WERDYKT: WYMAGA POPRAWEK`. Pusty raport nie zastępuje werdyktu. Gdy po dwóch rundach poprawek nadal brak `PRZESZEDŁ`, wróć o etap: od szkieletu do źródeł, a od dokumentu do szkieletu.

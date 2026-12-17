@@ -5,40 +5,40 @@ description: "Przygotowuje po polsku kazanie ekspozycyjne KEKS w DOCX na podstaw
 
 # Kazanie ekspozycyjne KEKS
 
-Przeczytaj w całości `tools/keks_zasady.md`. Gdy brak perykopy i nie wynika ona z kontekstu, poproś o odnośnik. Ustal tryb:
+Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/keks_zasady.md`. Ustal perykopę i zakres zlecenia. Jeżeli nie da się ustalić perykopy, poproś o odnośnik.
 
-- **nowe kazanie**: pełne albo sam szkielet (wtedy kończysz na kroku 2.4). Pliku `<FRAGMENT> - Kazanie.docx` jeszcze nie ma.
-- **poprawa**: zmieniasz istniejące kazanie tylko w zakresie polecenia, bez kopiowania wzoru i bez `doc.body.clear()`.
-- **recenzja**: nie zmieniasz plików i nie tworzysz 5w5. Wynikiem są uwagi dla użytkownika.
+- **Nowe kazanie** lub **sam plan**. Wykonaj etapy 1–2. Pełne kazanie kontynuuj w etapach 3–4. Wracając do przyjętego planu, sprawdź jego aktualność i zachowaj kopię przed pisaniem.
+- **Poprawa**. Zachowaj w `<TEMP>` eksport stanu bazowego według kroku 4.2 oraz wynik kontroli. Zmieniaj wyłącznie zamówiony zakres. Przy korekcie bez wpływu na przesłanie, ton, oczekiwaną przemianę i tok przejdź od sprawdzenia potrzebnych źródeł do kroku 3.2, potem zleć recenzję różnicy wobec bazy. Nie przebudowuj planu dla pojedynczej poprawki.
+- **Sama recenzja**. Wykonaj wyłącznie sekcję „Recenzja istniejącego kazania” na końcu. Nie twórz ani nie zmieniaj plików w projekcie.
 
 ## 1. Podstawa
 
-1. Sprawdź, czy istnieje `5w5/<SKRÓT>/<FRAGMENT>/<FRAGMENT> - 5w5.docx`. Uznajesz je za dopracowane, gdy użytkownik zamawia kazanie na jego podstawie. Gdy go brak albo powstało w tym samym zleceniu, przygotuj je według `$write-5w5`, oddaj użytkownikowi i zacznij kazanie dopiero po jego akceptacji. W trybie recenzji brak 5w5 tylko odnotuj.
-2. Gdy brak katalogu `kazania/<SKRÓT>/<FRAGMENT>/`, utwórz go. Uruchom `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>" --phase sources` i `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Błędy konspektu podaj w raporcie, ale nie poprawiaj go bez polecenia.
-3. Zapisz treść konspektu: `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/konspekt-5w5.md"`.
-4. Przeczytaj perykopę i wyciągi według §1 standardu. Gdy kazanie potrzebuje materiału spoza wyciągu, uzupełnij `Commentary.md` w katalogu 5w5 według `$extract-5w5-sources`. Gdy użytkownik zdecyduje o zmianie wiersza 5w5, popraw konspekt według `$write-5w5` i ponów eksport.
+1. Sprawdź, czy istnieje `5w5/<SKRÓT>/<FRAGMENT>/<FRAGMENT> - 5w5.docx`. Jeśli przed nowym kazaniem trzeba dopiero przygotować konspekt, wykonaj `$write-5w5`. Po przygotowaniu go w tym samym zleceniu uzyskaj akceptację użytkownika przed przejściem do kazania.
+2. Przeczytaj perykopę z sąsiedztwem i zapisz własne obserwacje. Dopiero teraz sprawdź rozstrzygnięcia konspektu i wyciągi według §1 standardu. Gdy brakuje materiału lub potwierdzenia Priority do nowej pracy, użyj `$extract-5w5-sources`. Utwórz brakujący katalog kazania. Uruchom `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>" --phase sources` i `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Rozstrzygnij braki podstawy przed planem. Zastane usterki redakcyjne konspektu zgłoś, nie poprawiaj go bez polecenia.
+3. Zapisz treść konspektu przez `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/konspekt-5w5-1.md"`. Gdy tekst lub źródła podważają sens zatwierdzonego wiersza, pokaż użytkownikowi rozbieżność z podstawą i uzyskaj rozstrzygnięcie. Po zleconej korekcie przez `$write-5w5` ponów kontrolę i eksport do kolejnego pliku.
 
 ## 2. Szkielet i recenzja R0
 
-1. Zapisz `kazania/<SKRÓT>/<FRAGMENT>/szkielet.md` według §2 standardu, a przy poprawie uzupełnij istniejący.
+1. Zapisz `kazania/<SKRÓT>/<FRAGMENT>/szkielet.md` według §2 standardu. Zachowaj tok, ton i cel perykopy. Sprawdź obie rewizje, sformułuj myśl i odpowiedź dla dzisiejszych słuchaczy. Wybierz, co wyrazić, wyjaśnić, zilustrować, zastosować i podsumować. Nadaj każdej części tyle miejsca, ile wymaga jej rola. Przy poprawie zachowaj ustalenia i ręczne zmiany w istniejącym planie.
 2. Uruchom `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>" --phase outline`.
-3. Zleć recenzję R0 (§4) szkieletu wobec `<TEMP>/konspekt-5w5.md` i źródeł. Gdy użytkownik zastrzegł sobie akceptację planu, pokaż mu szkielet i zaczekaj na decyzję.
-4. Zatwierdzony szkielet skopiuj jako `<TEMP>/szkielet-zatwierdzony.md`. Gdy wracasz do kazania po zamówieniu samego szkieletu, tę kopię tworzysz z `szkielet.md` w repozytorium.
+3. Po kodzie 0 zleć recenzję R0 (§4) wobec najnowszego eksportu 5w5 i źródeł. Wróć do planu po uzasadnionych uwagach. Gdy użytkownik zastrzegł sobie akceptację, pokaż mu plan i zaczekaj na decyzję.
+4. Po pozytywnej recenzji zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`. Gdy zamówiono tylko plan, zakończ raportem na tym etapie.
 
 ## 3. Kazanie w DOCX
 
-1. Nowe kazanie: `cp -n tools/kazanie.docx "kazania/<SKRÓT>/<FRAGMENT>/<FRAGMENT> - Kazanie.docx"` i `document_open`. Pierwszy program usuwa treść wzoru i dopisuje kazanie w układzie z §3 standardu. Kolejne programy dopisują dalsze części na końcu. Każdy program wnosi najwyżej około 2500 słów nowego tekstu.
+1. Nowe kazanie: `cp -n tools/kazanie.docx "kazania/<SKRÓT>/<FRAGMENT>/<FRAGMENT> - Kazanie.docx"` i `document_open`. Pierwszy program usuwa treść wzoru i dopisuje kazanie w układzie z §3 standardu. Kolejne programy dopisują dalsze części na końcu. Dziel programy według możliwości edytora. To przykład techniczny, nagłówki po czytaniu i wprowadzenie dobierz do perykopy.
 
    ```js
    doc.body.clear(); // tylko w pierwszym programie nowego kazania
    const added = doc.body.append([
-     { text: "Tytuł kazania", style: "Title" },
+     { text: "[[Tytuł kazania]]", style: "Title" },
      { text: "Księga Jonasza 3:1–10", style: "Subtitle" },
-     { text: "Akapit wprowadzenia.", style: "Normal" },
+     { text: "[[Opcjonalne wprowadzenie]]", style: "Normal" },
      { text: "Czytanie", style: "Heading 2" },
-     { text: "1 Tekst wersetu z Bible.md.", style: "Quote" },
-     { text: "Kontekst", style: "Heading 2" },
-     { text: "Akapit kontekstu.", style: "Normal" }
+     { text: "1 [[Tekst pierwszego wersetu z Bible.md]]", style: "Quote" },
+     // Dopisz analogicznie pozostałe wersety aż do końca perykopy.
+     { text: "[[Nagłówek wynikający z planu]]", style: "Heading 2" },
+     { text: "[[Pierwszy akapit po czytaniu]]", style: "Normal" }
    ]);
    added.forEach(function (p) {
      const number = /^\d+ /.exec(p.text);
@@ -48,13 +48,19 @@ Przeczytaj w całości `tools/keks_zasady.md`. Gdy brak perykopy i nie wynika on
 
    Do czytania i cytatów nie stosuj `typography()` ani zamian, bo zmieniają brzmienie EIB.
 2. Poprawa: otwórz istniejący plik i zmieniaj tylko akapity objęte poleceniem przez `setText`, `insertAfter` ze stylem sąsiada albo `remove()`.
-3. Zmiana głównej myśli albo przebiegu kazania wymaga powrotu do szkieletu i recenzji R0.
+3. Zmiana głównej myśli, tonu, oczekiwanej przemiany albo zasadniczego toku kazania wymaga powrotu do szkieletu i recenzji R0.
 
 ## 4. Kontrola końcowa
 
-1. Uruchom `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>"`. Gdy ostrzeżenie SER005 albo SER006 wskazuje słowo należące do sceny biblijnej, uzasadnij je zamiast zmieniać. Brak ostrzeżeń nie dowodzi siły prozy.
-2. Wyeksportuj tekst: `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>" --export-text "<TEMP>/kazanie-1.md"`, w kolejnych rundach `kazanie-2.md` i dalej. Zleć recenzję po prozie (§4) eksportu wobec `szkielet-zatwierdzony.md`, `<TEMP>/konspekt-5w5.md` i źródeł.
-3. Przeczytaj całe kazanie w zakładce w tempie mówienia (`document_view`) i sprawdź układ i style z §3 standardu. Skreśl zdania, które tylko zapowiadają, powtarzają albo tłumaczą oczywistość. Poprawki wprowadzaj kolejnymi programami i powtarzaj kroki 1–2 do `WERDYKT: PRZESZEDŁ`.
-4. W raporcie podaj stan źródeł i błędy konspektu 5w5, wynik recenzji, wynik bramki z uzasadnieniem ostrzeżeń i orientacyjny czas wygłoszenia.
+1. Uruchom `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>"`. Sprawdź każde rozpoznane nazwisko lub nawiązanie do literatury w kontekście. Samo podobieństwo słów nie rozstrzyga o ich roli.
+2. Wyeksportuj tekst przez `python3 tools/qa_sermon.py "kazania/<SKRÓT>/<FRAGMENT>" --export-text "<TEMP>/kazanie-1.md"`. Przy kolejnych eksportach zmieniaj numer. Zleć recenzję według §4 wobec zatwierdzonego szkieletu, aktualnego eksportu 5w5 i źródeł. Przy korekcie punktowej porównaj z bazą.
+3. Przeczytaj całe kazanie w zakładce (`document_view`) w tempie mówienia. Sprawdź układ, przejścia i to, co słuchacz może zrozumieć po jednym usłyszeniu. Skreśl zdania, które niczego nie wnoszą, zachowując celowe powtórzenia. Po korektach powtarzaj kontrolę i recenzję według `AGENTS.md`.
+4. Podaj stan źródeł i konspektu, wynik bramki i recenzji, uzasadnienia ostrzeżeń oraz orientacyjny czas. Przy korekcie rozróżnij wynik zmiany i zastane błędy całego dokumentu.
 
-W trybie recenzji wykonaj kroki 1–2 bez zmieniania plików. Błędy SER001 (brak szkieletu) i SER007 (brak 5w5) tylko odnotuj. Bez szkieletu recenzja sprawdza źródła i kotwice, bez odtwarzania rzekomego wcześniejszego planu.
+## Recenzja istniejącego kazania
+
+Czytaj istniejące materiały. Uruchom bramkę kazania z kroku 4.1 z dodatkiem `--archive-review` i wykonaj eksport z kroku 4.2 do `<TEMP>`. Jeżeli jest konspekt, sprawdź go w tym samym trybie i wyeksportuj. Zleć recenzję dostępnych materiałów według §4. Gdy brak planu, porównuj tekst ze źródłami bez odtwarzania rzekomych wcześniejszych decyzji. Nie otwieraj innego dokumentu w zakładce dla samej oceny tekstu.
+
+Odróżnij brak katalogu 5w5 (SER007), brak lub wadę DOCX 5w5 (DOC001) i brak planu lub kazania (SER001, sprawdź nazwę pliku). Nie pomijaj pozostałych błędów. Bez tekstu kazania nie oceniaj prozy. Przy ograniczonych źródłach określ zakres możliwego werdyktu.
+
+W dawnych kazaniach występuje zbiorcze czytanie z podpisem BW lub EKU. Podpis identyfikuje przekład i deklarowany zakres. Do potwierdzenia słów i kompletności potrzeba właściwego przekładu dostarczonego przez użytkownika. Nie przypisuj go automatycznie pozostałym cytatom. Odchylenia od EIB przy cytatach bez oznaczenia wskaż do wyjaśnienia. Nie zmieniaj autorskiego przekładu ani brzmienia przy okazji innej korekty.
