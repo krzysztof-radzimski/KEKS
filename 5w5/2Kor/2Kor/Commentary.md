@@ -1,8 +1,9 @@
-# Wyciąg z komentarza — 2Kor
+# Wyciąg z komentarza – 2Kor
 
-> Źródło — Ralph P. Martin, *2 Corinthians*, wyd. 2, Word Biblical Commentary, t. 40 (Zondervan, 2014), Introduction, s. 36–40, 48–49, 76–77, 79, oraz komentarz do 1:1–2, 3:3, 8:7–15, 9:6–15 i 12:19–13:10, s. 136, 138, 191–193, 443, 445–446, 474–475, 656–657, 674–675, 680, 683, https://ref.ly/2Co1.1-13.13;wbc682nded.
-> Źródło — Frederick W. Danker, *II Corinthians*, Augsburg Commentary on the New Testament (Augsburg Publishing House, 1989), Introduction, s. 16–20, Outline, s. 27–28, oraz komentarz do 5:11–21, s. 80–84, https://ref.ly/2Co1.1-13.14;augcomnt68co2.
-> Źródło — Victor Paul Furnish, *II Corinthians: Translated with Introduction, Notes, and Commentary*, The Anchor Yale Bible, t. 32A (Doubleday, 1984), Contents, s. xi–xii, Introduction, s. 35–37, 41–45, 48, 54–55, https://ref.ly/2Co1.1-9.15;anchor68co2.
+> Źródło – Ralph P. Martin, *2 Corinthians*, wyd. 2, Word Biblical Commentary, t. 40 (Zondervan, 2014), Introduction, s. 36–40, 48–49, 76–77, 79, oraz komentarz do 1:1–2, 3:3, 8:7–15, 9:6–15 i 12:19–13:10, s. 136, 138, 191–193, 443, 445–446, 474–475, 656–657, 674–675, 680, 683, https://ref.ly/2Co1.1-13.13;wbc682nded.
+> Źródło – Frederick W. Danker, *II Corinthians*, Augsburg Commentary on the New Testament (Augsburg Publishing House, 1989), Introduction, s. 16–20, Outline, s. 27–28, oraz komentarz do 5:11–21, s. 80–84, https://ref.ly/2Co1.1-13.14;augcomnt68co2.
+> Źródło – Victor Paul Furnish, *II Corinthians: Translated with Introduction, Notes, and Commentary*, The Anchor Yale Bible, t. 32A (Doubleday, 1984), Contents, s. xi–xii, Introduction, s. 35–37, 41–45, 48, 54–55, https://ref.ly/2Co1.1-9.15;anchor68co2.
+> Priority – 3
 > Pominięcia oznaczono `[…]`.
 
 ## Ralph P. Martin, *2 Corinthians* (Word Biblical Commentary)
