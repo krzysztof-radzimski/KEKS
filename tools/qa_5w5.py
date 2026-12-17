@@ -97,6 +97,7 @@ WORD_RE = re.compile(r"[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+(?:[–-]
 ABBREVIATION_RE = re.compile(
     r"\b(?:np|por|tj|tzn|m\.in|św|dr|ks|itd|itp|zob)\.", flags=re.I
 )
+SENTENCE_END_RE = re.compile(r"[.!?][”’\"')\]]*$")
 # Znacznik niewypełnionego miejsca we wzorach tools/5w5.docx i tools/kazanie.docx.
 TEMPLATE_MARK_RE = re.compile(r"\[\[|\]\]")
 # Fragment w `…`, np. kotwica z nagłówkiem komentarza „(2 Tim 2:14–26)”, nie jest odnośnikiem EIB.
@@ -239,11 +240,15 @@ def has_content(text: str, *, excerpt: bool = False) -> bool:
 
 
 def sentence_count(text: str) -> int:
-    """Ostrożna heurystyka dla krótkich pól GMF i ORPS."""
+    """Ostrożna heurystyka dla krótkich wypowiedzi w konspekcie."""
     protected = ABBREVIATION_RE.sub("", text)
+    # Kropka w cytacie i kropka po jego odnośniku kończą to samo zdanie.
+    protected = re.sub(rf"(?<=”)\s+\((?:{BOOK_TOKEN_RE}\s+)?\d+:\d+[^()]*\)", "", protected)
     # Pytanie przytoczone wewnątrz zdania może kończyć się przed małą literą.
+    # Kolejne zdanie może zaczynać się od księgi z numerem, np. 1Tm 3:15.
     endings = re.findall(
-        r"[.!?](?![”’\"]\s+[a-ząćęłńóśźż])(?=[”’\"')\]]*(?:\s+[„«\"(]?[^\W\d_]|\s*$))",
+        r"[.!?](?![”’\"]\s+[a-ząćęłńóśźż])"
+        rf"(?=[”’\"')\]]*(?:\s+[„«\"(]?(?:[^\W\d_]|{BOOK_TOKEN_RE}\s+\d+:)|\s*$))",
         protected,
     )
     return len(endings)
@@ -1019,7 +1024,7 @@ def check_sentence_field(label: str, raw_value: str, issues: list[Issue]) -> Non
     value = re.sub(r"\s+", " ", raw_value).strip()
     if not has_content(value) or sentence_count(value) != 1:
         add(issues, "BŁĄD", "DOC002", f"pole {label} musi być jednym pełnym zdaniem")
-    if not re.search(r"[.!?](?:[”’\"')\]]*)$", raw_value.strip()):
+    if not SENTENCE_END_RE.search(value):
         add(
             issues,
             "BŁĄD",
@@ -1228,7 +1233,7 @@ def check_structure_coverage(
 def check_study_items(
     structure: list[str], theology: list[str], bible: dict, passage: object, issues: list[Issue]
 ) -> None:
-    """Te same zakresy i odnośniki sprawdzamy przed i po przeniesieniu do DOCX."""
+    """Wspólna kontrola punktów szkieletu i gotowego konspektu."""
     item_re = BOOK_STRUCTURE_ITEM_RE if passage.whole_book else STRUCTURE_ITEM_RE
     shape = "1:1–2:13 – …" if passage.whole_book else "ww. 1–3 – …"
     leads: list[str] = []
@@ -1239,6 +1244,12 @@ def check_study_items(
             continue
         lead = match.group("lead")
         leads.append(lead)
+        body = match.group("body")
+        if not SENTENCE_END_RE.search(body) or sentence_count(body) not in (1, 2):
+            add(
+                issues, "BŁĄD", "DOC109",
+                f"Struktura ({lead}) – ujmij myśl tej części w jednym lub dwóch pełnych zdaniach",
+            )
         if re.search(r"[-\u2014]|\s–|–\s", lead):
             add(issues, "BŁĄD", "DOC003", f"zakres '{lead}' powinien używać półpauzy bez spacji")
     if leads and len(leads) == len(structure):
@@ -1382,11 +1393,13 @@ def validate_fragment(
     if phase != "sources":
         review = (
             "oceń gatunek, związek części, ton i nastrój, GMF oraz ORPS po rewizji "
-            "w świetle teologii biblijnej i przekonań. Sprawdź podstawy tez i granice pewności"
+            "w świetle teologii biblijnej i przekonań. Sprawdź podstawy tez i granice pewności. "
+            "Czy każdy punkt Struktury zwięźle oddaje myśl całego zakresu? "
+            "Wskaż, gdzie zastąpiły ją opowiadanie, wyliczenie lub pytanie do słuchaczy."
         )
         if passage.whole_book:
             review += (
-                ". Czy po wysłuchaniu Kontekstu wiadomo, jak sytuacja autora i odbiorców "
+                " Czy po wysłuchaniu Kontekstu wiadomo, jak sytuacja autora i odbiorców "
                 "wyjaśnia powód i cel pisania? Co wnosi przywołane tło historyczne? "
                 "Jeśli mowa o sporze, czyją ocenę słyszymy? "
                 "Sprawdź, czy Kontekst unika streszczenia, a synteza uwzględnia wszystkie partie"

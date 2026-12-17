@@ -682,6 +682,36 @@ class QaTests(unittest.TestCase):
                 )
                 self.assertIn("DOC003", codes(errors(self.validate())))
 
+    def test_structure_checks_each_body_without_counting_leads_notes_or_other_rows(self):
+        first = "w. 1 – Św. Paweł umacnia Tymoteusza. Podstawą jest łaska."
+        second = "w. 2 – Powierzoną naukę mają przekazać inni (por. 2:1). „Tekst z Dziejów.” (Dz 1:1)."
+        detail = "Pierwsze zdanie. Drugie zdanie. Trzecie zdanie."
+        self.fixture.replace_outline(
+            "- ww. 1–2 – Autor przekazuje polecenie.", f"- {first}\n- {second}\n> {detail}"
+        )
+        self.fixture.write_study(structure=[first, second], context=[detail], application=[detail])
+        for phase in ("outline", "final"):
+            with self.subTest(phase=phase):
+                self.assertEqual(errors(self.validate(phase)), [])
+
+    def test_structure_rejects_third_sentence_or_unfinished_text_before_and_after_docx(self):
+        original = self.fixture.outline.read_text(encoding="utf-8")
+        for body in (
+            "Paweł naucza. Co dalej? Tymoteusz ma tę naukę przekazać.",
+            "Paweł naucza. 2Tm 2:1 mówi o łasce. Tymoteusz ma przekazać naukę.",
+            "Przekazanie nauki",
+            "Paweł naucza. Tymoteusz słucha. Dalszy ciąg bez kropki",
+        ):
+            self.fixture.outline.write_text(
+                original.replace("Autor przekazuje polecenie.", body), encoding="utf-8"
+            )
+            self.fixture.write_study(structure=["ww. 1–2 – " + body])
+            for phase in ("outline", "final"):
+                with self.subTest(body=body, phase=phase):
+                    issues = errors(self.validate(phase))
+                    self.assertEqual(codes(issues), ["DOC109"])
+                    self.assertIn("ww. 1–2", issues[0].message)
+
     def test_item_separators_preserve_coverage_checks(self):
         for dash in ("–", "—"):
             with self.subTest(dash=dash):
@@ -829,8 +859,7 @@ class WholeBookQaTests(unittest.TestCase):
                 self.assertEqual(errors(issues), [])
                 self.assertFalse({"DOC106", "DOC107", "DOC108"} & set(codes(issues)))
 
-    def test_book_outline_covers_every_chapter_even_before_docx(self):
-        target = self.fixture.root / "book.md"
+    def book_outline(self) -> str:
         study = qa.read_study_docx(self.fixture.study, [])
         passage, _, _ = qa.canonical_passage(self.fixture.root, self.fixture.fragment, [])
         text = qa.export_outline(study, passage)
@@ -838,6 +867,11 @@ class WholeBookQaTests(unittest.TestCase):
             _, sections = qa.section_ranges(text)
             end = sections[label][1]
             text = text[:end] + "> Obserwacja z lektury.\n\n" + text[end:]
+        return text
+
+    def test_book_outline_covers_every_chapter_even_before_docx(self):
+        target = self.fixture.root / "book.md"
+        text = self.book_outline()
         self.fixture.study.unlink()
         for first, second, code in (("1:1–2:1", "2:2", None), ("1:1–2", "2:1–2", "DOC108"),
                                     ("1:1–2:1", "2:1–2", "DOC108"), ("1:1–3", "2:2–1", "DOC108")):
@@ -855,6 +889,21 @@ class WholeBookQaTests(unittest.TestCase):
     def test_book_title_uses_the_full_book_name(self):
         self.fixture.write_study(title="Konspekt studium biblijnego – 2Tm")
         self.assertIn("REF002", codes(errors(self.validate())))
+
+    def test_book_structure_rejects_a_third_sentence_and_still_reports_gaps(self):
+        first = "1:1–2 – Paweł dziękuje. Wspomina Tymoteusza."
+        outline = self.fixture.root / "szkielet.md"
+        for extra in ("", " Dodaje mu otuchy."):
+            self.fixture.write_study(structure=[first + extra, BOOK_STRUCTURE[1]])
+            outline.write_text(self.book_outline(), encoding="utf-8")
+            for phase, options in (
+                ("outline", {"document_path": outline}),
+                ("final", {}),
+            ):
+                with self.subTest(phase=phase, extra=extra):
+                    issues = errors(self.validate(phase, **options))
+                    self.assertIn("DOC108", codes(issues))
+                    self.assertEqual("DOC109" in codes(issues), bool(extra))
 
     def test_book_structure_uses_chapter_ranges_without_gaps(self):
         for structure, code in (

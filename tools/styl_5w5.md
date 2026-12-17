@@ -14,8 +14,8 @@ W `<TEMP>/szkielet.md` umieść poniższe nagłówki. Wstaw treść w miejsce na
 > <oparcie w źródłach i istotna niepewność>
 
 ## 2. Struktura
-- ww. 1–5 – <myśl części i jej rola>
-- ww. 6–8 – <jak rozwija się myśl>
+- ww. 1–5 – <główna myśl tej części w jednym zdaniu>
+- ww. 6–8 – <co wnosi kolejna część>
 > <sygnał podziału, relacja części, ton i zamierzony nastrój>
 
 ## 3. GMF + ORPS
@@ -39,11 +39,23 @@ Wskaż przy rozstrzygnięciu werset i miejsce w wyciągu, np. `Commentary.md ›
 
 ## 2. Sześć wierszy konspektu
 
+### Jak ująć Strukturę w obu rodzajach 5w5
+
+Każdemu zakresowi wersetów poświęć jeden punkt. **Wyraź główną myśl tej części w jednym zdaniu oznajmującym.** Drugie dodaj tylko wtedy, gdy pomaga jasno oddać istotny związek, np. uzasadnienie lub skutek. Dwa zdania to maksimum na punkt. Jeśli zdanie zamienia się w wyliczenie, wróć do tekstu i znajdź to, co łączy szczegóły. Zachowaj słowa, od których zależy sens, zwłaszcza warunek, zaprzeczenie i wskazanie, kto działa.
+
+Pytania pomocne w lekturze i uzasadnienie podziału zostaw w notatkach. W gotowym punkcie podaj wynik. Sam nagłówek tematyczny, opowieść krok po kroku, pytanie do słuchaczy czy apel kaznodziejski nie oddają jeszcze myśli autora. Jeśli sam autor pyta lub nakazuje, pokaż, co tym pytaniem podważa albo czego i od kogo wymaga.
+
+Przykład z Jo 3:10 pokazuje, jak postępowanie mieszkańców wpłynęło na los miasta.
+
+- **w. 10** – Gdy Bóg widzi, że mieszkańcy Niniwy porzucili złą drogę, odstępuje od zapowiedzianej kary.
+
+O granicach i liczbie punktów decyduje kompozycja tekstu. Obejmij każdy werset raz, po kolei, bez luk. Nie dziel jednej myśli na sztuczne części, żeby zmieścić się w limicie zdań.
+
 ### 5w5 perykopy
 
 **Kontekst.** Zwięźle przedstaw autora, czas, adresatów i ton księgi w granicach wiedzy ze źródeł. Pokaż, dlaczego te słowa padają w tym miejscu. Co z sytuacji, wcześniejszych wydarzeń, gatunku, sąsiednich części lub dalszego ciągu zmienia odczytanie? Na początku i na końcu księgi uwzględnij dostępne sąsiedztwo. Unikaj ogólnego wstępu, który można wkleić do każdej perykopy.
 
-**Struktura.** Pokaż, jak konkretne słowa lub działania prowadzą czytelnika do celu. W pieśni usłysz zmianę głosu, w opowieści pozwól wybrzmieć zwrotowi akcji, w wywodzie pokaż rację wniosku. Zadbaj, by czytelnik widział związek części. Nie wymuszaj kolejnych części w jednej nierozdzielnej wypowiedzi. Każdy werset obejmij raz, po kolei, bez luk. Użyj np. `w. 5 – …`, `ww. 6–8 – …`, a przy kilku rozdziałach `ww. 1:15–2:2 – …`, `ww. 2:3–7 – …`. Ujmij myśl krótko. Dwa klarowne zdania bywają lepsze od jednego przeciążonego.
+**Struktura.** Uchwyć to, co zmienia się w obrębie fragmentu. W pieśni może to być powód przejścia od skargi do ufności, w opowiadaniu znaczenie zwrotu akcji, w wywodzie racja wniosku. Użyj np. `w. 5 – …`, `ww. 6–8 – …`, a przy kilku rozdziałach `ww. 1:15–2:2 – …`, `ww. 2:3–7 – …`.
 
 **Główne przesłanie (GMF).** W jednym zdaniu wyraź swoiste twierdzenie całej perykopy z właściwym tonem. Sprawdź, co stracisz, zamieniając ją na tekst o podobnym temacie. Jeżeli nic, poszukaj właściwego akcentu w słowach autora. Zbieżność z tekstem paralelnym jest możliwa. Nie doklejaj nazw własnych tylko po to, żeby czytelnik odgadł adres.
 
@@ -67,7 +79,7 @@ To adaptacja narzędzi KEKS do innej skali. Przeczytaj **całą księgę** w kol
   Zanim przejdziesz do szczegółów, krótko wyjaśnij, co to za pismo, kiedy mogło powstać i jakie jest jego miejsce w kanonie i dziejach zbawienia. Odróżnij czas wydarzeń od czasu spisania. Zaznacz istotną niepewność, a spór o datę omów tylko wtedy, gdy zmienia lekturę. Jeśli przywołujesz wydarzenie z innej księgi, pokaż, co dzięki niemu rozumiemy lepiej. Samo podobieństwo nie dowodzi związku historycznego.
 
   Co dla tych ludzi było ważne i dlaczego? Wybierz szczegół, który pozwala zrozumieć ich sytuację i reakcję autora. W sporze odróżnij to, co uczestnicy mówią lub robią, od tego, jak ocenia ich autor. Jeśli słyszysz tylko jedną stronę, nie dopowiadaj za drugą jej słów ani motywów. Pokaż, dlaczego autor zabiera głos właśnie w tych okolicznościach. Przebieg jego odpowiedzi zostaw do Struktury.
-- **Struktura** pokazuje, jak większe części współtworzą całość. Zapisuj zakresy z rozdziałami, np. `1:1–2:13 – …`. Sprawdź wszystkie granice w tekście, od początku po zakończenie. Liczbę bloków wyznacza kompozycja. Nie kataloguj perykop.
+- **Struktura** pokazuje, co każda większa część wnosi do księgi. Ujmij myśl wspólną dla jej perykop i sprawdź, czy tłumaczy także te, które trudno z nią powiązać. Jeśli nie, zbadaj ponownie podział lub sformułowanie. Podaj zakres z rozdziałami, np. `1:1–2:13 – …`. Także tutaj wystarczy zwykle jedno zdanie, najwyżej dwa na punkt.
 - **GMF i ORPS** oddaj w dwóch osobnych zdaniach. Sprawdź je wobec początku, zakończenia, każdego bloku, deklaracji celu i zmian tonu. Gdy wybrany werset objaśnia tylko jedną część, wróć do syntezy.
 - **Teologia biblijna** pokazuje szczególny wkład całej księgi w biblijną historię skupioną na Chrystusie. Dobierz reprezentatywne teksty i wyjaśnij ich związek z całością.
 - **Zastosowanie** wypływa z oczekiwanej przemiany odbiorców księgi. Sprawdź, czy ulubiony epizod nie przesłonił wspólnego przesłania.
@@ -92,6 +104,8 @@ Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZAS
 
 **Po DOCX** zestaw eksport z zatwierdzonymi punktami i źródłami, przy korekcie również z wersją wyjściową. Sprawdź zmiany znaczenia, tonu, pewności i nacisku, a także czy konspekt da się przedstawić w czasie.
 
-**W obu recenzjach całej księgi** postaw się w miejscu słuchacza. **Czy po wysłuchaniu Kontekstu rozumiem, w jakiej sytuacji znalazł się autor, co działo się z jego odbiorcami i dlaczego uznał, że powinien do nich napisać?** Jeśli słuchacz musi sam połączyć fakty, wskaż, gdzie brakuje wyjaśnienia. Co straci po pominięciu danego szczegółu? Przy sporze sprawdź, czyją ocenę słyszymy i co ją uzasadnia. Wskaż streszczenia, które należą do Struktury. Sprawdź, czy synteza uwzględnia wszystkie partie.
+**W obu recenzjach Struktury** przeczytaj same punkty. Czy z ich kolejności i treści widać, jak rozwija się myśl autora? Porównaj każdy punkt z całym przypisanym zakresem. Sprawdź, czy skrót zachował sens i czy jedno lub dwa zdania da się zrozumieć po jednym usłyszeniu. Wskaż ogólniki, wyliczenia i wstawki kaznodziejskie, które przesłaniają myśl części.
+
+**W obu recenzjach całej księgi** postaw się w miejscu słuchacza. **Czy po wysłuchaniu Kontekstu rozumiem, w jakiej sytuacji znalazł się autor, co działo się z jego odbiorcami i dlaczego uznał, że powinien do nich napisać?** Jeśli słuchacz musi sam połączyć fakty, wskaż, gdzie brakuje wyjaśnienia. Co straci po pominięciu danego szczegółu? Przy sporze sprawdź, czyją ocenę słyszymy i co ją uzasadnia. Gdy Kontekst streszcza księgę, sprawdź, którą myśl warto ująć w Strukturze. Sprawdź, czy synteza uwzględnia wszystkie partie.
 
 Zgłaszaj rzeczywiste problemy według wpływu na odbiorcę, podając miejsce, podstawę i kierunek poprawy. Nie narzucaj ulubionego stylu ani liczby uwag. Zakończ werdyktem z `AGENTS.md`.
