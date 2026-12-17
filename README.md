@@ -16,6 +16,8 @@ KEKS pomaga przygotować krótkie studium biblijne 5w5 i kazanie ekspozycyjne. O
 
 W obu rodzajach 5w5 każdy punkt **Struktury** podaje zakres wersetów i główną myśl tej części, najlepiej w jednym zdaniu, najwyżej w dwóch. Kontrola szkieletu i DOCX sprawdza liczbę zdań. Recenzent ocenia, czy zwięzłe ujęcie zachowuje sens tekstu i związek między częściami.
 
+W 5w5 całej księgi **Teologia biblijna** wyjaśnia jej główne wątki w świetle dzieła Chrystusa. **Zastosowanie** pokazuje, jak przesłanie księgi wpływa na różne decyzje i postawy. Recenzent sprawdza, czy jeden przykład nie przesłonił pozostałych ważnych wątków.
+
 ## Warsztat KEKS
 
 [Warsztat kaznodziei](assets/KEKS.pdf) to połączone i skompresowane skany wydania 1 (3 Timothy, 2026, na podstawie *Dig & Discover Principles* WordPartners, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl)). PDF ma zakładki i warstwę OCR. Przy wątpliwościach sprawdź obraz strony. Piąta strona skanu jest pusta. Schemat z drukowanej strony 42 zamyka plik.

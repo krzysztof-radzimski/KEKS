@@ -751,6 +751,14 @@ class QaTests(unittest.TestCase):
         )
         self.assertNotIn("DOC006", codes(self.validate()))
 
+    def test_one_application_in_a_passage_is_reviewed_without_a_quota(self):
+        for phase in ("sources", "outline", "final"):
+            with self.subTest(phase=phase):
+                issues = self.validate(phase)
+                self.assertEqual(errors(issues), [])
+                reviews = [i.code for i in issues if i.level == "RECENZJA"]
+                self.assertEqual(reviews.count("SEM003"), int(phase != "sources"))
+
     def test_item_shapes_are_flagged_for_review(self):
         self.fixture.write_study(
             structure=["Autor przekazuje polecenie."],
@@ -868,6 +876,22 @@ class WholeBookQaTests(unittest.TestCase):
             end = sections[label][1]
             text = text[:end] + "> Obserwacja z lektury.\n\n" + text[end:]
         return text
+
+    def test_book_review_checks_breadth_even_with_multiple_applications(self):
+        rows = dict(VALID_ROWS)
+        rows["STRUKTURA"] = BOOK_STRUCTURE
+        rows["ZASTOSOWANIE"] = ["Kogo będziesz uczyć?", "Komu przekażesz naukę?"]
+        write_study(self.fixture.study, BOOK_TITLE, rows)
+        outline = self.fixture.root / "szkielet.md"
+        outline.write_text(self.book_outline(), encoding="utf-8")
+        for phase, options in (("outline", {"document_path": outline}), ("final", {})):
+            with self.subTest(phase=phase):
+                issues = self.validate(phase, **options)
+                self.assertEqual(errors(issues), [])
+                review, = [i for i in issues if i.code == "SEM003"]
+                self.assertEqual(review.level, "RECENZJA")
+                self.assertIn("wątki księgi", review.message)
+                self.assertIn("zastosowania", review.message)
 
     def test_book_outline_covers_every_chapter_even_before_docx(self):
         target = self.fixture.root / "book.md"

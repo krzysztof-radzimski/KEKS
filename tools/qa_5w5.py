@@ -1405,13 +1405,19 @@ def validate_fragment(
                 "Sprawdź, czy Kontekst unika streszczenia, a synteza uwzględnia wszystkie partie"
             )
         add(issues, "RECENZJA", "SEM002", review)
-    if phase == "final":
-        add(
-            issues,
-            "RECENZJA",
-            "SEM003",
-            "oceń drogę do Chrystusa, zastosowanie, język i możliwość prezentacji w pięć minut",
+
+        review_points = (
+            "Co każdy tekst z Teologii biblijnej wyjaśnia w świetle dzieła Chrystusa? "
+            "Jak zastosowania wynikają z ORPS i kogo dotyczą?"
         )
+        if passage.whole_book:
+            review_points += (
+                " Czy oba wiersze oddają główne wątki księgi? "
+                "Połącz w myślach podobne przykłady. Jakie odrębne odpowiedzi pozostały?"
+            )
+        if phase == "final":
+            review_points += " Oceń język i możliwość prezentacji w pięć minut."
+        add(issues, "RECENZJA", "SEM003", review_points)
     return issues
 
 

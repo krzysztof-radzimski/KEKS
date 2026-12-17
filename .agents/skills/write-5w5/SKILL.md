@@ -22,7 +22,9 @@ Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj 
    **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. Zanim ułożysz Kontekst (§2 standardu), spróbuj własnymi słowami opowiedzieć, dlaczego to pismo było potrzebne właśnie tym ludziom. Wróć do tekstu i sprawdź, które szczegóły pomagają to zrozumieć, a co pozostaje przypuszczeniem.
 2. **Struktura perykopy i księgi.** Zestaw własny podział z komentarzami. W notatkach uzasadnij granice i związki między częściami. Przy każdym zakresie zapisz, co autor w nim przekazuje, najlepiej w jednym zdaniu, najwyżej w dwóch (§2 standardu). Przeczytaj punkty razem. Jeśli wymagają dopowiadania historii, pytań do słuchaczy lub wyliczania szczegółów, wróć do sensu danego fragmentu.
 
-   Rozpoznaj ton tekstu i zamierzony nastrój. Sformułuj roboczo GMF i ORPS, każde w jednym zdaniu. Wróć do nich po rewizji w świetle teologii biblijnej oraz po sprawdzeniu przekonań. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowanie. Wybierz, co zmieści się w pięciu minutach bez zgubienia sensu.
+   Rozpoznaj ton tekstu i zamierzony nastrój. Sformułuj roboczo GMF i ORPS, każde w jednym zdaniu.
+
+   **Teologia biblijna i Zastosowanie.** Przed doborem odnośników wróć do celu pisma i najważniejszych wątków Struktury. Sprawdź w `Bible.json` kontekst każdego powiązania i wyjaśnij, co wnosi do odczytania badanego tekstu w świetle dzieła Chrystusa. Po tej rewizji i sprawdzeniu przekonań wróć do GMF i ORPS. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowania. Gdy tekst prowadzi do różnych odpowiedzi, pokaż je w konkretnych sytuacjach. W notatkach uzasadnij dobór powiązań i zastosowań (§2 standardu). Skracając do pięciu minut, sprawdź, czy jeden przykład nie przesłonił innych ważnych wątków.
 3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Uzupełnij notatki na podstawie lektury. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
 4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.
 
@@ -59,7 +61,7 @@ Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj 
    t.cell(2, 1).paragraphs[0].setText("[[GMF]]");
    t.cell(3, 1).paragraphs[0].setText("[[ORPS]]");
    boldLead(fill(4, ["[[Odnośnik]] – [[Objaśnienie związku]]"]));
-   fill(5, ["[[Zastosowanie wynikające z ORPS]]"]);
+   fill(5, ["[[Zastosowanie wynikające z ORPS]]", "[[Inna odpowiedź uzasadniona tekstem]]"]);
    ```
 
    W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`. W każdym punkcie Struktury podaj zakres z rozdziałami, np. `1:1–2:13 – [[Myśl części]]`. Lista ma objąć całą księgę.

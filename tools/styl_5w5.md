@@ -25,15 +25,15 @@ W `<TEMP>/szkielet.md` umieść poniższe nagłówki. Wstaw treść w miejsce na
 **ORPS:** <Jedno zdanie po obu rewizjach.>
 
 ## 4. Teologia biblijna
-- <odnośnik> – <co ten związek wyjaśnia>
-> <wynik rewizji w świetle całej Biblii>
+- <odnośnik> – <co ten tekst wyjaśnia w badanym fragmencie lub księdze>
+> <które wątki uzasadniają dobór tekstów i co wynika z rewizji w świetle całej Biblii>
 
 ## 5. Zastosowanie
-- <odpowiedź w konkretnej sytuacji>
-> <wynik rewizji przekonań i podstawa przejścia od pierwszych odbiorców do nas>
+- <kto i w jakiej sytuacji może dziś odpowiedzieć na te słowa>
+> <wynik rewizji przekonań i związek zastosowań z odpowiedzią pierwszych odbiorców>
 ```
 
-W sekcjach 1, 2, 4 i 5 zapisz docelowe punkty jako wiersze `- `, potem potrzebne notatki jako wiersze `> `. Jedna rzeczowa notatka w sekcji może wystarczyć. W sekcji 3 zostaw wyłącznie dwa pola. W DOCX pomiń notatki. Eksport gotowego konspektu z definicji ich nie zawiera.
+W sekcjach 1, 2, 4 i 5 zapisz docelowe punkty jako wiersze `- `, potem potrzebne notatki jako wiersze `> `. Liczba punktów we wzorze jest przykładowa. Każde powiązanie biblijne i każde odrębne zastosowanie zapisz w osobnym punkcie. Jedna rzeczowa notatka w sekcji może wystarczyć. W sekcji 3 zostaw wyłącznie dwa pola. W DOCX pomiń notatki. Eksport gotowego konspektu z definicji ich nie zawiera.
 
 Wskaż przy rozstrzygnięciu werset i miejsce w wyciągu, np. `Commentary.md › Mounce › Comment (2 Tim 4:1–2)`. Takie oznaczenie komentarza ujmij w odwrotne apostrofy. Porównaj propozycje komentarzy tam, gdzie wpływają na wynik. Uzasadnij wybór, odnotuj istotne różnice i granice pewności. Nie przepisuj całych zarysów komentarzy. Robocze próby sformułowań i materiał do recenzji mogą zostać w `<TEMP>`.
 
@@ -68,7 +68,7 @@ W dwóch autorskich przykładach z projektu główna myśl przybiera różne for
 
 **Teologia biblijna.** Pokaż uzasadnioną drogę od tego tekstu przez historię odkupienia do Pana Jezusa. W każdym punkcie podaj odnośnik, np. `Rdz 22:16–17 – …`, i wyjaśnij wkład przywołanego miejsca. Czytaj je z kontekstem w `Bible.json`. Prowadź myśl w zrozumiałej kolejności. Porządek kanonu pomaga, gdy pokazujesz rozwój tematu. Jeżeli autor cytuje wcześniejszy tekst, naturalne może być wyjście od cytatu i powrót do jego źródła.
 
-**Zastosowanie.** Wybierz sytuację, w której rzeczywiście waży się ta odpowiedź. Oddaj ją pytaniem, krótkim obrazem z życia, zdaniem otuchy, wezwaniem lub inną formą odpowiednią dla tonu. Zostaw czytelnikowi przestrzeń na odpowiedź. Unikaj ogólnych pytań z oczywistym „tak” i przypisywania odbiorcy nieznanych motywów. Dla przykładu z Jo 3 zamiast ogólnika o miłosierdziu można zapytać, jak reagujesz, kiedy człowiek, którego winy dobrze pamiętasz, odwraca się od nich i doznaje miłosierdzia. Sprawdź, czy takie zastosowanie wynika z ustalonej ORPS.
+**Zastosowanie.** Prześledź, jak oczekiwana reakcja pierwszych odbiorców (ORPS) przekłada się na konkretne sytuacje dzisiaj. Przy jednej wyraźnej myśli może wystarczyć jedno zastosowanie. Gdy tekst zwraca się do różnych osób lub prowadzi do różnych decyzji, pokaż tę różnicę. Dobierz do tonu tekstu pytanie, krótki obraz z życia, słowo otuchy lub wezwanie. Zostaw czytelnikowi przestrzeń na odpowiedź. Unikaj ogólnych pytań z oczywistym „tak” i przypisywania odbiorcy nieznanych motywów. Przy Jo 3 można zapytać, jak reagujesz, kiedy człowiek, którego winy dobrze pamiętasz, odwraca się od nich i doznaje miłosierdzia.
 
 ### 5w5 całej księgi
 
@@ -81,8 +81,12 @@ To adaptacja narzędzi KEKS do innej skali. Przeczytaj **całą księgę** w kol
   Co dla tych ludzi było ważne i dlaczego? Wybierz szczegół, który pozwala zrozumieć ich sytuację i reakcję autora. W sporze odróżnij to, co uczestnicy mówią lub robią, od tego, jak ocenia ich autor. Jeśli słyszysz tylko jedną stronę, nie dopowiadaj za drugą jej słów ani motywów. Pokaż, dlaczego autor zabiera głos właśnie w tych okolicznościach. Przebieg jego odpowiedzi zostaw do Struktury.
 - **Struktura** pokazuje, co każda większa część wnosi do księgi. Ujmij myśl wspólną dla jej perykop i sprawdź, czy tłumaczy także te, które trudno z nią powiązać. Jeśli nie, zbadaj ponownie podział lub sformułowanie. Podaj zakres z rozdziałami, np. `1:1–2:13 – …`. Także tutaj wystarczy zwykle jedno zdanie, najwyżej dwa na punkt.
 - **GMF i ORPS** oddaj w dwóch osobnych zdaniach. Sprawdź je wobec początku, zakończenia, każdego bloku, deklaracji celu i zmian tonu. Gdy wybrany werset objaśnia tylko jedną część, wróć do syntezy.
-- **Teologia biblijna** pokazuje szczególny wkład całej księgi w biblijną historię skupioną na Chrystusie. Dobierz reprezentatywne teksty i wyjaśnij ich związek z całością.
-- **Zastosowanie** wypływa z oczekiwanej przemiany odbiorców księgi. Sprawdź, czy ulubiony epizod nie przesłonił wspólnego przesłania.
+- **Teologia biblijna.** Zacznij od celu księgi. Które wypowiedzi wyjaśniają wiele jej części? Jak wiążą się z tym, co Bóg czyni przez Pana Jezusa? Dobierz do najważniejszych wątków teksty z innych ksiąg. Przy każdym pokaż, co dzięki niemu lepiej rozumiemy w badanej księdze i co ona sama wnosi do biblijnej historii. Samo podobieństwo słów nie wystarcza.
+
+  W 1Tm 3:14–16 Paweł wyjaśnia, dlaczego pisze o postępowaniu w domu Boga. Ef 1:20–23 pomaga zrozumieć, kim dla Kościoła jest zmartwychwstały Chrystus. Ef 4:11–16 pokazuje, jak pasterze i nauczyciele mają służyć dojrzałości całego ciała. Na tym tle widać, dlaczego w 1Tm 3:1–7 tak ważne są zarówno nauczanie, jak i charakter biskupa.
+- **Zastosowanie.** Wróć do różnych części księgi i zobacz, jak ta sama odpowiedź wiary wygląda u różnych ludzi. Gdy autor rozwija kilka istotnych wątków, pokaż kilka odrębnych zastosowań. Uwzględnij odpowiedzialność wspólnoty i poszczególnych osób tam, gdzie wynika to z tekstu. Dwa pytania o tę samą potrzebę mogą rozwijać jedno zastosowanie. Sprawdź, jakie inne przekonanie, dążenie lub postępowanie ma się zmienić.
+
+  W 1Tm troska o wdowę to jeden z wyrazów miłości. Innego rozeznania wymaga powierzenie komuś odpowiedzialności za zbór (3:1–7), a jeszcze innego ocena własnego pragnienia bogactwa (6:6–11). Liczbę i rodzaj zastosowań dobierz do danej księgi.
 
 ## 3. Styl i miara
 
@@ -90,7 +94,7 @@ Pisz naturalną polszczyzną. Nie przejmuj składni angielskiego komentarza. Wyj
 
 Cytuj EIB znakowo w cudzysłowie „…”. Po cytacie spoza badanego zakresu podaj od razu odnośnik w nawiasie. Zachowaj interpunkcję cytatu. We własnym tekście stosuj regułę 7 z `AGENTS.md`. W zakresach użyj półpauzy bez spacji, po zakresie półpauzy ze spacjami.
 
-Zaplanuj, co naprawdę da się powiedzieć w pięć minut. Liczba słów to wskazówka. Jeżeli prezentacja byłaby za długa, wybierz najtrafniejsze powiązanie i zastosowanie, usuń dygresje i ponownie sprawdź sens całości. Jeżeli krótszy konspekt już wystarcza, zakończ. Nie dopisuj zdań do limitu ani nie rozdzielaj objętości procentowo.
+Zaplanuj, co naprawdę da się powiedzieć w pięć minut. Liczba słów to wskazówka. Gdy prezentacja jest za długa, usuń dygresje, połącz powtórzenia i skróć przykłady. Sprawdź, czy nadal słychać najważniejsze wątki i różne odpowiedzi, do których prowadzą. Jeżeli krótszy konspekt już wystarcza, zakończ. Nie dopisuj zdań do limitu ani nie rozdzielaj objętości procentowo.
 
 ## 4. Postać DOCX
 
@@ -105,6 +109,8 @@ Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZAS
 **Po DOCX** zestaw eksport z zatwierdzonymi punktami i źródłami, przy korekcie również z wersją wyjściową. Sprawdź zmiany znaczenia, tonu, pewności i nacisku, a także czy konspekt da się przedstawić w czasie.
 
 **W obu recenzjach Struktury** przeczytaj same punkty. Czy z ich kolejności i treści widać, jak rozwija się myśl autora? Porównaj każdy punkt z całym przypisanym zakresem. Sprawdź, czy skrót zachował sens i czy jedno lub dwa zdania da się zrozumieć po jednym usłyszeniu. Wskaż ogólniki, wyliczenia i wstawki kaznodziejskie, które przesłaniają myśl części.
+
+**W obu recenzjach Teologii biblijnej i Zastosowania** porównaj te wiersze z celem pisma, Strukturą i ORPS. Który ważny wątek zniknął? Co wyjaśnia każdy przywołany tekst w swoim kontekście? Kto i na co ma odpowiedzieć dzisiaj? Sprawdź, czy po połączeniu podobnych przykładów dobór zastosowań nadal oddaje zakres przesłania. Nie wymagaj osobnego odnośnika i zastosowania do każdego punktu Struktury.
 
 **W obu recenzjach całej księgi** postaw się w miejscu słuchacza. **Czy po wysłuchaniu Kontekstu rozumiem, w jakiej sytuacji znalazł się autor, co działo się z jego odbiorcami i dlaczego uznał, że powinien do nich napisać?** Jeśli słuchacz musi sam połączyć fakty, wskaż, gdzie brakuje wyjaśnienia. Co straci po pominięciu danego szczegółu? Przy sporze sprawdź, czyją ocenę słyszymy i co ją uzasadnia. Gdy Kontekst streszcza księgę, sprawdź, którą myśl warto ująć w Strukturze. Sprawdź, czy synteza uwzględnia wszystkie partie.
 
