@@ -48,6 +48,8 @@ Gotowy zarys sprawdź w `Bible.md`, zanim go użyjesz. Zarysy różnią się szc
 
 Dla 5w5 całej księgi wpisz w Passage Guide samą księgę, np. `2 Tim`, i weź komentarze z karty Priority według reguły 2 z `AGENTS.md`. Z każdego wstępu wybierz części wymienione w kroku 4 oraz omówienie przesłania. Do Kontekstu zbierz ustalenia o sytuacji autora i pierwszych odbiorców, okolicznościach powstania księgi i realiach epoki, które je wyjaśniają (§2 „5w5 całej księgi” w `tools/styl_5w5.md`). Sprawdź to również przy ponownym użyciu wyciągu.
 
+Przywołane wydarzenie z innej księgi przeczytaj w kontekście w `Bible.json`. Sprawdź, co rzeczywiście łączy je z powstaniem badanego pisma. Przy spornym pojęciu poszukaj w komentarzach objaśnienia jego znaczenia dla ówczesnych ludzi. Oddziel świadectwo o ich praktyce od oceny autora i od rekonstrukcji komentatora.
+
 Z objaśnień perykop dobierz potrzebne świadectwa sytuacji, celu, przejść między blokami, zmian tonu i miejsc, które podważają syntezę. Gdy źródła nie rozstrzygają danej kwestii, wskaż brak w raporcie. Ekstraktor nie przyjmuje `--commentary` dla całej księgi, więc wyciąg przygotuj z tekstu skopiowanego z Logos.
 
 ## Format plików

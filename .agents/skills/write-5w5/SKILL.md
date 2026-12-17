@@ -17,7 +17,9 @@ Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj 
 
 ## 2. Od lektury do szkieletu
 
-1. **Perykopa.** Przeczytaj ją z sąsiedztwem. Sprawdź granice, gatunek wewnątrz księgi i wpływ sytuacji adresatów. Odkryj, jak autor prowadzi od pierwszych do ostatnich słów. **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. W Kontekście wyjaśnij okoliczności i cel powstania. Odrzuć streszczenie księgi, jej argumentacji lub nauczania.
+1. **Perykopa.** Przeczytaj ją z sąsiedztwem. Sprawdź granice, gatunek wewnątrz księgi i wpływ sytuacji adresatów. Odkryj, jak autor prowadzi od pierwszych do ostatnich słów.
+
+   **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. W Kontekście (§2 standardu) przeprowadź słuchacza od relacji i tonu listu przez szersze tło do sytuacji, która skłoniła autora do pisania. Dostosuj otwarcie do gatunku. Zanim opiszesz spór, sprawdź, czyj głos znasz z tekstu i co mogło mieć znaczenie dla każdej ze stron. Nie streszczaj księgi.
 2. Zestaw własny podział z komentarzami. Wyprowadź z tekstu ton, zamierzony nastrój i dwa robocze zdania. Wróć do nich po rewizji w świetle teologii biblijnej oraz po sprawdzeniu przekonań. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowanie. Wybierz, co zmieści się w pięciu minutach bez zgubienia sensu.
 3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Uzupełnij notatki na podstawie lektury. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
 4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.

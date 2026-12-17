@@ -1386,8 +1386,10 @@ def validate_fragment(
         )
         if passage.whole_book:
             review += (
-                ". Sprawdź, czy Kontekst opisuje okoliczności powstania księgi "
-                "bez streszczania jej treści i czy synteza uwzględnia wszystkie partie"
+                ". W Kontekście oceń, jak otwarcie wprowadza w sytuację i ton księgi. "
+                "Jak tło historyczne pomaga zrozumieć powód pisania? "
+                "Jeśli mowa o sporze, czyją ocenę słyszymy? "
+                "Sprawdź, czy Kontekst unika streszczenia, a synteza uwzględnia wszystkie partie"
             )
         add(issues, "RECENZJA", "SEM002", review)
     if phase == "final":
