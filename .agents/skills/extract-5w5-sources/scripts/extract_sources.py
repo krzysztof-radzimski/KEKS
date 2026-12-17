@@ -452,7 +452,7 @@ def format_commentary_markdown(
         f"{item.start_line}–{item.end_line}" for item in sections
     )
     preface = (
-        f"# Wyciąg z komentarza — {passage.display_reference}\n\n"
+        f"# Wyciąg z komentarza – {passage.display_reference}\n\n"
         "> Automatycznie wydobyta najmniejsza sekcja lub zestaw sekcji komentarza "
         f"obejmujących fragment: {references} (wiersze {line_ranges} pliku wejściowego). "
         "Przed użyciem uzupełnij informację o źródle i ogranicz wyciąg do fragmentu.\n\n"

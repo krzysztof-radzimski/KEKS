@@ -89,6 +89,8 @@ NON_BOOK_REFERENCE_LEADS = {
 QUOTE_RE = re.compile(r"„([^„”]+)”")
 MARKDOWN_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
 OMISSION_RE = re.compile(r"(?m)^\s*\[…\]\s*$")
+# Nowe metryki i punkty mają półpauzę. W starszych plikach separatorem była pauza.
+SOURCE_LINE_RE = re.compile(r"> Źródło [–—] (?P<details>\s*\S.*)")
 WORD_RE = re.compile(r"[0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+(?:[–-][0-9A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+)*")
 ABBREVIATION_RE = re.compile(
     r"\b(?:np|por|tj|tzn|m\.in|św|dr|ks|itd|itp|zob)\.", flags=re.I
@@ -97,23 +99,23 @@ ABBREVIATION_RE = re.compile(
 TEMPLATE_MARK_RE = re.compile(r"\[\[|\]\]")
 # Fragment w `…`, np. kotwica z nagłówkiem komentarza „(2 Tim 2:14–26)”, nie jest odnośnikiem EIB.
 CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
-# Punkt Struktury: „ww. 3–4 — jedno zdanie” albo „w. 5 — jedno zdanie”.
+# Punkt Struktury: „ww. 3–4 – jedno zdanie” albo „w. 5 – jedno zdanie”.
 STRUCTURE_ITEM_RE = re.compile(
-    r"(?P<lead>ww?\.\s*\d+(?::\d+)?(?:\s*[–—-]\s*\d+(?::\d+)?)?)\s+—\s+(?P<body>\S.*)",
+    r"(?P<lead>ww?\.\s*\d+(?::\d+)?(?:\s*[–—-]\s*\d+(?::\d+)?)?)\s+[–—]\s+(?P<body>\S.*)",
     re.S,
 )
-# Punkt Struktury 5w5 całej księgi: „1:1–2:13 — jedno zdanie”.
+# Punkt Struktury 5w5 całej księgi: „1:1–2:13 – jedno zdanie”.
 BOOK_STRUCTURE_ITEM_RE = re.compile(
-    r"(?P<lead>\d+:\d+(?:\s*[–—-]\s*(?:\d+:)?\d+)?)\s+—\s+(?P<body>\S.*)", re.S
+    r"(?P<lead>\d+:\d+(?:\s*[–—-]\s*(?:\d+:)?\d+)?)\s+[–—]\s+(?P<body>\S.*)", re.S
 )
 # Zakres z prowadzenia punktu Struktury w obu postaciach; brak rozdziału = rozdział bieżący.
 STRUCTURE_RANGE_RE = re.compile(
     r"(?:ww?\.\s*)?(?:(?P<sc>\d+):)?(?P<sv>\d+)"
     r"(?:\s*[–—-]\s*(?:(?P<ec>\d+):)?(?P<ev>\d+))?"
 )
-# Punkt Teologii biblijnej: „Rdz 22:16–17 — jedno zdanie”.
+# Punkt Teologii biblijnej: „Rdz 22:16–17 – jedno zdanie”.
 THEOLOGY_ITEM_RE = re.compile(
-    rf"(?P<lead>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\s+—\s+(?P<body>\S.*)", re.S
+    rf"(?P<lead>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\s+[–—]\s+(?P<body>\S.*)", re.S
 )
 # Koniec zdania oznajmującego, po którym zaczyna się następne zdanie.
 DECLARATIVE_END_RE = re.compile(
@@ -436,7 +438,7 @@ def export_outline(study: StudyDocx, passage: object) -> str:
         return " ".join(one_line(p.text) for p in study.row(label))
 
     return (
-        f"# {prose_reference(passage)} — 5w5\n\n"
+        f"# {prose_reference(passage)} – 5w5\n\n"
         f"## 1. Kontekst\n\n{items('KONTEKST')}\n\n"
         f"## 2. Struktura\n\n{items('STRUKTURA')}\n\n"
         "## 3. GMF + ORPS\n\n"
@@ -623,8 +625,9 @@ def check_commentary(
 
     title, _, remainder = local_path.read_text(encoding="utf-8").partition("\n\n")
     preamble, _, body = remainder.partition("\n\n")
-    expected_title = f"# Wyciąg z komentarza — {passage.display_reference}"
-    legacy_title = f"# Wyciąg z Commentary.md — {passage.display_reference}"
+    title = title.replace(" — ", " – ")
+    expected_title = f"# Wyciąg z komentarza – {passage.display_reference}"
+    legacy_title = f"# Wyciąg z Commentary.md – {passage.display_reference}"
     titles = {expected_title} if source_path is None else {expected_title, legacy_title}
     if title not in titles:
         add(
@@ -634,15 +637,11 @@ def check_commentary(
             f"tytuł Commentary.md powinien brzmieć dokładnie: {expected_title}",
         )
 
-    attribution = "> Źródło — "
     preamble_lines = preamble.splitlines()
     has_attribution = (
         len(preamble_lines) >= 2
         and preamble_lines[-1] == "> Pominięcia oznaczono `[…]`."
-        and all(
-            line.startswith(attribution) and line[len(attribution) :].strip()
-            for line in preamble_lines[:-1]
-        )
+        and all(SOURCE_LINE_RE.fullmatch(line) for line in preamble_lines[:-1])
     )
     if not any(
         line.strip()
@@ -812,7 +811,7 @@ def check_biblical_quotes(
             if start >= quote_match.end():
                 between = markdown[quote_match.end() : start]
                 if len(between) <= 40 and re.fullmatch(
-                    r"\s*(?:[,;:—-]\s*)?"
+                    r"\s*(?:[,;:–—-]\s*)?"
                     r"(?:(?:jak\s+)?(?:mówi|podaje|stwierdza|czytamy(?:\s+w)?)\s+)?"
                     r"(?:[\(\[]\s*)?(?:por\.\s*)?",
                     between,
@@ -850,7 +849,7 @@ def check_biblical_quotes(
                 "DOC102",
                 f"frazy „{quote}” nie znaleziono znakowo w opracowywanym fragmencie "
                 "ani nie powiązano jej bezpośrednio z odnośnikiem; sprawdź, czy jest "
-                "cytatem biblijnym, a jeśli nie — oznacz ją inaczej",
+                "cytatem biblijnym, a jeśli nie, oznacz ją inaczej",
             )
 
 
@@ -981,20 +980,20 @@ def check_outline(
         return
     markdown = document_path.read_text(encoding="utf-8").replace("\r\n", "\n")
 
-    expected_title = f"# {prose_reference(passage)} — 5w5"
+    expected_title = f"# {prose_reference(passage)} – 5w5"
     h1 = [
         match.group(2)
         for match in MARKDOWN_HEADING_RE.finditer(markdown)
         if match.group(1) == "#"
     ]
-    if h1 != [expected_title.removeprefix("# ")]:
+    if len(h1) != 1 or h1[0].replace(" — ", " – ") != expected_title.removeprefix("# "):
         add(
             issues,
             "BŁĄD",
             "REF002",
             f"tytuł szkieletu powinien brzmieć dokładnie: {expected_title}",
         )
-    elif not markdown.startswith(expected_title + "\n"):
+    elif not markdown.startswith(f"# {h1[0]}\n"):
         add(issues, "BŁĄD", "DOC001", "przed tytułem szkieletu znajduje się dodatkowy tekst")
 
     sections, ranges = section_ranges(markdown)
@@ -1150,9 +1149,9 @@ def check_study_items(
 ) -> None:
     """Postać punktów Struktury, Teologii biblijnej i Zastosowania."""
     if passage.whole_book:
-        item_re, shape = BOOK_STRUCTURE_ITEM_RE, "„1:1–2:13 — jedno zdanie”"
+        item_re, shape = BOOK_STRUCTURE_ITEM_RE, "„1:1–2:13 – jedno zdanie”"
     else:
-        item_re, shape = STRUCTURE_ITEM_RE, "„ww. 1–3 — jedno zdanie”"
+        item_re, shape = STRUCTURE_ITEM_RE, "„ww. 1–3 – jedno zdanie”"
     leads: list[str] = []
     for paragraph in study.row("STRUKTURA"):
         text = one_line(paragraph.text)
@@ -1166,12 +1165,12 @@ def check_study_items(
             )
             continue
         leads.append(match.group("lead"))
-        if "-" in match.group("lead"):
+        if re.search(r"[-—]|\s–|–\s", match.group("lead")):
             add(
                 issues,
                 "BŁĄD",
                 "DOC003",
-                f"zakres '{match.group('lead')}' powinien używać półpauzy",
+                f"zakres '{match.group('lead')}' powinien używać półpauzy bez spacji",
             )
         if sentence_count(match.group("body")) != 1:
             add(
@@ -1193,7 +1192,7 @@ def check_study_items(
                 "OSTRZEŻENIE",
                 "DOC107",
                 f"punkt Teologii biblijnej „{_excerpt(text)}” ma postać "
-                "„Rdz 22:16–17 — jedno zdanie”",
+                "„Rdz 22:16–17 – jedno zdanie”",
             )
             continue
         if sentence_count(match.group("body")) != 1:
@@ -1377,13 +1376,16 @@ def validate_fragment(
         "porównaj wyciąg z podanym źródłem i oceń wystarczalność materiału",
     )
     if phase != "sources":
-        add(
-            issues,
-            "RECENZJA",
-            "SEM002",
+        review = (
             "sprawdź strukturę, GMF i jego rozpoznawalność bez odnośnika, ORPS, "
-            "kotwice tez i granice pewności",
+            "kotwice tez i granice pewności"
         )
+        if passage.whole_book:
+            review += (
+                ". Sprawdź, czy Kontekst opisuje okoliczności powstania księgi "
+                "bez streszczania jej treści"
+            )
+        add(issues, "RECENZJA", "SEM002", review)
     if phase == "final":
         add(
             issues,

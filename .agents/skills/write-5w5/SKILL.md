@@ -11,7 +11,7 @@ Przeczytaj w całości `tools/styl_5w5.md`. Pracuj z katalogu głównego repozyt
 - **korekta**: konspekt istnieje, a zmieniasz tylko zakres polecenia;
 - **korekta punktowa**: korekta, która nie zmienia Struktury, GMF ani ORPS. Pomija kroki 2.1, 2.4 i 2.5 i nie zmienia wyciągu, chyba że poprawka wymaga nowego materiału.
 
-Zakres to fragment albo cała księga. W 5w5 całej księgi `<FRAGMENT>` jest samym skrótem księgi, np. `5w5/2Tm/2Tm`, a treść podlega także podsekcji „5w5 całej księgi” z §2 standardu.
+Zakres to fragment albo cała księga. W 5w5 całej księgi `<FRAGMENT>` jest samym skrótem księgi, np. `5w5/2Tm/2Tm`. Stosuj §2 „5w5 całej księgi” standardu. W Kontekście wyjaśnij, w jakich okolicznościach i po co powstała księga. Nie omawiaj w tym wierszu jej treści, toku argumentacji ani nauczania.
 
 ## 1. Źródła
 
@@ -50,18 +50,21 @@ Do DOCX przechodzisz, gdy szkielet obejmuje cały fragment albo całą księgę,
      return added;
    }
    function boldLead(paragraphs) {
-     paragraphs.forEach(function (p) { p.font({ bold: true }, { from: 0, to: p.text.indexOf(" — ") }); });
+     paragraphs.forEach(function (p) {
+       const end = p.text.search(/ [–\u2014] /);
+       if (end > 0) p.font({ bold: true }, { from: 0, to: end });
+     });
    }
    doc.paragraphs[0].setText("Konspekt studium biblijnego – 2Tm 4:1–8");
-   fill(0, ["Punkt o całej księdze.", "Punkt o bliższym kontekście."]);
-   boldLead(fill(1, ["ww. 1–2 — Paweł zobowiązuje Tymoteusza…"]));
+   fill(0, ["Autor, czas, adresaci i ton.", "Bliższy kontekst fragmentu."]);
+   boldLead(fill(1, ["ww. 1–2 – Paweł zobowiązuje Tymoteusza…"]));
    t.cell(2, 1).paragraphs[0].setText("GMF.");
    t.cell(3, 1).paragraphs[0].setText("ORPS.");
-   boldLead(fill(4, ["Lb 28:7 — …", "Ps 7:12 — …"]));
+   boldLead(fill(4, ["Lb 28:7 – …", "Ps 7:12 – …"]));
    fill(5, ["Pytanie?", "Pytanie?"]);
    ```
 
-   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`, a punkty Struktury zaczynają się od zakresu z rozdziałami, np. `boldLead(fill(1, ["1:1–2:13 — Paweł…"]))`.
+   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`, a punkty Struktury zaczynają się od zakresu z rozdziałami, np. `boldLead(fill(1, ["1:1–2:13 – Paweł…"]))`.
 
    Przy korekcie zmieniaj tylko zatwierdzone akapity. Istniejący punkt zmienia `p.setText(tekst, { bold: false })`, a w Strukturze i Teologii biblijnej po nim `boldLead([p])`. Nowy punkt dodaje `insertAfter` z listą i formatem sąsiada jak w `fill`, w tych samych wierszach też z `boldLead`. Punkt usuwa `p.remove()`.
 3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Opcji `--allow-long` użyj tylko w przypadku opisanym w §3 standardu. W korekcie bramka przechodzi także wtedy, gdy zostały wyłącznie błędy ze stanu bazowego, które użytkownik kazał zostawić.

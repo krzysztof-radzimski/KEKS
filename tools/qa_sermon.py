@@ -14,6 +14,7 @@ from qa_5w5 import (
     EXTRACTOR,
     MARKDOWN_HEADING_RE,
     PROJECT_ROOT,
+    SOURCE_LINE_RE,
     STUDY_ROOT,
     TEMPLATE_MARK_RE,
     WORD_RE,
@@ -37,7 +38,6 @@ QUOTE_REFERENCE_RE = re.compile(
     rf"[ \t]*\((?P<reference>{EXPLICIT_BIBLE_REFERENCE_RE.pattern})\)"
 )
 WORDS_PER_MINUTE = 145
-SOURCE_PREFIX = "> Źródło — "
 # Akapity czytania: „17 Tekst wersetu” oraz „Rozdział 21” przy perykopie z kilku rozdziałów.
 VERSE_LINE_RE = re.compile(r"\d+ \S")
 CHAPTER_LINE_RE = re.compile(r"Rozdział \d+")
@@ -98,14 +98,14 @@ def check_tagged_quotes(locate: Locate, text: str, bible: dict, issues: list[Iss
             passage = EXTRACTOR.parse_passage(reference)
             _, verses, _ = EXTRACTOR.validate_and_collect(bible, passage)
         except EXTRACTOR.ExtractionError as exc:
-            add(issues, "BŁĄD", "SER003", f"{location} — {reference} — {exc}")
+            add(issues, "BŁĄD", "SER003", f"{location} – {reference} – {exc}")
             continue
         if not quote.strip() or quote not in " ".join(verse for _, _, verse in verses):
             add(
                 issues,
                 "BŁĄD",
                 "SER003",
-                f"{location} — cytat nie jest znakowo zgodny z {reference} w Bible.json",
+                f"{location} – cytat nie jest znakowo zgodny z {reference} w Bible.json",
             )
 
 
@@ -117,8 +117,11 @@ def source_authors(commentary: Path) -> list[str]:
     preamble, _, _ = remainder.partition("\n\n")
     surnames: list[str] = []
     for line in preamble.splitlines():
-        entry = SOURCE_AUTHORS_RE.match(line, len(SOURCE_PREFIX))
-        if not line.startswith(SOURCE_PREFIX) or entry is None:
+        source = SOURCE_LINE_RE.fullmatch(line)
+        if source is None:
+            continue
+        entry = SOURCE_AUTHORS_RE.match(source.group("details"))
+        if entry is None:
             continue
         for person in AUTHOR_SPLIT_RE.split(entry.group("authors")):
             names = [
@@ -147,7 +150,7 @@ def check_sources_in_prose(
                 issues,
                 "BŁĄD",
                 "SER004",
-                f"{location} — proza wymienia autora wyciągu ({match.group()}); "
+                f"{location} – proza wymienia autora wyciągu ({match.group()}); "
                 "kazanie objaśnia tekst bez powoływania się na komentatorów",
             )
     for match in LITERATURE_WORD_RE.finditer(prose):
@@ -156,7 +159,7 @@ def check_sources_in_prose(
             issues,
             "OSTRZEŻENIE",
             "SER005",
-            f"{location} — słowo „{match.group()}”: kazanie nie referuje komentarzy "
+            f"{location} – słowo „{match.group()}”: kazanie nie referuje komentarzy "
             "i nie nazywa siebie wykładem",
         )
 
@@ -170,7 +173,7 @@ def check_spoken_style(
                 issues,
                 "OSTRZEŻENIE",
                 "SER006",
-                f"{locate(number)} — wprowadzenie zaczyna się formułką; zdanie ma od razu "
+                f"{locate(number)} – wprowadzenie zaczyna się formułką; zdanie ma od razu "
                 "wprowadzić w sprawę tekstu",
             )
     for match in META_COMMENTARY_RE.finditer(prose):
@@ -179,7 +182,7 @@ def check_spoken_style(
             issues,
             "OSTRZEŻENIE",
             "SER006",
-            f"{location} — „{match.group().strip()}”: zapowiedź, etykieta albo pytanie "
+            f"{location} – „{match.group().strip()}”: zapowiedź, etykieta albo pytanie "
             "z gotową odpowiedzią; tok ma wynikać z tekstu",
         )
 

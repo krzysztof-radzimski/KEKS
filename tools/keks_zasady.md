@@ -75,6 +75,8 @@ Kazanie prowadzi słuchacza krok po kroku do tej odpowiedzi. Objaśnienie peryko
 
 ### Rejestr
 
+Wtrącenia, które trudno zrozumieć ze słuchu, przeredaguj na osobne zdania. Gdy potrzebujesz myślnika, użyj półpauzy zgodnie z regułą 7 w `AGENTS.md`. W czytaniu i cytatach zachowaj interpunkcję źródła.
+
 Kazanie mówi o sprawach ostatecznych i ma ich ciężar. Pisz do dorosłych, którzy myślą, a nie do dzieci prowadzonych za rękę. Zwykła polszczyzna nie znaczy uproszczona. Używaj konkretnych rzeczowników, mocnych czasowników i obrazów z samego tekstu i jego świata. Mieszaj długość zdań: krótkie niech uderzają, a dłuższe prowadzą tok myśli. Tam, gdzie tekst stawia wymaganie, mów wprost do sumienia słuchacza. Siła ma pochodzić z tekstu, z jego słów, powtórzeń i napięć, a nie z przymiotników i wykrzykników. Unikaj wzorców, które zamieniają kazanie w pogadankę:
 
 - formułek na otwarcie i zapowiedzi typu „zobaczmy”, „spójrzmy”, „zauważcie”, „teraz dochodzimy do…”;

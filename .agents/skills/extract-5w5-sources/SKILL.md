@@ -46,7 +46,9 @@ Gotowy zarys sprawdź w `Bible.md`, zanim go użyjesz. Zarysy różnią się szc
 
 ## Cała księga
 
-Dla 5w5 całej księgi wpisz w Passage Guide samą księgę, np. `2 Tim`, i weź komentarze z karty Priority według reguły 2 z `AGENTS.md`. Wyciąg obejmuje z każdego z nich wstęp z zarysem księgi, celem i przesłaniem. Sekcje perykop dodaj tylko dla tekstów programowych, np. wypowiedzi księgi o jej celu albo fragmentu, który zarys wskazuje jako oś księgi. Ekstraktor nie przyjmuje `--commentary` dla całej księgi, więc wyciąg przygotuj z tekstu skopiowanego z Logos.
+Dla 5w5 całej księgi wpisz w Passage Guide samą księgę, np. `2 Tim`, i weź komentarze z karty Priority według reguły 2 z `AGENTS.md`. Z każdego wstępu wybierz części wymienione w kroku 4 oraz omówienie przesłania. Do Kontekstu zbierz ustalenia o sytuacji autora i pierwszych odbiorców, okolicznościach powstania księgi i realiach epoki, które je wyjaśniają (§2 „5w5 całej księgi” w `tools/styl_5w5.md`). Sprawdź to również przy ponownym użyciu wyciągu.
+
+Z objaśnień poszczególnych perykop dobierz tylko te, które dokumentują okoliczności powstania księgi lub objaśniają teksty programowe, np. wypowiedź autora o celu. Gdy źródła nie rozstrzygają danej kwestii, wskaż brak w raporcie. Ekstraktor nie przyjmuje `--commentary` dla całej księgi, więc wyciąg przygotuj z tekstu skopiowanego z Logos.
 
 ## Format plików
 
@@ -55,10 +57,10 @@ Dla 5w5 całej księgi wpisz w Passage Guide samą księgę, np. `2 Tim`, i weź
 `Commentary.md` zaczyna się od tytułu i preambuły:
 
 ```markdown
-# Wyciąg z komentarza — 2Tm 2,20–26
+# Wyciąg z komentarza – 2Tm 2,20–26
 
-> Źródło — <autor>, *<tytuł>*, <seria i tom> (<wydawca i rok>), <strony lub sekcja>, <adres zasobu w Logos>.
-> Źródło — <kolejny komentarz w tym samym układzie>.
+> Źródło – <autor>, *<tytuł>*, <seria i tom> (<wydawca i rok>), <strony lub sekcja>, <adres zasobu w Logos>.
+> Źródło – <kolejny komentarz w tym samym układzie>.
 > Pominięcia oznaczono `[…]`.
 ```
 

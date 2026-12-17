@@ -207,7 +207,7 @@ class SermonQaTests(unittest.TestCase):
 
     def test_rejects_names_of_source_authors_in_sermon(self) -> None:
         self.write_commentary(
-            "> Źródło — Jan Kowalski, *Komentarz testowy* (Warszawa, 2000), sekcja 1.\n"
+            "> Źródło – Jan Kowalski, *Komentarz testowy* (Warszawa, 2000), sekcja 1.\n"
             "> Źródło — F. F. Bruce, *The Book of the Acts* (Grand Rapids, 1988), sekcja 2.\n"
         )
         self.write_sermon("Jak zauważa Kowalski, tekst jest jasny.")

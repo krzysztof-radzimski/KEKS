@@ -31,10 +31,10 @@ qa = load_module()
 TITLE = "Konspekt studium biblijnego – 2Tm 2:1–2"
 VALID_ROWS = {
     "KONTEKST": ["Krótki kontekst fragmentu."],
-    "STRUKTURA": ["ww. 1–2 — Autor przekazuje Tymoteuszowi polecenie."],
+    "STRUKTURA": ["ww. 1–2 – Autor przekazuje Tymoteuszowi polecenie."],
     "GŁÓWNE PRZESŁANIE": ["Autor przekazuje główną myśl fragmentu."],
     "OCZEKIWANA REAKCJA ODBIORCÓW": ["Pierwotni odbiorcy mieli odpowiedzieć wiernością."],
-    "TEOLOGIA BIBLIJNA": ["Dz 1:1 — Fragment wpisuje się w przesłanie Biblii."],
+    "TEOLOGIA BIBLIJNA": ["Dz 1:1 – Fragment wpisuje się w przesłanie Biblii."],
     "ZASTOSOWANIE": ["Czy zachowujesz kierunek pierwotnej odpowiedzi?"],
 }
 
@@ -135,8 +135,8 @@ Współczesny czytelnik zachowuje kierunek pierwotnej odpowiedzi. {extra}
 BOOK_NAME = "Drugi List św. Pawła do Tymoteusza"
 BOOK_TITLE = f"Konspekt studium biblijnego – {BOOK_NAME}"
 BOOK_STRUCTURE = [
-    "1:1–3 — Paweł przypomina Tymoteuszowi o jego powołaniu.",
-    "2:1–2 — Paweł wzywa Tymoteusza do przekazania nauki wiernym ludziom.",
+    "1:1–3 – Paweł przypomina Tymoteuszowi o jego powołaniu.",
+    "2:1–2 – Paweł wzywa Tymoteusza do przekazania nauki wiernym ludziom.",
 ]
 
 
@@ -171,8 +171,8 @@ class BookFixture:
             qa.EXTRACTOR.format_bible_markdown(passage, verses), encoding="utf-8"
         )
         (self.fragment / "Commentary.md").write_text(
-            "# Wyciąg z komentarza — 2Tm\n\n"
-            "> Źródło — Komentarz testowy, wstęp i zarys księgi (Logos).\n"
+            "# Wyciąg z komentarza – 2Tm\n\n"
+            "> Źródło – Komentarz testowy, wstęp i zarys księgi (Logos).\n"
             "> Pominięcia oznaczono `[…]`.\n\n"
             "### Outline\n\n1:1–3 Wezwanie.\n\n[…]\n\n2:1–2 Przekazanie nauki.\n",
             encoding="utf-8",
@@ -240,6 +240,12 @@ class QaTests(unittest.TestCase):
         self.fixture.commentary_source.unlink()
         for text, expected_codes in (
             (excerpt, []),
+            (excerpt.replace(" — ", " – "), []),
+            (excerpt.replace(" — ", " - "), ["REF002", "COM002"]),
+            (
+                excerpt.replace("Źródło — Komentarz testowy, sekcja 2Tm 2:1–2 (Logos).", "Źródło –  "),
+                ["COM002"],
+            ),
             (excerpt.replace("Źródło — Komentarz testowy", "Luźne notatki"), ["COM002"]),
             (excerpt.replace("\n[…]\n", "\n[...]\n"), ["COM003"]),
         ):
@@ -551,8 +557,23 @@ class QaTests(unittest.TestCase):
         self.assertIn("BIB002", codes(errors(self.validate())))
 
     def test_structure_range_uses_en_dash(self):
-        self.fixture.write_study(structure=["ww. 1-2 — Autor przekazuje polecenie."])
-        self.assertIn("DOC003", codes(errors(self.validate())))
+        for invalid_range in ("1-2", "1—2", "1 – 2", "1 –2", "1– 2"):
+            with self.subTest(invalid_range=invalid_range):
+                self.fixture.write_study(
+                    structure=[f"ww. {invalid_range} – Autor przekazuje polecenie."]
+                )
+                self.assertIn("DOC003", codes(errors(self.validate())))
+
+    def test_item_separators_preserve_coverage_and_canonical_order_checks(self):
+        for dash in ("–", "—"):
+            with self.subTest(dash=dash):
+                self.fixture.write_study(
+                    structure=[f"w. 1 {dash} Autor przekazuje polecenie."],
+                    theology=[f"2Tm 2:1 {dash} Pierwszy punkt.", f"Dz 1:1 {dash} Drugi punkt."],
+                )
+                found = set(codes(self.validate()))
+                self.assertFalse({"DOC106", "DOC107"} & found)
+                self.assertTrue({"DOC108", "DOC006"} <= found)
 
     def test_structure_covers_the_passage_in_order(self):
         for structure, expected in (
@@ -672,7 +693,7 @@ class WholeBookQaTests(unittest.TestCase):
         outline = Path(self.temp.name) / "szkielet.md"
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(qa.export_study(self.fixture.root, self.fixture.fragment, outline), 0)
-        self.assertTrue(outline.read_text(encoding="utf-8").startswith("# 2Tm — 5w5\n"))
+        self.assertTrue(outline.read_text(encoding="utf-8").startswith("# 2Tm – 5w5\n"))
         for phase, options in (
             ("sources", {}),
             ("outline", {"document_path": outline}),
@@ -681,7 +702,7 @@ class WholeBookQaTests(unittest.TestCase):
             with self.subTest(phase=phase):
                 issues = self.validate(phase, **options)
                 self.assertEqual(errors(issues), [])
-                self.assertFalse({"DOC106", "DOC108"} & set(codes(issues)))
+                self.assertFalse({"DOC106", "DOC107", "DOC108"} & set(codes(issues)))
 
     def test_book_title_uses_the_full_book_name(self):
         self.fixture.write_study(title="Konspekt studium biblijnego – 2Tm")

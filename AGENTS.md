@@ -8,7 +8,7 @@ Projekt KEKS tworzy po polsku opracowania fragmentów Biblii i kazania ekspozycy
 | --- | --- | --- |
 | Pięciominutówka 5w5, czyli konspekt studium fragmentu albo całej księgi | [`$write-5w5`](.agents/skills/write-5w5/SKILL.md) | [`tools/styl_5w5.md`](tools/styl_5w5.md) |
 | Kazanie ekspozycyjne KEKS: nowe, poprawa albo recenzja | [`$write-sermon`](.agents/skills/write-sermon/SKILL.md) | [`tools/keks_zasady.md`](tools/keks_zasady.md) |
-| Same źródła fragmentu: `Bible.md` i `Commentary.md` | [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) | — |
+| Same źródła fragmentu albo całej księgi: `Bible.md` i `Commentary.md` | [`$extract-5w5-sources`](.agents/skills/extract-5w5-sources/SKILL.md) | Format w skillu |
 
 Skill podaje kolejność pracy i polecenia, a standard wymagania wobec treści i recenzji.
 
@@ -20,6 +20,7 @@ Skill podaje kolejność pracy i polecenia, a standard wymagania wobec treści i
 4. Źródeł internetowych i spoza biblioteki Logos używaj wyłącznie na wyraźne polecenie użytkownika.
 5. Gdy komentarze nie obejmują fragmentu albo nie wystarczają do rzetelnego wniosku, nie uzupełniaj luki domysłem. Wskaż dokładnie brakujący materiał.
 6. Nie nadpisuj istniejącego opracowania ani ręcznych zmian użytkownika. Najpierw przeczytaj pliki i sprawdź bieżące zmiany (`git status`), potem zmieniaj wyłącznie zakres polecenia.
+7. We własnym tekście, także w nagłówkach, metrykach i szkieletach, nie używaj długiej pauzy (U+2014). Gdy potrzebny jest myślnik, użyj półpauzy `–` ze spacjami. W zakresach wersetów pisz półpauzę bez spacji. Zachowaj oryginalną interpunkcję EIB, cytatów i wyciągów z komentarzy.
 
 ## Pliki
 

@@ -7,7 +7,7 @@ Wspólny standard autora i recenzenta pięciominutówki 5w5. Nie twórz równole
 Szkielet to roboczy plik Markdown w `<TEMP>`. Konspekt DOCX powstaje dopiero z zatwierdzonego szkieletu. Szkielet ma dokładnie taką budowę:
 
 ```markdown
-# <ODNOŚNIK> — 5w5
+# <ODNOŚNIK> – 5w5
 
 ## 1. Kontekst
 
@@ -26,9 +26,9 @@ Szkielet to roboczy plik Markdown w `<TEMP>`. Konspekt DOCX powstaje dopiero z z
 
 Między tytułem a sekcją 1 nie ma żadnego tekstu. Sekcja 3 zawiera wyłącznie pola GMF i ORPS w ich docelowym brzmieniu. Sekcje 1, 2, 4 i 5 zaczynają się od punktów w docelowej postaci z §2, w wierszach zaczynających się od `- `. Pod punktami stoją notatki robocze, każda w wierszu zaczynającym się od `> `:
 
-- w Kontekście oznaczenia `KSIĘGA` (autor, czas powstania, adresaci, ton), `TOK` (miejsce w księdze, co poprzedza fragment i do czego prowadzi) i `SYTUACJA` (dane historyczno-literackie potrzebne do odczytania); w 5w5 całej księgi `TOK` to miejsce księgi w kanonie i w dziejach zbawienia, a `SYTUACJA` to okazja i cel jej napisania;
-- w Strukturze wiersze `PODZIAŁ — <komentarz> — <zakresy części> — <kotwica>` dla każdego komentarza, który podaje podział, potem wybrany podział z uzasadnieniem i względna waga każdej części;
-- w Teologii biblijnej wiersze `TEZA — KOTWICA — RODZAJ ZWIĄZKU`;
+- w Kontekście oznaczenia `KSIĘGA` (autor, czas powstania, adresaci, ton), `TOK` (miejsce w księdze, co poprzedza fragment i do czego prowadzi) i `SYTUACJA` (dane historyczno-literackie potrzebne do odczytania). W 5w5 całej księgi `TOK` to miejsce księgi w kanonie i w dziejach zbawienia, a `SYTUACJA` obejmuje położenie autora i odbiorców, okoliczności i cel powstania księgi wraz z podstawą tych ustaleń w komentarzach.
+- w Strukturze wiersze `PODZIAŁ – <komentarz> – <zakresy części> – <kotwica>` dla każdego komentarza, który podaje podział, potem wybrany podział z uzasadnieniem i względna waga każdej części;
+- w Teologii biblijnej wiersze `TEZA – KOTWICA – RODZAJ ZWIĄZKU`;
 - w Zastosowaniu most w trzech ogniwach: pierwotni odbiorcy → trwały kierunek → współczesny odbiorca;
 - w sekcji, której dotyczą, 2–4 najważniejsze twierdzenia egzegetyczne z kotwicami, planowane cytaty z odnośnikami i niejasności, których źródła nie rozstrzygają.
 
@@ -44,7 +44,7 @@ Orientacyjna waga treści: Kontekst 15%, Struktura 10%, GMF i ORPS 10%, Teologia
 
 Pierwszy punkt bardzo zwięźle i prosto ujmuje kontekst całej księgi: kto ją napisał, kiedy powstała, do kogo była skierowana (pierwszy adresat i szerszy krąg odbiorców) oraz jaki ma ton. Oprzyj te dane na wstępach komentarzy z `Commentary.md`. Gdy komentarze się różnią, np. w datowaniu, pokaż rozrzut jednym prostym zdaniem zamiast wybierać jedną datę.
 
-Dalsze punkty podają tylko dane potrzebne do zrozumienia fragmentu: gatunek, miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst, i to, do czego on prowadzi. Tło bez wpływu na odczytanie pomiń.
+Przy opracowaniu fragmentu dalsze punkty podają tylko dane potrzebne do jego zrozumienia: gatunek, miejsce w toku księgi, sytuację historyczno-literacką, to, co poprzedza tekst, i to, do czego on prowadzi. Tło bez wpływu na odczytanie pomiń. Przy opracowaniu całej księgi zastosuj zasady z podsekcji „5w5 całej księgi”.
 
 ### Struktura
 
@@ -52,7 +52,7 @@ Przedstaw kilka głównych ruchów tekstu z zakresami wersetów, tak by pokazać
 
 Granice części opieraj na podziałach z komentarzy i sprawdzaj je w tekście. Komentarze dzielą tekst z różną szczegółowością i bywają niezgodne, a gotowy zarys może zawierać błąd w zakresie. Odejście od ich podziałów, np. połączenie albo rozdzielenie części, uzasadnij w szkielecie sygnałem tekstu. Nagłówków z zarysu komentarza nie przepisuj, bo zwykle nazywają tematy, a punkt Struktury ujmuje ruch tekstu.
 
-Każdy punkt to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu: „ww. 3–4 — …” albo „w. 5 — …”. Podmiotem zdania jest ten, kto w tej części mówi albo działa, np. „W pierwszej strofie Zachariasz w mocy Ducha Świętego zapowiada, że…”, „Paweł nakazuje Tymoteuszowi…”, „Bóg odpowiada…”. Podmiotem nie jest część tekstu ani jej funkcja literacka, jak w zdaniach „strofa błogosławi Boga” albo „wzrost Jana zamyka opowieść”. Zdanie mówi prosto, co ta osoba głosi albo czyni i po co, np. zapowiada, uzasadnia polecenie, ostrzega albo wzywa do odpowiedzi. Nie streszcza wersetów, nie ma drugiego zdania ani cytatów. Szczegóły przenieś do innych wierszy, a spory i zastrzeżenia zostaw w szkielecie.
+Każdy punkt to zakres i jedno zdanie, które ujmuje sens tej części w całości fragmentu: „ww. 3–4 – …” albo „w. 5 – …”. Podmiotem zdania jest ten, kto w tej części mówi albo działa, np. „W pierwszej strofie Zachariasz w mocy Ducha Świętego zapowiada, że…”, „Paweł nakazuje Tymoteuszowi…”, „Bóg odpowiada…”. Podmiotem nie jest część tekstu ani jej funkcja literacka, jak w zdaniach „strofa błogosławi Boga” albo „wzrost Jana zamyka opowieść”. Zdanie mówi prosto, co ta osoba głosi albo czyni i po co, np. zapowiada, uzasadnia polecenie, ostrzega albo wzywa do odpowiedzi. Nie streszcza wersetów, nie ma drugiego zdania ani cytatów. Szczegóły przenieś do innych wierszy, a spory i zastrzeżenia zostaw w szkielecie.
 
 ### Główne przesłanie (GMF)
 
@@ -62,8 +62,8 @@ GMF jest swoiste: po samym zdaniu, bez odnośnika, czytelnik znający Biblię ro
 
 Test rozpoznawalności: zakryj odnośnik i sprawdź, czy GMF nie pasuje równie dobrze do sąsiedniej perykopy, tekstu paralelnego albo fragmentu o podobnym temacie. Dla Łk 1:67–80 są to zwłaszcza pieśń Marii (Łk 1:46–55) i słowa Symeona (Łk 2:29–35). GMF przechodzi test, gdy wskazuje wyłącznie badany fragment. Wzory użytkownika:
 
-- **Jo 3:1–10** — „Upamiętanie Niniwijczyków wskutek zwiastowania Jonasza prowadzi do okazania Bożego miłosierdzia”.
-- **Łk 1:67–80** — „Zachariasz prorokuje w mocy Ducha, że jego syn Jan poprzedzi zapowiedzianego w ST Mesjasza, źródło ufności, niosąc odpuszczenie grzechów i ratunek swemu ludowi”.
+- **Jo 3:1–10** – „Upamiętanie Niniwijczyków wskutek zwiastowania Jonasza prowadzi do okazania Bożego miłosierdzia”.
+- **Łk 1:67–80** – „Zachariasz prorokuje w mocy Ducha, że jego syn Jan poprzedzi zapowiedzianego w ST Mesjasza, źródło ufności, niosąc odpuszczenie grzechów i ratunek swemu ludowi”.
 
 ### Oczekiwana reakcja odbiorców (ORPS)
 
@@ -73,7 +73,7 @@ Jedno zdanie opisuje zamysł autora wobec pierwszych adresatów, a nie współcz
 
 Pokaż miejsce fragmentu w rozwoju przesłania Biblii. Każde powiązanie wyjaśnia kierunek związku z fragmentem: wcześniejsza obietnica, rozwinięcie tematu, kontrast, wypełnienie albo skutek dzieła Chrystusa. Gdy pozwalają na to tekst i komentarze, pokaż, co fragment wyjaśnia o osobie, dziele lub panowaniu Chrystusa. Nie buduj argumentu sprzecznego z wyciągiem komentarza.
 
-Każde powiązanie to osobny punkt: odnośnik, spacja, pauza (—), spacja i jedno zdanie z myślą teologii biblijnej, bez cytatów, np. „Rdz 22:16–17 — Bóg przysiągł Abrahamowi…”. Punkty idą w kolejności ksiąg biblijnych, a w obrębie księgi według rozdziałów i wersetów.
+Każde powiązanie to osobny punkt: odnośnik, spacja, półpauza (–), spacja i jedno zdanie z myślą teologii biblijnej, bez cytatów, np. „Rdz 22:16–17 – Bóg przysiągł Abrahamowi…”. Punkty idą w kolejności ksiąg biblijnych, a w obrębie księgi według rozdziałów i wersetów.
 
 ### Zastosowanie
 
@@ -85,8 +85,13 @@ W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakre�
 
 5w5 całej księgi ogląda księgę z lotu ptaka. Pomija szczegóły perykop i ujmuje ruch całej księgi. Zależność wierszy jest ta sama co przy fragmencie: Struktura prowadzi do GMF, a GMF wyznacza ORPS i Zastosowanie. Miara z §3 obowiązuje bez zmian. Wiersze różnią się tak:
 
-- **Kontekst:** pierwszy punkt bez zmian ujmuje autora, czas, adresatów i ton księgi. Dalsze punkty podają okazję i cel księgi, łącznie z jej własnymi wypowiedziami o celu, np. Łk 1:1–4 albo J 20:31, oraz miejsce księgi w kanonie i w dziejach zbawienia. Nie opisują tego, co poprzedza tekst.
-- **Struktura:** 3–7 dużych bloków. Punkt ma zakres z rozdziałami i jedno zdanie, np. „1:1–2:13 — …”. Granice bloków bierz z zarysów księgi w komentarzach i sprawdzaj w sygnałach tekstu, np. zmianie adresata, gatunku albo miejsca akcji, formułach przejścia i klamrach kompozycyjnych. Podmiotem zdania jest autor albo główny działający. Nie wyliczaj perykop.
+- **Kontekst** zacznij od autora, czasu powstania, adresatów i tonu księgi. Wyjaśnij, w jakiej sytuacji byli autor i pierwsi odbiorcy, co skłoniło autora do pisania i jaki miał cel. Z tła historycznego, społecznego, kulturowego i religijnego wybierz tylko fakty potrzebne do zrozumienia tych okoliczności. Odróżnij czas opisywanych wydarzeń od czasu powstania księgi. Krótko umiejsców księgę w kanonie i w dziejach zbawienia.
+
+  Nie omawiaj tu treści księgi, nie streszczaj jej argumentacji ani nie wykładaj jej nauczania. Możesz powołać się na sam tekst jako świadectwo sytuacji lub celu, np. Łk 1:1–4 albo J 20:31. Gdy powodem napisania listu był spór, podaj tylko tyle szczegółów, ile potrzeba, by zrozumieć, dlaczego autor zabrał głos. Przebieg jego odpowiedzi pokaż w Strukturze.
+
+  W 2Kor wiadomość, którą Tytus przyniósł Pawłowi z Koryntu (2Kor 7:5–7), wyjaśnia okoliczności napisania listu. Porównanie nauczania o mocy Boga w obu listach do Koryntian należy do Teologii biblijnej.
+
+- **Struktura:** 3–7 dużych bloków. Punkt ma zakres z rozdziałami i jedno zdanie, np. „1:1–2:13 – …”. Granice bloków bierz z zarysów księgi w komentarzach i sprawdzaj w sygnałach tekstu, np. zmianie adresata, gatunku albo miejsca akcji, formułach przejścia i klamrach kompozycyjnych. Podmiotem zdania jest autor albo główny działający. Nie wyliczaj perykop.
 - **GMF:** jedno zdanie o przesłaniu całej księgi, zbudowane ze zdań Struktury. Test rozpoznawalności przeprowadź wobec ksiąg o podobnym temacie, adresacie albo gatunku, np. 2Tm wobec 1Tm i Tt, a Łk wobec Mt, Mk i Dz.
 - **ORPS:** reakcja pierwszych adresatów na całą księgę, zgodna z jej celem.
 - **Teologia biblijna:** miejsce księgi w przesłaniu Biblii: na jakie wcześniejsze obietnice i tematy odpowiada, co wnosi o osobie i dziele Chrystusa i gdzie dalsze księgi rozwijają jej przesłanie.
@@ -95,6 +100,7 @@ W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakre�
 ## 3. Styl i miara
 
 - Pisz zwartą, naturalną i precyzyjną polszczyzną analityczną, a nie kaznodziejską.
+- Unikaj wtrąceń rozbijających zdanie. Gdy potrzebujesz myślnika, stosuj półpauzę zgodnie z regułą 7 w `AGENTS.md`. W Strukturze i Teologii biblijnej oddziel nią odnośnik od zdania, np. `1:1–2:13 – Paweł…`.
 - Pisz o Bogu z czcią. We własnej prozie używaj formy „Pan Jezus”. Samo imię zostaw w cytacie EIB i w zdaniu, które orzeka o Nim tytuł, np. „Jezus jest Mesjaszem i Panem”. O działaniu Boga pisz słowami odpowiedniej wagi, np. „uczynił”, a nie „zrobił”.
 - Wyjaśniaj termin przy pierwszym użyciu. Nie eksponuj żargonu ani języków oryginalnych bez potrzeby.
 - Oddzielaj obserwację tekstu od wniosku interpretacyjnego słowami, które oddają poziom pewności. Możliwość przedstawioną w komentarzu jako niejednoznaczną zachowaj jako możliwość: „może” nie staje się „na pewno”.
@@ -125,11 +131,11 @@ W konspekcie Zastosowanie to same jasne pytania konfrontujące, bez zdań nakre�
 
 Pięć wzorców korekty:
 
-- `GMF-OGÓLNE` — źle: „Wierny obietnicom Bóg już nawiedził swój lud w Zbawcy z domu Dawida…”, czyli ogólna prawda bez mówiącego, która pasuje też do pieśni Marii i słów Symeona; dobrze: wzór dla Łk 1:67–80 z sekcji 2, który nazywa Zachariasza, Jana i Mesjasza.
-- `KALKA` — źle: „Paweł mówi Tymoteuszowi oczyszczać siebie”; dobrze: „Paweł nakazuje Tymoteuszowi dbać o czystość życia”.
-- `NADINTERPRETACJA` — źle: „drewniane naczynia to fałszywi nauczyciele”; dobrze: „tekst nie rozstrzyga tożsamości naczyń niezaszczytnych”.
-- `KANON-LISTA` — źle: „por. Rz 9:21; 2 Kor 4:7”; dobrze: „Rz 9:21 używa podobnego obrazu dla innego celu, dlatego nie narzuca znaczenia temu fragmentowi”.
-- `DOCZEPKA` — źle: końcowe zdanie o Chrystusie bez związku z argumentem; dobrze: pokaż konkretnie, jak panowanie lub dzieło Chrystusa uzasadnia wskazaną reakcję, albo pomiń ten wątek.
+- `GMF-OGÓLNE` – źle: „Wierny obietnicom Bóg już nawiedził swój lud w Zbawcy z domu Dawida…”, czyli ogólna prawda bez mówiącego, która pasuje też do pieśni Marii i słów Symeona; dobrze: wzór dla Łk 1:67–80 z sekcji 2, który nazywa Zachariasza, Jana i Mesjasza.
+- `KALKA` – źle: „Paweł mówi Tymoteuszowi oczyszczać siebie”; dobrze: „Paweł nakazuje Tymoteuszowi dbać o czystość życia”.
+- `NADINTERPRETACJA` – źle: „drewniane naczynia to fałszywi nauczyciele”; dobrze: „tekst nie rozstrzyga tożsamości naczyń niezaszczytnych”.
+- `KANON-LISTA` – źle: „por. Rz 9:21; 2 Kor 4:7”; dobrze: „Rz 9:21 używa podobnego obrazu dla innego celu, dlatego nie narzuca znaczenia temu fragmentowi”.
+- `DOCZEPKA` – źle: końcowe zdanie o Chrystusie bez związku z argumentem; dobrze: pokaż konkretnie, jak panowanie lub dzieło Chrystusa uzasadnia wskazaną reakcję, albo pomiń ten wątek.
 
 ## 6. Samokontrola po każdej części
 
@@ -146,6 +152,8 @@ Recenzent najpierw odpowiada na pięć pytań:
 3. Czy ORPS pozostaje reakcją pierwszych odbiorców?
 4. Czy każda kluczowa teza ma wystarczającą kotwicę i zachowuje stopień pewności źródła?
 5. Czy powiązania kanoniczne oraz most zastosowania wynikają z GMF?
+
+W obu rodzajach recenzji 5w5 całej księgi sprawdź Kontekst według §2. Po pierwszym punkcie oceń, co każde zdanie wyjaśnia o okolicznościach powstania, celu lub miejscu księgi w kanonie i dziejach zbawienia. Streszczenie lub wykład zgłoś jako `ZASADA`, także gdy zajmuje tylko część zdania. Wskaż, co usunąć albo przenieść.
 
 Recenzja ma dwa rodzaje:
 

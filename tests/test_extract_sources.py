@@ -163,6 +163,19 @@ class PassageTests(unittest.TestCase):
             )
         self.assertEqual([section.reference for section in sections], ["2 Tim 1:2–3"])
 
+    def test_commentary_heading_uses_en_dash_without_changing_the_excerpt(self):
+        passage, _, ordinals = extract.validate_and_collect(
+            bible_with_verses(), extract.parse_passage("2Tm 1,2-3")
+        )
+        source = "### Sekcja (2 Tim 1:2–3)\n\nTekst — z oryginalną interpunkcją.\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "komentarz.md"
+            path.write_text(source, encoding="utf-8")
+            sections, lines = extract.locate_commentary_sections(path, passage, ordinals, None)
+            result = extract.format_commentary_markdown(passage, sections, lines)
+        self.assertTrue(result.startswith("# Wyciąg z komentarza – 2Tm 1,2–3\n"))
+        self.assertTrue(result.endswith(source))
+
     def test_crossing_target_uses_multiple_sections(self):
         bible = bible_with_verses()
         passage, _, ordinals = extract.validate_and_collect(
