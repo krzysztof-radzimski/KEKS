@@ -149,7 +149,6 @@ class QaFixture:
 
 
 BOOK_NAME = "Drugi List św. Pawła do Tymoteusza"
-BOOK_TITLE = f"Konspekt studium biblijnego – {BOOK_NAME}"
 BOOK_STRUCTURE = [
     "1:1–3 – Paweł przypomina Tymoteuszowi o jego powołaniu.",
     "2:1–2 – Paweł wzywa Tymoteusza do przekazania nauki wiernym ludziom.",
@@ -193,7 +192,7 @@ class BookFixture:
         self.study = self.fragment / "2Tm - 5w5.docx"
         self.write_study()
 
-    def write_study(self, title: str = BOOK_TITLE, structure: list[str] | None = None) -> None:
+    def write_study(self, title: str = BOOK_NAME, structure: list[str] | None = None) -> None:
         rows = dict(VALID_ROWS)
         rows["STRUKTURA"] = BOOK_STRUCTURE if structure is None else structure
         write_study(self.study, title, rows)
@@ -894,7 +893,7 @@ class WholeBookQaTests(unittest.TestCase):
         rows = dict(VALID_ROWS)
         rows["STRUKTURA"] = BOOK_STRUCTURE
         rows["ZASTOSOWANIE"] = ["Kogo będziesz uczyć?", "Komu przekażesz naukę?"]
-        write_study(self.fixture.study, BOOK_TITLE, rows)
+        write_study(self.fixture.study, BOOK_NAME, rows)
         outline = self.fixture.root / "szkielet.md"
         outline.write_text(self.book_outline(), encoding="utf-8")
         for phase, options in (("outline", {"document_path": outline}), ("final", {})):
@@ -924,8 +923,22 @@ class WholeBookQaTests(unittest.TestCase):
         self.assertIn("DOC108", codes(errors(self.validate("outline", document_path=target))))
 
     def test_book_title_uses_the_full_book_name(self):
-        self.fixture.write_study(title="Konspekt studium biblijnego – 2Tm")
-        self.assertIn("REF002", codes(errors(self.validate())))
+        self.assertNotIn("REF002", codes(self.validate()))
+        for title in ("2Tm", "Konspekt studium biblijnego – 2Tm", BOOK_NAME + " (Dodatek)"):
+            with self.subTest(title=title):
+                self.fixture.write_study(title=title)
+                for archive in (False, True):
+                    self.assertIn("REF002", codes(errors(self.validate(archive_review=archive))))
+
+    def test_prefixed_book_title_is_only_for_archive_review(self):
+        self.fixture.write_study(title=f"Konspekt studium biblijnego – {BOOK_NAME}")
+        for archive, level in ((False, "BŁĄD"), (True, "RECENZJA")):
+            with self.subTest(archive=archive):
+                issues = self.validate(archive_review=archive)
+                issue, = [i for i in issues if i.code == "REF002"]
+                self.assertEqual(issue.level, level)
+                self.assertIn(BOOK_NAME, issue.message)
+                self.assertNotIn(qa.STUDY_TITLE_PREFIX, issue.message)
 
     def test_book_structure_rejects_a_third_sentence_and_still_reports_gaps(self):
         first = "1:1–2 – Paweł dziękuje. Wspomina Tymoteusza."

@@ -68,7 +68,7 @@ W obu rodzajach 5w5 stosuj zasadę doboru informacji z §2 standardu we wszystki
    fill(5, ["[[Zastosowanie wynikające z ORPS]]", "[[Inna odpowiedź uzasadniona tekstem]]"]);
    ```
 
-   W 5w5 całej księgi tytuł ma pełną nazwę księgi (§4 standardu), np. `doc.paragraphs[0].setText("Konspekt studium biblijnego – Drugi List św. Pawła do Tymoteusza")`. W każdym punkcie Struktury podaj zakres z rozdziałami, np. `1:1–2:13 – [[Myśl części]]`. Lista ma objąć całą księgę.
+   W 5w5 całej księgi zastąp cały tytuł wzoru samą pełną nazwą księgi z pola `bname` w `Bible.json` (§4 standardu), np. `doc.paragraphs[0].setText("Drugi List św. Pawła do Koryntian")`. W każdym punkcie Struktury podaj zakres z rozdziałami, np. `1:1–2:13 – [[Myśl części]]`. Lista ma objąć całą księgę.
 
    Przy korekcie zmieniaj tylko zatwierdzone akapity. Istniejący punkt zmienia `p.setText(text, { bold: false })`, a w Strukturze i Teologii biblijnej po nim `boldLead([p])`. Nowy punkt dodaje `insertAfter` z listą i formatem sąsiada jak w `fill`, w tych samych wierszach też z `boldLead`. Punkt usuwa `p.remove()`.
 3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Przy korekcie oddziel błędy zastane od nowych. Nie zmieniaj innych miejsc bez polecenia. Jeśli pozostały błędy, podaj je, a pełną kontrolę oznacz jako niezaliczoną.

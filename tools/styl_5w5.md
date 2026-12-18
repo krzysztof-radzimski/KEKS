@@ -110,7 +110,7 @@ Zaplanuj, co naprawdę da się powiedzieć w pięć minut. Liczba słów to wska
 
 ## 4. Postać DOCX
 
-Pod tytułem `Konspekt studium biblijnego – <odnośnik>` stoi tylko tabela o dwóch kolumnach. Fragment może mieć utrwaloną nazwę w nawiasie, np. `Łk 1:67–80 (Benedictus)`. Dla całej księgi w miejsce odnośnika wpisz pełną nazwę z pola `bname` w `Bible.json`.
+Pod tytułem stoi tylko tabela o dwóch kolumnach. Dla całej księgi tytułem jest wyłącznie pełna nazwa z pola `bname` w `Bible.json`, np. `Drugi List św. Pawła do Koryntian`. Dla fragmentu użyj tytułu `Konspekt studium biblijnego – <odnośnik>`. Po odnośniku możesz dodać utrwaloną nazwę fragmentu w nawiasie, np. `Łk 1:67–80 (Benedictus)`.
 
 Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZASTOSOWANIE to listy, jeden punkt na akapit. Pogrub zakres w Strukturze i odnośnik w Teologii biblijnej. GŁÓWNE PRZESŁANIE i OCZEKIWANA REAKCJA ODBIORCÓW to po jednym akapicie bez listy.
 

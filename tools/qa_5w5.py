@@ -1265,12 +1265,26 @@ def check_study_items(
             )
 
 
-def read_filled_study(path: Path, reference: str, issues: list[Issue]) -> StudyDocx | None:
+def read_filled_study(
+    path: Path,
+    reference: str,
+    issues: list[Issue],
+    *,
+    whole_book: bool = False,
+    archive_review: bool = False,
+) -> StudyDocx | None:
     """Sprawdza, czy plik jest wypełnionym konspektem właściwego zakresu."""
     study = read_study_docx(path, issues)
     if study is None:
         return None
-    if study.title and not re.fullmatch(
+    if whole_book:
+        if study.title and study.title != reference:
+            legacy = archive_review and study.title == STUDY_TITLE_PREFIX + reference
+            add(
+                issues, "RECENZJA" if legacy else "BŁĄD", "REF002",
+                f"tytułem {path.name} powinna być sama nazwa księgi „{reference}”",
+            )
+    elif study.title and not re.fullmatch(
         rf"{re.escape(STUDY_TITLE_PREFIX + reference)}(?: \([^()\[\]]+\))?", study.title
     ):
         add(
@@ -1297,10 +1311,14 @@ def check_study_docx(
     fragment_dir: Path,
     passage: object,
     issues: list[Issue],
+    archive_review: bool = False,
 ) -> int | None:
     """Sprawdza gotowy konspekt DOCX i zwraca liczbę słów treści."""
     bible = EXTRACTOR.load_bible(root / "Bible.json")
-    study = read_filled_study(study_docx_path(fragment_dir), study_title_reference(passage, bible), issues)
+    study = read_filled_study(
+        study_docx_path(fragment_dir), study_title_reference(passage, bible), issues,
+        whole_book=passage.whole_book, archive_review=archive_review,
+    )
     if study is None:
         return None
     contents = [p for _, paragraphs in study.rows for p in paragraphs]
@@ -1382,7 +1400,7 @@ def validate_fragment(
         else:
             check_outline(root, passage, issues, document_path, archive_review)
     elif phase == "final":
-        check_study_docx(root, fragment_dir, passage, issues)
+        check_study_docx(root, fragment_dir, passage, issues, archive_review=archive_review)
 
     add(
         issues,
