@@ -889,6 +889,22 @@ class WholeBookQaTests(unittest.TestCase):
                 self.assertIn("powód i cel pisania", review.message)
                 self.assertIn("więź autora z adresatami", review.message)
 
+    def test_book_review_distinguishes_the_message_from_a_supporting_argument(self):
+        outline = self.fixture.root / "szkielet.md"
+        outline.write_text(self.book_outline(), encoding="utf-8")
+        for phase, options in (("outline", {"document_path": outline}), ("final", {})):
+            with self.subTest(phase=phase):
+                issues = self.validate(phase, **options)
+                self.assertEqual(errors(issues), [])
+                review, = [i for i in issues if i.code == "SEM002"]
+                self.assertEqual(review.level, "RECENZJA")
+                self.assertIn("Przed lekturą GMF", review.message)
+                self.assertIn("cel księgi", review.message)
+                self.assertIn("przesłanie od argumentu", review.message)
+                self.assertIn("najtrudniejszej", review.message)
+                self.assertIn("GMF wynika ze Struktury", review.message)
+                self.assertIn("ORPS wynika z GMF", review.message)
+
     def test_book_review_checks_breadth_even_with_multiple_applications(self):
         rows = dict(VALID_ROWS)
         rows["STRUKTURA"] = BOOK_STRUCTURE

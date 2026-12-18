@@ -1423,7 +1423,10 @@ def validate_fragment(
                 "Przy liście wskaż, co wyjaśnia więź autora z adresatami i ton jego słów. "
                 "Co wnosi tło historyczne? Jeśli mowa o sporze, czyją ocenę słyszymy? "
                 "Wskaż brakujące związki i zdania, które tylko streszczają wywód. "
-                "Sprawdź, czy synteza uwzględnia wszystkie partie. Następnie " + review
+                "Przed lekturą GMF odtwórz z tekstu i Struktury cel księgi i jej główną myśl. "
+                "Na podstawie wersetów odróżnij przesłanie od argumentu, który je wspiera. "
+                "Czy cała GMF wynika ze Struktury i wyjaśnia rolę każdej części? "
+                "Pokaż to na najtrudniejszej z nich. Czy ORPS wynika z GMF? Następnie " + review
             )
         add(issues, "RECENZJA", "SEM002", review)
 
