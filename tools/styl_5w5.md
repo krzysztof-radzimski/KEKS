@@ -39,6 +39,16 @@ Wskaż przy rozstrzygnięciu werset i miejsce w wyciągu, np. `Commentary.md ›
 
 ## 2. Sześć wierszy konspektu
 
+### Dobór informacji w całym 5w5
+
+Pisz zwięźle i rzeczowo. Przy każdym zdaniu sprawdź, co czytelnik dzięki niemu zrozumie i skąd to wiadomo. Fakty ustalaj z tekstu biblijnego w `Bible.json`. Tło uzupełniaj tylko wtedy, gdy pomaga zrozumieć tekst i ma oparcie w sprawdzonym komentarzu z Logos. Odróżniaj wypowiedź autora, wniosek z niej i przypuszczalny przebieg wydarzeń. Przy istotnym szczególe Kontekstu podaj odnośnik, a podstawę rekonstrukcji zapisz w notatkach.
+
+Ton autora oddaj przez to, co robi w tekście, np. wyjaśnia decyzję, pociesza lub ostrzega. O uczuciach poświadczonych w tekście pisz wtedy, gdy wyjaśniają motyw, argument albo skutek. Pomiń zdania służące tylko budowaniu nastroju. Własne apele, pytania retoryczne i domysły o przeżyciach nie należą do konspektu.
+
+W 2Kor 2:4 wzmianka o łzach pomaga wyjaśnić intencję Pawła. W studium tego wersetu warto podać, że wcześniejszym listem chciał okazać Koryntianom miłość. W Kontekście całej księgi ważniejszy jest wynik interwencji.
+
+- W Macedonii Paweł dowiedział się od Tytusa, jak zbór przyjął jego wcześniejszy list. Za oznakę opamiętania Koryntian uznał ich gotowość do ukarania sprawcy krzywdy (2Kor 7:5–12).
+
 ### Jak ująć Strukturę w obu rodzajach 5w5
 
 Każdemu zakresowi wersetów poświęć jeden punkt. **Wyraź główną myśl tej części w jednym zdaniu oznajmującym.** Drugie dodaj tylko wtedy, gdy pomaga jasno oddać istotny związek, np. uzasadnienie lub skutek. Dwa zdania to maksimum na punkt. Jeśli zdanie zamienia się w wyliczenie, wróć do tekstu i znajdź to, co łączy szczegóły. Zachowaj słowa, od których zależy sens, zwłaszcza warunek, zaprzeczenie i wskazanie, kto działa.
@@ -53,7 +63,7 @@ O granicach i liczbie punktów decyduje kompozycja tekstu. Obejmij każdy werset
 
 ### 5w5 perykopy
 
-**Kontekst.** Zwięźle przedstaw autora, czas, adresatów i ton księgi w granicach wiedzy ze źródeł. Pokaż, dlaczego te słowa padają w tym miejscu. Co z sytuacji, wcześniejszych wydarzeń, gatunku, sąsiednich części lub dalszego ciągu zmienia odczytanie? Na początku i na końcu księgi uwzględnij dostępne sąsiedztwo. Unikaj ogólnego wstępu, który można wkleić do każdej perykopy.
+**Kontekst.** Podaj autora, czas i adresatów w granicach wiedzy ze źródeł. Wyjaśnij, dlaczego te słowa padają w tym miejscu i w takim tonie. Co z sytuacji, wcześniejszych wydarzeń, gatunku, sąsiednich części lub dalszego ciągu zmienia odczytanie? Na początku i na końcu księgi uwzględnij dostępne sąsiedztwo. Unikaj ogólnego wstępu, który można wkleić do każdej perykopy.
 
 **Struktura.** Uchwyć to, co zmienia się w obrębie fragmentu. W pieśni może to być powód przejścia od skargi do ufności, w opowiadaniu znaczenie zwrotu akcji, w wywodzie racja wniosku. Użyj np. `w. 5 – …`, `ww. 6–8 – …`, a przy kilku rozdziałach `ww. 1:15–2:2 – …`, `ww. 2:3–7 – …`.
 
@@ -68,13 +78,13 @@ W dwóch autorskich przykładach z projektu główna myśl przybiera różne for
 
 **Teologia biblijna.** Pokaż uzasadnioną drogę od tego tekstu przez historię odkupienia do Pana Jezusa. W każdym punkcie podaj odnośnik, np. `Rdz 22:16–17 – …`, i wyjaśnij wkład przywołanego miejsca. Czytaj je z kontekstem w `Bible.json`. Prowadź myśl w zrozumiałej kolejności. Porządek kanonu pomaga, gdy pokazujesz rozwój tematu. Jeżeli autor cytuje wcześniejszy tekst, naturalne może być wyjście od cytatu i powrót do jego źródła.
 
-**Zastosowanie.** Prześledź, jak oczekiwana reakcja pierwszych odbiorców (ORPS) przekłada się na konkretne sytuacje dzisiaj. Przy jednej wyraźnej myśli może wystarczyć jedno zastosowanie. Gdy tekst zwraca się do różnych osób lub prowadzi do różnych decyzji, pokaż tę różnicę. Dobierz do tonu tekstu pytanie, krótki obraz z życia, słowo otuchy lub wezwanie. Zostaw czytelnikowi przestrzeń na odpowiedź. Unikaj ogólnych pytań z oczywistym „tak” i przypisywania odbiorcy nieznanych motywów. Przy Jo 3 można zapytać, jak reagujesz, kiedy człowiek, którego winy dobrze pamiętasz, odwraca się od nich i doznaje miłosierdzia.
+**Zastosowanie.** Wyprowadź z ORPS konkretną odpowiedź na dziś. W krótkim zdaniu oznajmującym wskaż, kto, w jakiej sytuacji i jak może odpowiedzieć. Może chodzić także o zmianę oceny lub przyjęcie pocieszenia. Odróżnij nakaz autora od przykładu jego realizacji. Przy jednej wyraźnej myśli może wystarczyć jedno zastosowanie. Gdy tekst zwraca się do różnych osób lub prowadzi do różnych decyzji, pokaż tę różnicę.
 
 ### 5w5 całej księgi
 
 To adaptacja narzędzi KEKS do innej skali. Przeczytaj **całą księgę** w kolejności, w razie potrzeby partiami. Zachowaj przy każdej partii zakres, odkrycie i związek z całością. Sprawdź syntezę także wobec miejsc, które do niej najtrudniej dopasować. W zbiorze pieśni czy przysłów uwzględnij układ zbioru, zmienność głosów i powracające tematy. Nie wymyślaj jednolitej fabuły ani jednego nastroju. Stosuj tę samą zwięzłość i format z poniższymi różnicami.
 
-- **Kontekst** ma wyjaśnić, co skłoniło autora do pisania i co chciał osiągnąć. W liście od początku pokaż, kto do kogo pisze, co ich łączy i jakim tonem autor zwraca się do adresata. Nieraz wystarczy przytoczyć jeden zwrot. W innych gatunkach szukaj w samej księdze wskazówek, jak wprowadzić słuchacza w świat pierwszych odbiorców. Formę i liczbę punktów dobierz do materiału.
+- **Kontekst** ma wyjaśnić, co skłoniło autora do pisania i co chciał osiągnąć. W liście podaj, kto do kogo pisze, co ich łączy i jaka sprawa wymagała odpowiedzi. Jeśli autor wspomina wcześniejszą korespondencję, odróżnij jej skutki od celu obecnego pisma. W innych gatunkach wybierz te okoliczności, które wyjaśniają sytuację pierwszych odbiorców. Formę i liczbę punktów dobierz do materiału.
 
   Zanim przejdziesz do szczegółów, krótko wyjaśnij, co to za pismo, kiedy mogło powstać i jakie jest jego miejsce w kanonie i dziejach zbawienia. Odróżnij czas wydarzeń od czasu spisania. Zaznacz istotną niepewność, a spór o datę omów tylko wtedy, gdy zmienia lekturę. Jeśli przywołujesz wydarzenie z innej księgi, pokaż, co dzięki niemu rozumiemy lepiej. Samo podobieństwo nie dowodzi związku historycznego.
 
@@ -84,7 +94,7 @@ To adaptacja narzędzi KEKS do innej skali. Przeczytaj **całą księgę** w kol
 - **Teologia biblijna.** Zacznij od celu księgi. Które wypowiedzi wyjaśniają wiele jej części? Jak wiążą się z tym, co Bóg czyni przez Pana Jezusa? Dobierz do najważniejszych wątków teksty z innych ksiąg. Przy każdym pokaż, co dzięki niemu lepiej rozumiemy w badanej księdze i co ona sama wnosi do biblijnej historii. Samo podobieństwo słów nie wystarcza.
 
   W 1Tm 3:14–16 Paweł wyjaśnia, dlaczego pisze o postępowaniu w domu Boga. Ef 1:20–23 pomaga zrozumieć, kim dla Kościoła jest zmartwychwstały Chrystus. Ef 4:11–16 pokazuje, jak pasterze i nauczyciele mają służyć dojrzałości całego ciała. Na tym tle widać, dlaczego w 1Tm 3:1–7 tak ważne są zarówno nauczanie, jak i charakter biskupa.
-- **Zastosowanie.** Wróć do różnych części księgi i zobacz, jak ta sama odpowiedź wiary wygląda u różnych ludzi. Gdy autor rozwija kilka istotnych wątków, pokaż kilka odrębnych zastosowań. Uwzględnij odpowiedzialność wspólnoty i poszczególnych osób tam, gdzie wynika to z tekstu. Dwa pytania o tę samą potrzebę mogą rozwijać jedno zastosowanie. Sprawdź, jakie inne przekonanie, dążenie lub postępowanie ma się zmienić.
+- **Zastosowanie.** Tak jak przy perykopie opisz krótko możliwą odpowiedź w konkretnej sytuacji. Gdy autor rozwija kilka istotnych wątków, pokaż kilka odrębnych zastosowań. Uwzględnij odpowiedzialność wspólnoty i poszczególnych osób tam, gdzie wynika to z tekstu. Połącz przykłady tej samej odpowiedzi.
 
   W 1Tm troska o wdowę to jeden z wyrazów miłości. Innego rozeznania wymaga powierzenie komuś odpowiedzialności za zbór (3:1–7), a jeszcze innego ocena własnego pragnienia bogactwa (6:6–11). Liczbę i rodzaj zastosowań dobierz do danej księgi.
 
@@ -103,6 +113,8 @@ Pod tytułem `Konspekt studium biblijnego – <odnośnik>` stoi tylko tabela o d
 Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZASTOSOWANIE to listy, jeden punkt na akapit. Pogrub zakres w Strukturze i odnośnik w Teologii biblijnej. GŁÓWNE PRZESŁANIE i OCZEKIWANA REAKCJA ODBIORCÓW to po jednym akapicie bez listy.
 
 ## 5. Recenzja
+
+**W obu recenzjach sprawdź każdy wiersz.** Co wnosi dane zdanie i gdzie ma podstawę? Zgłoś do poprawy szczegół bez związku z wywodem, domysł podany jako fakt, opis emocji bez wyjaśnienia ich znaczenia lub kaznodziejski apel. Sprawdź, czy skrót zachowuje przyczynę, cel i skutek tam, gdzie autor je rozróżnia.
 
 **Przed DOCX** przeczytaj wskazany zakres, wyciągi, notatki i szkielet. Spróbuj podważyć najmocniejszą tezę konkretnym miejscem tekstu. Oceń granice, gatunek, związek części, ton i oczekiwaną przemianę. Co po obu rewizjach pozwala przejść do Chrystusa i do konkretnej odpowiedzi dzisiaj? Sprawdź podstawę i pewność istotnych twierdzeń. Zaznacz, gdzie po usunięciu ogólnika nic by nie ubyło.
 

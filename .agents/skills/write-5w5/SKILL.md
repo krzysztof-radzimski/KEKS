@@ -17,15 +17,17 @@ Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj 
 
 ## 2. Od lektury do szkieletu
 
+W obu rodzajach 5w5 stosuj zasadę doboru informacji z §2 standardu we wszystkich sześciu wierszach. Zacznij od faktów z tekstu biblijnego. W notatkach odróżnij je od własnych wniosków i uzupełnień ze sprawdzonych komentarzy w Logos. Do konspektu przenieś tylko to, co pomaga zrozumieć tekst lub jego zastosowanie.
+
 1. **Perykopa.** Przeczytaj ją z sąsiedztwem. Sprawdź granice, gatunek wewnątrz księgi i wpływ sytuacji adresatów. Odkryj, jak autor prowadzi od pierwszych do ostatnich słów.
 
-   **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. Zanim ułożysz Kontekst (§2 standardu), spróbuj własnymi słowami opowiedzieć, dlaczego to pismo było potrzebne właśnie tym ludziom. Wróć do tekstu i sprawdź, które szczegóły pomagają to zrozumieć, a co pozostaje przypuszczeniem.
+   **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. W Kontekście powiąż sytuację adresatów z powodem i celem pisma. Sprawdź, które wydarzenia to wyjaśniają i na ile pewna jest ich kolejność.
 2. **Struktura perykopy i księgi.** Zestaw własny podział z komentarzami. W notatkach uzasadnij granice i związki między częściami. Przy każdym zakresie zapisz, co autor w nim przekazuje, najlepiej w jednym zdaniu, najwyżej w dwóch (§2 standardu). Przeczytaj punkty razem. Jeśli wymagają dopowiadania historii, pytań do słuchaczy lub wyliczania szczegółów, wróć do sensu danego fragmentu.
 
-   Rozpoznaj ton tekstu i zamierzony nastrój. Sformułuj roboczo GMF i ORPS, każde w jednym zdaniu.
+   W notatkach rozpoznaj ton tekstu i zamierzony nastrój. W konspekcie opisuj uczucia tylko wtedy, gdy mają podstawę w tekście i widać, co wyjaśniają. Sformułuj roboczo GMF i ORPS, każde w jednym zdaniu.
 
    **Teologia biblijna i Zastosowanie.** Przed doborem odnośników wróć do celu pisma i najważniejszych wątków Struktury. Sprawdź w `Bible.json` kontekst każdego powiązania i wyjaśnij, co wnosi do odczytania badanego tekstu w świetle dzieła Chrystusa. Po tej rewizji i sprawdzeniu przekonań wróć do GMF i ORPS. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowania. Gdy tekst prowadzi do różnych odpowiedzi, pokaż je w konkretnych sytuacjach. W notatkach uzasadnij dobór powiązań i zastosowań (§2 standardu). Skracając do pięciu minut, sprawdź, czy jeden przykład nie przesłonił innych ważnych wątków.
-3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Uzupełnij notatki na podstawie lektury. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
+3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Przeczytaj same punkty i oba zdania syntetyczne. Usuń powtórzenia i zdania budujące jedynie nastrój. Własne pytania do słuchaczy i apele zastąp informacją, jaka odpowiedź wynika z tekstu i w jakiej sytuacji. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
 4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.
 
 ## 3. Konspekt DOCX
@@ -70,7 +72,7 @@ Przeczytaj `AGENTS.md`, `tools/keks_method.md` oraz `tools/styl_5w5.md`. Pracuj 
 3. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>"`. Przy korekcie oddziel błędy zastane od nowych. Nie zmieniaj innych miejsc bez polecenia. Jeśli pozostały błędy, podaj je, a pełną kontrolę oznacz jako niezaliczoną.
 4. Wyeksportuj konspekt przez `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --export-outline "<TEMP>/konspekt-1.md"`. W kolejnych rundach używaj nowych nazw. Zleć recenzję eksportu według §5 wobec zatwierdzonego szkieletu, a przy korekcie również wobec bazy. Przy korekcie punktowej obowiązuje skrócony zakres opisany na początku.
 5. Uzasadnione poprawki wprowadź kolejnym programem, powtórz kroki 3–4 i stosuj reguły recenzji z `AGENTS.md`.
-6. Przeczytaj cały konspekt w zakładce (`document_view`). Sprawdź spójność argumentu, powtórzenia, naturalność polszczyzny oraz wygląd z §4 standardu: listy, pogrubienia i brak pustych punktów.
+6. Przeczytaj cały konspekt w zakładce (`document_view`). Sprawdź, czy bez notatek widać, co wynika z tekstu, a co jest przypuszczeniem lub przykładem. Oceń spójność argumentu i naturalność polszczyzny. Sprawdź listy, pogrubienia i brak pustych punktów (§4 standardu).
 
 ## Raport
 

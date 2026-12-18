@@ -12,6 +12,8 @@ Projekt KEKS tworzy po polsku opracowania fragmentów Biblii i kazania ekspozycy
 
 Przed pisaniem i recenzją przeczytaj [wspólną metodę KEKS](tools/keks_method.md) i standard właściwy dla danego zlecenia. Skill prowadzi przez etapy pracy. Podstawą metody jest [Warsztat kaznodziei](assets/KEKS.pdf), zwłaszcza schemat na ostatniej stronie. Prowadź czytelnika za zamysłem autora biblijnego. Zachowaj jego ton i oczekiwaną przemianę. Układ dokumentu służy prezentacji wyników, nie wyznacza sposobu myślenia.
 
+**5w5 jest zwięzłym źródłem informacji do studium.** W Kontekście i pozostałych pięciu wierszach przedstawiaj fakty z tekstu biblijnego i uzasadnione wnioski. Dodatkowe tło czerp wyłącznie ze sprawdzonych komentarzy w Logos. Unikaj stylu kaznodziejskiego.
+
 ## Reguły wspólne
 
 1. `Bible.json` jest jedynym źródłem brzmienia tekstu biblijnego EIB. Cytaty kopiuj znakowo, bez poprawiania, uwspółcześniania ani parafrazy. Tekst wersetu leży pod `.books[SKRÓT].chapters[ROZDZIAŁ][WERSET]`. Skrót księgi bierz z klucza `.books` albo pola `bsname`, pełną nazwę z pola `bname`, a kolejność ksiąg z pola `bnumber`.

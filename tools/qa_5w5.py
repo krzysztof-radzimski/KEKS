@@ -1393,7 +1393,9 @@ def validate_fragment(
     if phase != "sources":
         review = (
             "oceń gatunek, związek części, ton i nastrój, GMF oraz ORPS po rewizji "
-            "w świetle teologii biblijnej i przekonań. Sprawdź podstawy tez i granice pewności. "
+            "w świetle teologii biblijnej i przekonań. W każdym wierszu sprawdź, co wnosi zdanie "
+            "i gdzie ma podstawę. Odróżnij fakty z tekstu od wniosków i rekonstrukcji z Logos. "
+            "Czy opis uczuć wyjaśnia intencję autora, jego argument lub reakcję odbiorców? "
             "Czy każdy punkt Struktury zwięźle oddaje myśl całego zakresu? "
             "Wskaż, gdzie zastąpiły ją opowiadanie, wyliczenie lub pytanie do słuchaczy."
         )
@@ -1408,7 +1410,8 @@ def validate_fragment(
 
         review_points = (
             "Co każdy tekst z Teologii biblijnej wyjaśnia w świetle dzieła Chrystusa? "
-            "Jak zastosowania wynikają z ORPS i kogo dotyczą?"
+            "Jak zastosowania wynikają z ORPS? Kto, w jakiej sytuacji i jak może odpowiedzieć? "
+            "Wskaż zbędne apele kaznodziejskie i pytania retoryczne."
         )
         if passage.whole_book:
             review_points += (
