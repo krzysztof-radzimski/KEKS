@@ -1400,11 +1400,12 @@ def validate_fragment(
             "Wskaż, gdzie zastąpiły ją opowiadanie, wyliczenie lub pytanie do słuchaczy."
         )
         if passage.whole_book:
-            review += (
-                " Czy po wysłuchaniu Kontekstu wiadomo, jak sytuacja autora i odbiorców "
-                "wyjaśnia powód i cel pisania? Co wnosi przywołane tło historyczne? "
-                "Jeśli mowa o sporze, czyją ocenę słyszymy? "
-                "Sprawdź, czy Kontekst unika streszczenia, a synteza uwzględnia wszystkie partie"
+            review = (
+                "Z samych punktów Kontekstu odtwórz sytuację autora i odbiorców, powód i cel pisania. "
+                "Przy liście wskaż, co wyjaśnia więź autora z adresatami i ton jego słów. "
+                "Co wnosi tło historyczne? Jeśli mowa o sporze, czyją ocenę słyszymy? "
+                "Wskaż brakujące związki i zdania, które tylko streszczają wywód. "
+                "Sprawdź, czy synteza uwzględnia wszystkie partie. Następnie " + review
             )
         add(issues, "RECENZJA", "SEM002", review)
 

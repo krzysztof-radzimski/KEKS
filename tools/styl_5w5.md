@@ -43,11 +43,7 @@ Wskaż przy rozstrzygnięciu werset i miejsce w wyciągu, np. `Commentary.md ›
 
 Pisz zwięźle i rzeczowo. Przy każdym zdaniu sprawdź, co czytelnik dzięki niemu zrozumie i skąd to wiadomo. Fakty ustalaj z tekstu biblijnego w `Bible.json`. Tło uzupełniaj tylko wtedy, gdy pomaga zrozumieć tekst i ma oparcie w sprawdzonym komentarzu z Logos. Odróżniaj wypowiedź autora, wniosek z niej i przypuszczalny przebieg wydarzeń. Przy istotnym szczególe Kontekstu podaj odnośnik, a podstawę rekonstrukcji zapisz w notatkach.
 
-Ton autora oddaj przez to, co robi w tekście, np. wyjaśnia decyzję, pociesza lub ostrzega. O uczuciach poświadczonych w tekście pisz wtedy, gdy wyjaśniają motyw, argument albo skutek. Pomiń zdania służące tylko budowaniu nastroju. Własne apele, pytania retoryczne i domysły o przeżyciach nie należą do konspektu.
-
-W 2Kor 2:4 wzmianka o łzach pomaga wyjaśnić intencję Pawła. W studium tego wersetu warto podać, że wcześniejszym listem chciał okazać Koryntianom miłość. W Kontekście całej księgi ważniejszy jest wynik interwencji.
-
-- W Macedonii Paweł dowiedział się od Tytusa, jak zbór przyjął jego wcześniejszy list. Za oznakę opamiętania Koryntian uznał ich gotowość do ukarania sprawcy krzywdy (2Kor 7:5–12).
+Ton autora oddaj przez jego słowa i sposób, w jaki zwraca się do odbiorców. O uczuciach poświadczonych w tekście pisz wtedy, gdy wyjaśniają motyw, argument albo skutek. Pomiń ozdobniki, zachowując fakty, które tłumaczą sytuację. Własne apele, pytania retoryczne i domysły o przeżyciach nie należą do konspektu.
 
 ### Jak ująć Strukturę w obu rodzajach 5w5
 
@@ -84,11 +80,17 @@ W dwóch autorskich przykładach z projektu główna myśl przybiera różne for
 
 To adaptacja narzędzi KEKS do innej skali. Przeczytaj **całą księgę** w kolejności, w razie potrzeby partiami. Zachowaj przy każdej partii zakres, odkrycie i związek z całością. Sprawdź syntezę także wobec miejsc, które do niej najtrudniej dopasować. W zbiorze pieśni czy przysłów uwzględnij układ zbioru, zmienność głosów i powracające tematy. Nie wymyślaj jednolitej fabuły ani jednego nastroju. Stosuj tę samą zwięzłość i format z poniższymi różnicami.
 
-- **Kontekst** ma wyjaśnić, co skłoniło autora do pisania i co chciał osiągnąć. W liście podaj, kto do kogo pisze, co ich łączy i jaka sprawa wymagała odpowiedzi. Jeśli autor wspomina wcześniejszą korespondencję, odróżnij jej skutki od celu obecnego pisma. W innych gatunkach wybierz te okoliczności, które wyjaśniają sytuację pierwszych odbiorców. Formę i liczbę punktów dobierz do materiału.
+- **Kontekst** ma wyjaśnić, co skłoniło autora do pisania i co chciał osiągnąć. W liście od początku pokaż, kto do kogo pisze, co ich łączy i jakim tonem autor zwraca się do adresatów. Nieraz wystarczy krótki zwrot z listu i fakt z historii ich relacji, który tłumaczy te słowa. W innych gatunkach wybierz okoliczności, które wyjaśniają sytuację pierwszych odbiorców. Formę i liczbę punktów dobierz do materiału.
 
-  Zanim przejdziesz do szczegółów, krótko wyjaśnij, co to za pismo, kiedy mogło powstać i jakie jest jego miejsce w kanonie i dziejach zbawienia. Odróżnij czas wydarzeń od czasu spisania. Zaznacz istotną niepewność, a spór o datę omów tylko wtedy, gdy zmienia lekturę. Jeśli przywołujesz wydarzenie z innej księgi, pokaż, co dzięki niemu rozumiemy lepiej. Samo podobieństwo nie dowodzi związku historycznego.
+  Zanim przejdziesz do szczegółów, krótko wyjaśnij, co to za pismo, kiedy i gdzie mogło powstać oraz jakie jest jego miejsce w kanonie i dziejach zbawienia. Odróżnij czas wydarzeń od czasu spisania. Zaznacz istotną niepewność, a spór o datę omów tylko wtedy, gdy zmienia lekturę. Sięgnij do wydarzeń opisanych w innych księgach, gdy pomagają zrozumieć sytuację adresatów. Pokaż, co je z nią łączy. Samo podobieństwo nie dowodzi związku historycznego.
 
-  Co dla tych ludzi było ważne i dlaczego? Wybierz szczegół, który pozwala zrozumieć ich sytuację i reakcję autora. W sporze odróżnij to, co uczestnicy mówią lub robią, od tego, jak ocenia ich autor. Jeśli słyszysz tylko jedną stronę, nie dopowiadaj za drugą jej słów ani motywów. Pokaż, dlaczego autor zabiera głos właśnie w tych okolicznościach. Przebieg jego odpowiedzi zostaw do Struktury.
+  Co dla tych ludzi było ważne i dlaczego? Powiąż wcześniejsze wydarzenia z bezpośrednim powodem pisania. Jeśli autor wspomina poprzedni list, wyjaśnij, co zmieniła reakcja adresatów i jaka sprawa wymagała teraz jego głosu. W sporze odróżnij to, co uczestnicy mówią lub robią, od tego, jak ocenia ich autor. Jeśli słyszysz tylko jedną stronę, nie dopowiadaj za drugą jej słów ani motywów. Przebieg odpowiedzi autora zostaw do Struktury.
+
+  Dwa przykłady doboru faktów w 2Kor pomagają odróżnić okoliczności powstania listu od jego treści.
+
+  - **Spór o słowność Pawła.** Do Kontekstu należy informacja, że przeciwnicy wykorzystali zmianę zapowiedzianej trasy podróży, by podważyć wiarygodność Pawła (1Kor 16:5–7, 2Kor 1:15–17). W Strukturze przy 1:12–2:13 wyjaśnij, jak Paweł uzasadnia odłożenie wizyty.
+  - **Powód ponownego pisania.** Łzy wspomniane w 2Kor 2:4 pomagają zrozumieć intencję autora wcześniejszego listu. Dla Kontekstu całej księgi istotne jest to, że w Macedonii Tytus przekazał Pawłowi wiadomość o przyjęciu upomnienia. Paweł mógł więc znów liczyć na współpracę zboru przy zbiórce dla ubogich w Jerozolimie (2Kor 7:5–16, 8:6–11, 1Kor 16:1–4).
+
 - **Struktura** pokazuje, co każda większa część wnosi do księgi. Ujmij myśl wspólną dla jej perykop i sprawdź, czy tłumaczy także te, które trudno z nią powiązać. Jeśli nie, zbadaj ponownie podział lub sformułowanie. Podaj zakres z rozdziałami, np. `1:1–2:13 – …`. Także tutaj wystarczy zwykle jedno zdanie, najwyżej dwa na punkt.
 - **GMF i ORPS** oddaj w dwóch osobnych zdaniach. Sprawdź je wobec początku, zakończenia, każdego bloku, deklaracji celu i zmian tonu. Gdy wybrany werset objaśnia tylko jedną część, wróć do syntezy.
 - **Teologia biblijna.** Zacznij od celu księgi. Które wypowiedzi wyjaśniają wiele jej części? Jak wiążą się z tym, co Bóg czyni przez Pana Jezusa? Dobierz do najważniejszych wątków teksty z innych ksiąg. Przy każdym pokaż, co dzięki niemu lepiej rozumiemy w badanej księdze i co ona sama wnosi do biblijnej historii. Samo podobieństwo słów nie wystarcza.
@@ -114,6 +116,10 @@ Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZAS
 
 ## 5. Recenzja
 
+**W obu recenzjach całej księgi** przeczytaj najpierw same punkty Kontekstu, bez notatek. Krótko odtwórz z nich w recenzji sytuację autora i pierwszych odbiorców oraz powód i cel powstania pisma. Przy liście wskaż, co łączy autora z adresatami i jak ta relacja tłumaczy jego ton. Czy wiadomo, dlaczego pisze do tych ludzi właśnie teraz? Jeśli musisz dopowiedzieć fakt lub związek znany dopiero ze Struktury, notatek albo własnej wiedzy, wskaż lukę do poprawy.
+
+Następnie porównaj Kontekst ze źródłami i Strukturą. Co słuchacz straci po pominięciu danego szczegółu? Przy sporze sprawdź, czyją ocenę słyszymy i co ją uzasadnia. Wskaż do przeniesienia lub usunięcia zdania, które tylko streszczają wywód. Sprawdź też, czy synteza uwzględnia wszystkie partie.
+
 **W obu recenzjach sprawdź każdy wiersz.** Co wnosi dane zdanie i gdzie ma podstawę? Zgłoś do poprawy szczegół bez związku z wywodem, domysł podany jako fakt, opis emocji bez wyjaśnienia ich znaczenia lub kaznodziejski apel. Sprawdź, czy skrót zachowuje przyczynę, cel i skutek tam, gdzie autor je rozróżnia.
 
 **Przed DOCX** przeczytaj wskazany zakres, wyciągi, notatki i szkielet. Spróbuj podważyć najmocniejszą tezę konkretnym miejscem tekstu. Oceń granice, gatunek, związek części, ton i oczekiwaną przemianę. Co po obu rewizjach pozwala przejść do Chrystusa i do konkretnej odpowiedzi dzisiaj? Sprawdź podstawę i pewność istotnych twierdzeń. Zaznacz, gdzie po usunięciu ogólnika nic by nie ubyło.
@@ -123,7 +129,5 @@ Zachowaj kolejność etykiet wzoru. KONTEKST, STRUKTURA, TEOLOGIA BIBLIJNA i ZAS
 **W obu recenzjach Struktury** przeczytaj same punkty. Czy z ich kolejności i treści widać, jak rozwija się myśl autora? Porównaj każdy punkt z całym przypisanym zakresem. Sprawdź, czy skrót zachował sens i czy jedno lub dwa zdania da się zrozumieć po jednym usłyszeniu. Wskaż ogólniki, wyliczenia i wstawki kaznodziejskie, które przesłaniają myśl części.
 
 **W obu recenzjach Teologii biblijnej i Zastosowania** porównaj te wiersze z celem pisma, Strukturą i ORPS. Który ważny wątek zniknął? Co wyjaśnia każdy przywołany tekst w swoim kontekście? Kto i na co ma odpowiedzieć dzisiaj? Sprawdź, czy po połączeniu podobnych przykładów dobór zastosowań nadal oddaje zakres przesłania. Nie wymagaj osobnego odnośnika i zastosowania do każdego punktu Struktury.
-
-**W obu recenzjach całej księgi** postaw się w miejscu słuchacza. **Czy po wysłuchaniu Kontekstu rozumiem, w jakiej sytuacji znalazł się autor, co działo się z jego odbiorcami i dlaczego uznał, że powinien do nich napisać?** Jeśli słuchacz musi sam połączyć fakty, wskaż, gdzie brakuje wyjaśnienia. Co straci po pominięciu danego szczegółu? Przy sporze sprawdź, czyją ocenę słyszymy i co ją uzasadnia. Gdy Kontekst streszcza księgę, sprawdź, którą myśl warto ująć w Strukturze. Sprawdź, czy synteza uwzględnia wszystkie partie.
 
 Zgłaszaj rzeczywiste problemy według wpływu na odbiorcę, podając miejsce, podstawę i kierunek poprawy. Nie narzucaj ulubionego stylu ani liczby uwag. Zakończ werdyktem z `AGENTS.md`.

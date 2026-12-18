@@ -21,14 +21,16 @@ W obu rodzajach 5w5 stosuj zasadę doboru informacji z §2 standardu we wszystki
 
 1. **Perykopa.** Przeczytaj ją z sąsiedztwem. Sprawdź granice, gatunek wewnątrz księgi i wpływ sytuacji adresatów. Odkryj, jak autor prowadzi od pierwszych do ostatnich słów.
 
-   **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami. W Kontekście powiąż sytuację adresatów z powodem i celem pisma. Sprawdź, które wydarzenia to wyjaśniają i na ile pewna jest ich kolejność.
+   **Cała księga.** Użyj samego skrótu, np. `5w5/2Tm/2Tm`. Upewnij się, że notatki z lektury obejmują całą księgę. Sprawdź związki i różnice między blokami.
+
+   Zanim ułożysz Kontekst, odtwórz własnymi słowami sytuację pierwszych odbiorców. Dlaczego właśnie im i właśnie wtedy potrzebne było to pismo? Sprawdź w Biblii i wyciągach z Logos, co wydarzyło się wcześniej, co się zmieniło i na ile pewna jest kolejność wydarzeń. Przy liście pokaż od początku, co łączy autora z adresatami i jakim tonem do nich pisze. Wyjaśnij, co skłoniło go do napisania tego listu i co chciał osiągnąć (§2 standardu).
 2. **Struktura perykopy i księgi.** Zestaw własny podział z komentarzami. W notatkach uzasadnij granice i związki między częściami. Przy każdym zakresie zapisz, co autor w nim przekazuje, najlepiej w jednym zdaniu, najwyżej w dwóch (§2 standardu). Przeczytaj punkty razem. Jeśli wymagają dopowiadania historii, pytań do słuchaczy lub wyliczania szczegółów, wróć do sensu danego fragmentu.
 
    W notatkach rozpoznaj ton tekstu i zamierzony nastrój. W konspekcie opisuj uczucia tylko wtedy, gdy mają podstawę w tekście i widać, co wyjaśniają. Sformułuj roboczo GMF i ORPS, każde w jednym zdaniu.
 
    **Teologia biblijna i Zastosowanie.** Przed doborem odnośników wróć do celu pisma i najważniejszych wątków Struktury. Sprawdź w `Bible.json` kontekst każdego powiązania i wyjaśnij, co wnosi do odczytania badanego tekstu w świetle dzieła Chrystusa. Po tej rewizji i sprawdzeniu przekonań wróć do GMF i ORPS. Sprawdź swoistość GMF i adresata ORPS. Dopiero wtedy ułóż zastosowania. Gdy tekst prowadzi do różnych odpowiedzi, pokaż je w konkretnych sytuacjach. W notatkach uzasadnij dobór powiązań i zastosowań (§2 standardu). Skracając do pięciu minut, sprawdź, czy jeden przykład nie przesłonił innych ważnych wątków.
 3. Zapisz `<TEMP>/szkielet.md` według §1–3 standardu, przy korekcie wychodząc od kopii bazy. Przeczytaj same punkty i oba zdania syntetyczne. Usuń powtórzenia i zdania budujące jedynie nastrój. Własne pytania do słuchaczy i apele zastąp informacją, jaka odpowiedź wynika z tekstu i w jakiej sytuacji. Uruchom `python3 tools/qa_5w5.py "5w5/<SKRÓT>/<FRAGMENT>" --phase outline --document "<TEMP>/szkielet.md"`. Eksport bez notatek można osobno zdiagnozować z `--archive-review`.
-4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.
+4. Po kodzie 0 zleć recenzję (§5), przekazując również notatki z obu rewizji, a dla księgi z lektury wszystkich partii. Przy całej księdze w obu recenzjach poproś najpierw o wyjaśnienie na podstawie samych punktów Kontekstu, dlaczego powstało to pismo. Jeśli do odpowiedzi potrzebne są informacje ze Struktury lub notatek, uzupełnij brakujący związek. Popraw uzasadnione problemy i powtórz kontrolę. Po `WERDYKT: PRZESZEDŁ` zachowaj kopię jako `<TEMP>/szkielet-zatwierdzony.md`.
 
 ## 3. Konspekt DOCX
 

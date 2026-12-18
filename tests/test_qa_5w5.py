@@ -877,6 +877,19 @@ class WholeBookQaTests(unittest.TestCase):
             text = text[:end] + "> Obserwacja z lektury.\n\n" + text[end:]
         return text
 
+    def test_book_review_asks_for_context_without_other_rows(self):
+        outline = self.fixture.root / "outline.md"
+        outline.write_text(self.book_outline(), encoding="utf-8")
+        for phase, options in (("outline", {"document_path": outline}), ("final", {})):
+            with self.subTest(phase=phase):
+                issues = self.validate(phase, **options)
+                self.assertEqual(errors(issues), [])
+                review, = [i for i in issues if i.code == "SEM002"]
+                self.assertEqual(review.level, "RECENZJA")
+                self.assertTrue(review.message.startswith("Z samych punktów Kontekstu"))
+                self.assertIn("powód i cel pisania", review.message)
+                self.assertIn("więź autora z adresatami", review.message)
+
     def test_book_review_checks_breadth_even_with_multiple_applications(self):
         rows = dict(VALID_ROWS)
         rows["STRUKTURA"] = BOOK_STRUCTURE
